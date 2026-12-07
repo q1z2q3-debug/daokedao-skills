@@ -1,22 +1,77 @@
 {
   "name": "runze-daokedao",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "润泽说 道可道：东方经典数字化出版工作台。典籍白描图、诗经配图与短片、分层代码作画、成书与发布、APK 打包、仓库治理、吟诵音轨、三才五蕴图示与三维模型。",
-  "author": {"name": "乔忠（润泽）", "url": "https://github.com/q1z2q3-debug"},
+  "author": {
+    "name": "乔忠（润泽）",
+    "url": "https://github.com/q1z2q3-debug"
+  },
   "license": "CC-BY-NC-SA-4.0",
   "homepage": "https://github.com/q1z2q3-debug/daokedao-skills",
-  "keywords": ["classics", "chinese-classics", "svg", "figure", "publishing", "pillow", "apk"],
+  "keywords": [
+    "classics",
+    "chinese-classics",
+    "svg",
+    "figure",
+    "publishing",
+    "pillow",
+    "apk"
+  ],
   "skills": [
-    {"name": "runze-daokedao-yili-fig", "path": "skills/runze-daokedao-yili-fig", "summary": "图二·义理图：760×540 纸墨五色 SVG，一图一义、断语压底"},
-    {"name": "runze-daokedao-book", "path": "skills/runze-daokedao-book", "summary": "成书与配图：封面、扉页、譬喻图、单文件自包含 HTML 阅读版、Pages 推送"},
-    {"name": "runze-shijing-figure", "path": "skills/runze-shijing-figure", "summary": "诗经白描配图与「图＋朗读＋引句」篇目短片"},
-    {"name": "runze-scene-paint", "path": "skills/runze-scene-paint", "summary": "分层代码作画：Pillow 出 1328×1776 竖幅配图，可复现不依赖外链"},
-    {"name": "runze-daokedao-apk", "path": "skills/runze-daokedao-apk", "summary": "书库 APK 打包与发布：零权限 WebView 阅读器，内嵌字体与插图"},
-    {"name": "runze-daokedao-repo-ops", "path": "skills/runze-daokedao-repo-ops", "summary": "仓库治理与瘦身：备份门槛→止血→清史→许可→元数据→门面"},
-    {"name": "runze-chunqiu-pace", "path": "skills/runze-chunqiu-pace", "summary": "春秋系列推进节拍器：取号、计时、台账、下一篇指令"},
-    {"name": "daokedao-poem-audio", "path": "skills/daokedao-poem-audio", "summary": "蒙学诗吟诵／跟读音轨流水线：报题分离、电平统一、底乐配平、内嵌 HTML"},
-    {"name": "sancai-wuyun-3d", "path": "skills/sancai-wuyun-3d", "summary": "三才五蕴可旋转三维模型页（单文件 HTML，three.js 内联）"},
-    {"name": "sancai-wuyun-diagrams", "path": "skills/sancai-wuyun-diagrams", "summary": "三才五蕴杯模型与通道模型 SVG（平面／斜俯视／三视图／壁厚序列）"},
-    {"name": "btcu-cognitive-layer", "path": "skills/btcu-cognitive-layer", "summary": "BTCU 认知网关：命中复用、冲突转人工、未命中写回"}
+    {
+      "name": "runze-daokedao-yili-fig",
+      "path": "skills/runze-daokedao-yili-fig",
+      "summary": "图一白描与设色纸本、图二义理图：760×540 纸墨五色 SVG，一图一义、断语压底"
+    },
+    {
+      "name": "runze-daokedao-book",
+      "path": "skills/runze-daokedao-book",
+      "summary": "成书与配图：封面、扉页、譬喻图、单文件自包含 HTML 阅读版、Pages 推送"
+    },
+    {
+      "name": "runze-shijing-figure",
+      "path": "skills/runze-shijing-figure",
+      "summary": "诗经白描配图与「图＋朗读＋引句」篇目短片"
+    },
+    {
+      "name": "runze-scene-paint",
+      "path": "skills/runze-scene-paint",
+      "summary": "分层代码作画：Pillow 出 1328×1776 竖幅配图，可复现不依赖外链"
+    },
+    {
+      "name": "runze-daokedao-apk",
+      "path": "skills/runze-daokedao-apk",
+      "summary": "书库 APK 打包与发布：零权限 WebView 阅读器，内嵌字体与插图"
+    },
+    {
+      "name": "runze-daokedao-repo-ops",
+      "path": "skills/runze-daokedao-repo-ops",
+      "summary": "仓库治理与瘦身：备份门槛→止血→清史→许可→元数据→门面"
+    },
+    {
+      "name": "runze-chunqiu-pace",
+      "path": "skills/runze-chunqiu-pace",
+      "summary": "春秋系列推进节拍器：取号、计时、台账、下一篇指令"
+    },
+    {
+      "name": "daokedao-poem-audio",
+      "path": "skills/daokedao-poem-audio",
+      "summary": "蒙学诗吟诵／跟读音轨流水线：报题分离、电平统一、底乐配平、内嵌 HTML"
+    },
+    {
+      "name": "sancai-wuyun-3d",
+      "path": "skills/sancai-wuyun-3d",
+      "summary": "三才五蕴可旋转三维模型页（单文件 HTML，three.js 内联）"
+    },
+    {
+      "name": "sancai-wuyun-diagrams",
+      "path": "skills/sancai-wuyun-diagrams",
+      "summary": "三才五蕴杯模型与通道模型 SVG（平面／斜俯视／三视图／壁厚序列）"
+    },
+    {
+      "name": "btcu-cognitive-layer",
+      "path": "skills/btcu-cognitive-layer",
+      "summary": "BTCU 认知网关：命中复用、冲突转人工、未命中写回"
+    }
   ]
 }

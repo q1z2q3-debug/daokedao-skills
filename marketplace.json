@@ -1,12 +1,15 @@
 {
   "name": "daokedao",
-  "owner": {"name": "乔忠（润泽）", "url": "https://github.com/q1z2q3-debug"},
+  "owner": {
+    "name": "乔忠（润泽）",
+    "url": "https://github.com/q1z2q3-debug"
+  },
   "plugins": [
     {
       "name": "runze-daokedao",
       "source": "./",
       "description": "润泽说 道可道：东方经典数字化出版工作台（11 个技能）",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ]
 }

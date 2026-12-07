@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 960" width="1440" height="960" role="img" aria-labelledby="title desc">
+<title id="title">杯是杯，管是管：两种立体</title>
+<desc id="desc">半透明同框示意：杯是杯的立体，管是管的立体；杯为色底加受想行识四瓣竖壁，管为色受想行识五瓣纵壁、横放；不合成一器。</desc>
+<style>text{font-family:'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;}</style>
+<defs>
+<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf7ef"/><stop offset="1" stop-color="#f1e9da"/></linearGradient>
+<linearGradient id="cupGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".78"/><stop offset=".45" stop-color="#dcece9" stop-opacity=".36"/><stop offset="1" stop-color="#9fc4bd" stop-opacity=".28"/></linearGradient>
+<linearGradient id="pipeGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".76"/><stop offset=".5" stop-color="#e6f1ef" stop-opacity=".36"/><stop offset="1" stop-color="#a9c8c2" stop-opacity=".28"/></linearGradient>
+<radialGradient id="void" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#d9ecf2" stop-opacity=".62"/><stop offset="1" stop-color="#d9ecf2" stop-opacity=".06"/></radialGradient>
+</defs>
+<rect x="0" y="0" width="1440" height="960" fill="url(#paper)"/>
+<text x="60.00" y="70.00" font-size="30" fill="#2b2925" text-anchor="start" font-weight="700">杯是杯，管是管：两种立体</text>
+<text x="60.00" y="106.00" font-size="15" fill="#6b645a" text-anchor="start" font-weight="400">杯是杯的立体，管是管的立体；同以五蕴为壁，不合成一器。半透明只示意壁与腔。</text>
+<text x="60.00" y="132.00" font-size="13" fill="#6b645a" text-anchor="start" font-weight="400">杯：色为底，空为容；管：色亦一瓣，空为通。四壁与五壁各自成立。</text>
+<ellipse cx="435.00" cy="730.00" rx="192.50" ry="24" fill="#2b2925" fill-opacity="0.07"/>
+<path d="M275.00,235.00 C275.00,485.25 297.00,608.10 315.00,690.00 L525.00,690.00 C543.00,608.10 625.00,485.25 625.00,235.00 C546.25,300.28 353.75,300.28 275.00,235.00 Z" fill="url(#cupGlass)" stroke="#2b2925" stroke-width="1.3"/>
+<path d="M303.00,235.00 C303.00,485.25 332.40,617.20 344.40,690.00 L495.60,690.00 C507.60,617.20 597.00,485.25 597.00,235.00 Z" fill="url(#void)" stroke="none"/>
+<ellipse cx="450.00" cy="235.00" rx="175.00" ry="68.00" fill="none" stroke="#2b2925" stroke-width="1.4"/>
+<ellipse cx="450.00" cy="235.00" rx="157.50" ry="53.04" fill="#eaf4f5" fill-opacity="0.22" stroke="none"/>
+<ellipse cx="420.00" cy="690.00" rx="96.60" ry="36.00" fill="#d8b08a" fill-opacity="0.66" stroke="#2b2925" stroke-width="1.2"/>
+<ellipse cx="420.00" cy="690.00" rx="81.90" ry="28.80" fill="#e2c39e" fill-opacity="0.35" stroke="none"/>
+<path class="petal" d="M275.00,237.00 C281.00,391.70 307.00,560.50 315.00,697.00 L367.50,691.00 C375.50,554.50 356.50,450.59 362.50,295.89 Z" fill="#e2c39e" fill-opacity="0.56" stroke="#2b2925" stroke-width="0.9"/>
+<path class="petal" d="M362.50,295.89 C368.50,450.59 359.50,560.50 367.50,697.00 L420.00,691.00 C428.00,554.50 444.00,459.70 450.00,305.00 Z" fill="#bfd3c6" fill-opacity="0.56" stroke="#2b2925" stroke-width="0.9"/>
+<path class="petal" d="M450.00,305.00 C456.00,459.70 412.00,560.50 420.00,697.00 L472.50,691.00 C480.50,554.50 531.50,450.59 537.50,295.89 Z" fill="#8fb0a9" fill-opacity="0.56" stroke="#2b2925" stroke-width="0.9"/>
+<path class="petal" d="M537.50,295.89 C543.50,450.59 464.50,560.50 472.50,697.00 L525.00,691.00 C533.00,554.50 619.00,391.70 625.00,237.00 Z" fill="#b8cbd8" fill-opacity="0.56" stroke="#2b2925" stroke-width="0.9"/>
+<text x="450.00" y="165.00" font-size="15" fill="#6b645a" text-anchor="middle" font-weight="400">杯 · 斜视</text>
+<text x="285.00" y="205.00" font-size="19" fill="#2b2925" text-anchor="middle" font-weight="700">受</text>
+<text x="370.00" y="180.00" font-size="19" fill="#2b2925" text-anchor="middle" font-weight="700">想</text>
+<text x="530.00" y="180.00" font-size="19" fill="#2b2925" text-anchor="middle" font-weight="700">行</text>
+<text x="615.00" y="205.00" font-size="19" fill="#2b2925" text-anchor="middle" font-weight="700">识</text>
+<text x="430.00" y="480.00" font-size="20" fill="#2f5b57" text-anchor="middle" font-weight="700">容</text>
+<ellipse cx="430" cy="468" rx="80" ry="105" fill="none" stroke="#2f5b57" stroke-width="1" stroke-opacity="0.24" stroke-dasharray="4 6"/>
+<line x1="420.00" y1="725.00" x2="420.00" y2="698.00" stroke="#6b645a" stroke-width="1"/>
+<text x="420.00" y="765.00" font-size="16" fill="#2b2925" text-anchor="middle" font-weight="700">色（底）</text>
+<ellipse cx="1030" cy="620" rx="270" ry="25" fill="#2b2925" fill-opacity="0.07"/>
+<path d="M800,340 L1260,340 L1260,600 L800,600 Z" fill="url(#pipeGlass)" stroke="#2b2925" stroke-width="1.3"/>
+<path d="M800,366.0 Q1030,370.0 1260,366.0" stroke="#b8cbd8" stroke-width="16" stroke-opacity="0.13" fill="none"/>
+<path d="M800,366.0 Q1030,370.0 1260,366.0" stroke="#b8cbd8" stroke-width="3.2" stroke-opacity="0.92" fill="none"/>
+<circle cx="812" cy="366.0" r="3.2" fill="#b8cbd8"/>
+<path d="M800,418.0 Q1030,422.0 1260,418.0" stroke="#8fb0a9" stroke-width="16" stroke-opacity="0.13" fill="none"/>
+<path d="M800,418.0 Q1030,422.0 1260,418.0" stroke="#8fb0a9" stroke-width="3.2" stroke-opacity="0.92" fill="none"/>
+<circle cx="812" cy="418.0" r="3.2" fill="#8fb0a9"/>
+<path d="M800,470.0 Q1030,474.0 1260,470.0" stroke="#bfd3c6" stroke-width="16" stroke-opacity="0.13" fill="none"/>
+<path d="M800,470.0 Q1030,474.0 1260,470.0" stroke="#bfd3c6" stroke-width="3.2" stroke-opacity="0.92" fill="none"/>
+<circle cx="812" cy="470.0" r="3.2" fill="#bfd3c6"/>
+<path d="M800,522.0 Q1030,526.0 1260,522.0" stroke="#e2c39e" stroke-width="16" stroke-opacity="0.13" fill="none"/>
+<path d="M800,522.0 Q1030,526.0 1260,522.0" stroke="#e2c39e" stroke-width="3.2" stroke-opacity="0.92" fill="none"/>
+<circle cx="812" cy="522.0" r="3.2" fill="#e2c39e"/>
+<path d="M800,574.0 Q1030,578.0 1260,574.0" stroke="#d8b08a" stroke-width="16" stroke-opacity="0.13" fill="none"/>
+<path d="M800,574.0 Q1030,578.0 1260,574.0" stroke="#d8b08a" stroke-width="3.2" stroke-opacity="0.92" fill="none"/>
+<circle cx="812" cy="574.0" r="3.2" fill="#d8b08a"/>
+<ellipse cx="800" cy="470" rx="55" ry="130" fill="#d9ecf2" fill-opacity="0.22" stroke="#2b2925" stroke-width="1.2"/>
+<g transform="translate(800 470) scale(1 2.3636363636363638)">
+<path d="M55.00,0.67 A55.00,55.00 0 0 1 17.63,52.10 L3.85,11.37 A12.00,12.00 0 0 0 12.00,0.15 Z" fill="#d8b08a" fill-opacity="0.58" stroke="#2b2925" stroke-width="0.8"/>
+<path d="M16.36,52.51 A55.00,55.00 0 0 1 -44.10,32.87 L-9.62,7.17 A12.00,12.00 0 0 0 3.57,11.46 Z" fill="#e2c39e" fill-opacity="0.58" stroke="#2b2925" stroke-width="0.8"/>
+<path d="M-44.89,31.78 A55.00,55.00 0 0 1 -44.89,-31.78 L-9.79,-6.93 A12.00,12.00 0 0 0 -9.79,6.93 Z" fill="#bfd3c6" fill-opacity="0.58" stroke="#2b2925" stroke-width="0.8"/>
+<path d="M-44.10,-32.87 A55.00,55.00 0 0 1 16.36,-52.51 L3.57,-11.46 A12.00,12.00 0 0 0 -9.62,-7.17 Z" fill="#8fb0a9" fill-opacity="0.58" stroke="#2b2925" stroke-width="0.8"/>
+<path d="M17.63,-52.10 A55.00,55.00 0 0 1 55.00,-0.67 L12.00,-0.15 A12.00,12.00 0 0 0 3.85,-11.37 Z" fill="#b8cbd8" fill-opacity="0.58" stroke="#2b2925" stroke-width="0.8"/>
+</g>
+<ellipse cx="800" cy="470" rx="12" ry="28" fill="#2f5b57" fill-opacity="0.18" stroke="none"/>
+<text x="800.00" y="318.00" font-size="12" fill="#6b645a" text-anchor="middle" font-weight="400">截面五瓣</text>
+<ellipse cx="1260" cy="470" rx="55" ry="130" fill="#d9ecf2" fill-opacity="0.20" stroke="#2b2925" stroke-width="1.2"/>
+<ellipse cx="1260" cy="470" rx="12" ry="28" fill="#2f5b57" fill-opacity="0.16" stroke="none"/>
+<line x1="1268.00" y1="366.00" x2="1312.00" y2="366.00" stroke="#6b645a" stroke-width="0.8"/>
+<text x="1322.00" y="371.00" font-size="15" fill="#2b2925" text-anchor="start" font-weight="400">识</text>
+<line x1="1268.00" y1="418.00" x2="1312.00" y2="418.00" stroke="#6b645a" stroke-width="0.8"/>
+<text x="1322.00" y="423.00" font-size="15" fill="#2b2925" text-anchor="start" font-weight="400">行</text>
+<line x1="1268.00" y1="470.00" x2="1312.00" y2="470.00" stroke="#6b645a" stroke-width="0.8"/>
+<text x="1322.00" y="475.00" font-size="15" fill="#2b2925" text-anchor="start" font-weight="400">想</text>
+<line x1="1268.00" y1="522.00" x2="1312.00" y2="522.00" stroke="#6b645a" stroke-width="0.8"/>
+<text x="1322.00" y="527.00" font-size="15" fill="#2b2925" text-anchor="start" font-weight="400">受</text>
+<line x1="1268.00" y1="574.00" x2="1312.00" y2="574.00" stroke="#6b645a" stroke-width="0.8"/>
+<text x="1322.00" y="579.00" font-size="15" fill="#a6543c" text-anchor="start" font-weight="700">色</text>
+<text x="1030.00" y="300.00" font-size="15" fill="#6b645a" text-anchor="middle" font-weight="400">横放 · 五瓣沿管长纵分</text>
+<text x="1030.00" y="470.00" font-size="20" fill="#2f5b57" text-anchor="middle" font-weight="700">通</text>
+<text x="1030.00" y="640.00" font-size="15" fill="#6b645a" text-anchor="middle" font-weight="400">管 · 横</text>
+<circle cx="668" cy="252" r="17" fill="none" stroke="#6b645a" stroke-width="0.8"/>
+<text x="668.00" y="258.00" font-size="17" fill="#6b645a" text-anchor="middle" font-weight="700">同</text>
+<text x="668.00" y="286.00" font-size="13" fill="#6b645a" text-anchor="middle" font-weight="400">五蕴为壁</text>
+<circle cx="668" cy="336" r="17" fill="none" stroke="#6b645a" stroke-width="0.8"/>
+<text x="668.00" y="342.00" font-size="17" fill="#6b645a" text-anchor="middle" font-weight="700">异</text>
+<text x="668.00" y="370.00" font-size="12" fill="#6b645a" text-anchor="middle" font-weight="400">杯：色在底</text>
+<text x="668.00" y="392.00" font-size="12" fill="#6b645a" text-anchor="middle" font-weight="400">管：色在一瓣</text>
+<text x="668.00" y="442.00" font-size="13" fill="#8a5a3f" text-anchor="middle" font-weight="700">色：同色，不同位</text>
+<text x="668.00" y="468.00" font-size="13" fill="#2b2925" text-anchor="middle" font-weight="400">杯是杯，管是管</text>
+<text x="668.00" y="492.00" font-size="12" fill="#6b645a" text-anchor="middle" font-weight="400">同框，不合成一器</text>
+<line x1="60.00" y1="780.00" x2="1380.00" y2="780.00" stroke="#2b2925" stroke-width="0.8" stroke-dasharray="8 4"/>
+<text x="60.00" y="810.00" font-size="14" fill="#2b2925" text-anchor="start" font-weight="400">杯：色为底，四瓣竖壁；空为容。缺一瓣，水留不住。</text>
+<text x="60.00" y="838.00" font-size="14" fill="#2b2925" text-anchor="start" font-weight="400">管：色受想行识五瓣纵壁，横放；色亦一瓣；空为通。缺一瓣，沿全长漏。</text>
+<text x="60.00" y="866.00" font-size="13" fill="#6b645a" text-anchor="start" font-weight="400">同框：杯是杯，管是管；同用五蕴，不合成一器。不是五层，不是五段（五断）。</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 560" width="780" height="560" role="img" aria-labelledby="title desc"><title id="title">杯 · 四瓣壁（俯视）</title><desc id="desc">杯壁四瓣：受想行识；色为底。少任何一瓣，杯壁出现缺口，水从缺口漏出。</desc><style>text{font-family:'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;}</style><rect x="0" y="0" width="780" height="560" fill="#fffdf8"/>
+<text x="40.00" y="52.00" font-size="26" fill="#2b2925" text-anchor="start" font-weight="700">杯 · 四瓣壁（俯视）</text>
+<text x="40.00" y="82.00" font-size="14" fill="#6b645a" text-anchor="start" font-weight="400">四瓣竖切，不是四段横切；缺一瓣，水从缺口走。</text>
+<text x="40.00" y="106.00" font-size="13" fill="#6b645a" text-anchor="start" font-weight="400">色为底；受、想、行、识为四瓣壁。</text>
+<circle cx="250" cy="300" r="110" fill="#f3e7d2" stroke="#2b2925" stroke-width="1.2"/>
+<circle cx="250" cy="300" r="102" fill="#efe0c7" stroke="none"/>
+<circle cx="250.00" cy="300.00" r="102.00" fill="#d9ecf2" fill-opacity="0.92" stroke="#2f5b57" stroke-width="1"/><circle cx="250.00" cy="300.00" r="56.10" fill="none" stroke="#2f5b57" stroke-width="0.8" stroke-opacity="0.45"/>
+<path class="petal missing" d="M394.99,301.77 A145.00,145.00 0 0 1 251.77,444.99 L251.34,409.99 A110.00,110.00 0 0 0 359.99,301.34 Z" fill="#a6543c" fill-opacity="0.12" stroke="#a6543c" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="376.57" y="426.57" font-size="16" fill="#a6543c" text-anchor="middle" font-weight="700">缺 识</text>
+<path class="petal" d="M248.23,444.99 A145.00,145.00 0 0 1 105.01,301.77 L140.01,301.34 A110.00,110.00 0 0 0 248.66,409.99 Z" fill="#e2c39e" fill-opacity="0.9" stroke="#2b2925" stroke-width="1.1"/>
+<text x="123.43" y="426.57" font-size="18" fill="#2b2925" text-anchor="middle" font-weight="700">受</text>
+<path class="petal" d="M105.01,298.23 A145.00,145.00 0 0 1 248.23,155.01 L248.66,190.01 A110.00,110.00 0 0 0 140.01,298.66 Z" fill="#bfd3c6" fill-opacity="0.9" stroke="#2b2925" stroke-width="1.1"/>
+<text x="123.43" y="173.43" font-size="18" fill="#2b2925" text-anchor="middle" font-weight="700">想</text>
+<path class="petal" d="M251.77,155.01 A145.00,145.00 0 0 1 394.99,298.23 L359.99,298.66 A110.00,110.00 0 0 0 251.34,190.01 Z" fill="#8fb0a9" fill-opacity="0.9" stroke="#2b2925" stroke-width="1.1"/>
+<text x="376.57" y="173.43" font-size="18" fill="#2b2925" text-anchor="middle" font-weight="700">行</text>
+<line x1="358.00" y1="300.00" x2="397.00" y2="300.00" stroke="#2b2925" stroke-width="1.4"/>
+<line x1="250.00" y1="408.00" x2="250.00" y2="447.00" stroke="#2b2925" stroke-width="1.4"/>
+<line x1="142.00" y1="300.00" x2="103.00" y2="300.00" stroke="#2b2925" stroke-width="1.4"/>
+<line x1="250.00" y1="192.00" x2="250.00" y2="153.00" stroke="#2b2925" stroke-width="1.4"/>
+<text x="250.00" y="306.00" font-size="18" fill="#2f5b57" text-anchor="middle" font-weight="700">水</text>
+<line x1="250.00" y1="468.00" x2="250.00" y2="416.00" stroke="#6b645a" stroke-width="1"/>
+<text x="250.00" y="488.00" font-size="15" fill="#2b2925" text-anchor="middle" font-weight="700">色（底）</text>
+<line x1="320.00" y1="370.00" x2="400.61" y2="450.61" stroke="#2f5b57" stroke-width="2.2"/><polygon points="400.61,450.61 392.21,447.40 397.40,442.21" fill="#2f5b57"/><path d="M320.00,370.00 q6,-10 12,0 q6,10 12,0" fill="none" stroke="#d9ecf2" stroke-width="7" stroke-opacity="0.85"/><text x="413.34" y="467.34" font-size="14" fill="#2f5b57" text-anchor="middle" font-weight="700">漏</text>
+<text x="250.00" y="132.00" font-size="18" fill="#2b2925" text-anchor="middle" font-weight="700">四瓣竖切</text>
+<text x="250.00" y="154.00" font-size="13" fill="#6b645a" text-anchor="middle" font-weight="400">缺任何一瓣，水都留不住</text>
+<g opacity="0.98">
+<text x="640.00" y="168.00" font-size="13" fill="#6b645a" text-anchor="middle" font-weight="400">侧视</text>
+<path d="M570,190 L710,190 L688,390 Q684,410 664,410 L616,410 Q596,410 592,390 Z" fill="#fffdf8" stroke="#2b2925" stroke-width="1.2"/>
+<ellipse cx="640" cy="190" rx="70" ry="16" fill="#f3e7d2" stroke="#2b2925" stroke-width="1"/>
+<line x1="605.00" y1="196.00" x2="605.00" y2="402.00" stroke="#6b645a" stroke-width="1"/>
+<line x1="640.00" y1="194.00" x2="640.00" y2="406.00" stroke="#6b645a" stroke-width="1"/>
+<line x1="675.00" y1="196.00" x2="675.00" y2="402.00" stroke="#6b645a" stroke-width="1"/>
+<path d="M698,208 L698,380" stroke="#a6543c" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="640.00" y="436.00" font-size="12" fill="#6b645a" text-anchor="middle" font-weight="400">四瓣竖分</text>
+</g>
+<text x="40.00" y="530.00" font-size="13" fill="#6b645a" text-anchor="start" font-weight="400">杯：缺一瓣 → 侧壁开口 → 装不住水</text>
+</svg>

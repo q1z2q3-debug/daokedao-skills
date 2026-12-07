@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1000" width="1800" height="1000" role="img" aria-labelledby="title desc">
+<title id="title">管壁：由薄到厚，至实心</title>
+<desc id="desc">管壁由薄到厚再到实心的四段对照：五瓣不变，空腔渐小，实心则不通。</desc>
+<style>text{font-family:'Noto Serif CJK SC','Songti SC',serif;}</style>
+<rect x="0" y="0" width="1800" height="1000" fill="#fffdf8"/>
+<text x="60.00" y="60.00" font-size="32" fill="#2b2925" text-anchor="start" font-weight="700">管壁：由薄到厚，至实心</text>
+<text x="60.00" y="98.00" font-size="15" fill="#6b645a" text-anchor="start" font-weight="400">五瓣始终是五瓣；变的只是壁厚与空腔。壁越厚，空越小；到实心，空尽而通失。</text>
+<text x="60.00" y="124.00" font-size="13" fill="#6b645a" text-anchor="start" font-weight="400">这不是“越多越好”：管之所以为管，在壁闭合，也在空可通。</text>
+<line x1="240.00" y1="168.00" x2="1560.00" y2="168.00" stroke="#b7afa2" stroke-width="1.4"/><polygon points="1560.00,168.00 1552.70,171.26 1552.70,164.74" fill="#b7afa2"/>
+<text x="900.00" y="150.00" font-size="14" fill="#6b645a" text-anchor="middle" font-weight="400">壁渐厚 · 空渐小 · 至实心</text>
+<line x1="372.00" y1="370.00" x2="548.00" y2="370.00" stroke="#c9c0b3" stroke-width="1.2"/><polygon points="548.00,370.00 541.61,372.85 541.61,367.15" fill="#c9c0b3"/>
+<circle cx="240" cy="370" r="120" fill="#f4ecde" stroke="#2b2925" stroke-width="2"/>
+<path class="petal" d="M170.57,272.12 A120.00,120.00 0 0 1 309.43,272.12 L299.01,286.81 A102.00,102.00 0 0 0 180.99,286.81 Z" fill="#2f4d6d" fill-opacity="0.94" stroke="#2b2925" stroke-width="1.1"/>
+<path class="petal" d="M311.63,273.72 A120.00,120.00 0 0 1 354.54,405.78 L337.36,400.42 A102.00,102.00 0 0 0 300.89,288.17 Z" fill="#4f9c7e" fill-opacity="0.94" stroke="#2b2925" stroke-width="1.1"/>
+<path class="petal" d="M353.70,408.37 A120.00,120.00 0 0 1 241.36,489.99 L241.16,471.99 A102.00,102.00 0 0 0 336.64,402.62 Z" fill="#d2693e" fill-opacity="0.94" stroke="#2b2925" stroke-width="1.1"/>
+<path class="petal" d="M238.64,489.99 A120.00,120.00 0 0 1 126.30,408.37 L143.36,402.62 A102.00,102.00 0 0 0 238.84,471.99 Z" fill="#c48e9a" fill-opacity="0.94" stroke="#2b2925" stroke-width="1.1"/>
+<path class="petal" d="M125.46,405.78 A120.00,120.00 0 0 1 168.37,273.72 L179.11,288.17 A102.00,102.00 0 0 0 142.64,400.42 Z" fill="#7b9aa8" fill-opacity="0.94" stroke="#2b2925" stroke-width="1.1"/>
+<circle cx="240" cy="370" r="102" fill="none" stroke="#2b2925" stroke-width="1.4"/>
+<text x="240.00" y="378.00" font-size="24" fill="#2b2925" text-anchor="middle" font-weight="600">空</text>
+<line x1="180.05" y1="287.48" x2="169.47" y2="272.92" stroke="#2b2925" stroke-width="1.1"/>
+<line x1="299.95" y1="287.48" x2="310.53" y2="272.92" stroke="#2b2925" stroke-width="1.1"/>
+<line x1="337.01" y1="401.52" x2="354.13" y2="407.08" stroke="#2b2925" stroke-width="1.1"/>
+<line x1="240.00" y1="472.00" x2="240.00" y2="490.00" stroke="#2b2925" stroke-width="1.1"/>
+<line x1="142.99" y1="401.52" x2="125.87" y2="407.08" stroke="#2b2925" stroke-width="1.1"/>
+<text x="240.00" y="540.00" font-size="24" fill="#2b2925" text-anchor="middle" font-weight="700">薄壁</text>
+<text x="240.00" y="574.00" font-size="13" fill="#6b645a" text-anchor="middle" font-weight="400">壁 15% · 空 85%</text>
+<text x="240.00" y="602.00" font-size="12" fill="#6b645a" text-anchor="middle" font-weight="400">五瓣完整，仍可通</text>
+<line x1="812.00" y1="370.00" x2="988.00" y2="370.00" stroke="#c9c0b3" stroke-width="1.2"/><polygon points="988.00,370.00 981.61,372.85 981.61,367.15" fill="#c9c0b3"/>
+<circle cx="680" cy="370" r="120" fill="#f4ecde" stroke="#2b2925" stroke-width="2"/>
+<path class="petal" d="M610.57,272.12 A120.00,120.00 0 0 1 749.43,272.12 L725.13,306.38 A78.00,78.00 0 0 0 634.87,306.38 Z" fill="#2f4d6d" fill-opacity="0.94" stroke="#2b2925" stroke-width="1.1"/>
+<path class="petal" d="M751.63,273.72 A120.00,120.00 0 0 1 794.54,405.78 L754.45,393.26 A78.00,78.00 0 0 0 726.56,307.42 Z" fill="#4f9c7e" fill-opacity="0.94" stroke="#2b2925" stroke-width="1.1"/>
+<path class="petal" d="M793.70,408.37 A120.00,120.00 0 0 1 681.36,489.99 L680.88,447.99 A78.00,78.00 0 0 0 753.90,394.94 Z" fill="#d2693e" fill-opacity="0.94" stroke="#2b2925" stroke-width="1.1"/>
+<path class="petal" d="M678.64,489.99 A120.00,120.00 0 0 1 566.30,408.37 L606.10,394.94 A78.00,78.00 0 0 0 679.12,447.99 Z" fill="#c48e9a" fill-opacity="0.94" stroke="#2b2925" stroke-width="1.1"/>
+<path class="petal" d="M565.46,405.78 A120.00,120.00 0 0 1 608.37,273.72 L633.44,307.42 A78.00,78.00 0 0 0 605.55,393.26 Z" fill="#7b9aa8" fill-opacity="0.94" stroke="#2b2925" stroke-width="1.1"/>
+<circle cx="680" cy="370" r="78" fill="none" stroke="#2b2925" stroke-width="1.4"/>
+<text x="680.00" y="377.80" font-size="20.28" fill="#2b2925" text-anchor="middle" font-weight="600">空</text>
+<line x1="634.15" y1="306.90" x2="609.47" y2="272.92" stroke="#2b2925" stroke-width="1.1"/>
+<line x1="725.85" y1="306.90" x2="750.53" y2="272.92" stroke="#2b2925" stroke-width="1.1"/>
+<line x1="754.18" y1="394.10" x2="794.13" y2="407.08" stroke="#2b2925" stroke-width="1.1"/>
+<line x1="680.00" y1="448.00" x2="680.00" y2="490.00" stroke="#2b2925" stroke-width="1.1"/>
+<line x1="605.82" y1="394.10" x2="565.87" y2="407.08" stroke="#2b2925" stroke-width="1.1"/>
+<text x="680.00" y="540.00" font-size="24" fill="#2b2925" text-anchor="middle" font-weight="700">中壁</text>
+<text x="680.00" y="574.00" font-size="13" fill="#6b645a" text-anchor="middle" font-weight="400">壁 35% · 空 65%</text>
+<text x="680.00" y="602.00" font-size="12" fill="#6b645a" text-anchor="middle" font-weight="400">五瓣完整，仍可通</text>
+<line x1="1252.00" y1="370.00" x2="1428.00" y2="370.00" stroke="#c9c0b3" stroke-width="1.2"/><polygon points="1428.00,370.00 1421.61,372.85 1421.61,367.15" fill="#c9c0b3"/>
+<circle cx="1120" cy="370" r="120" fill="#f4ecde" stroke="#2b2925" stroke-width="2"/>
+<path class="petal" d="M1050.57,272.12 A120.00,120.00 0 0 1 1189.43,272.12 L1150.09,327.59 A52.00,52.00 0 0 0 1089.91,327.59 Z" fill="#2f4d6d" fill-opacity="0.94" stroke="#2b2925" stroke-width="1.1"/>
+<path class="petal" d="M1191.63,273.72 A120.00,120.00 0 0 1 1234.54,405.78 L1169.63,385.51 A52.00,52.00 0 0 0 1151.04,328.28 Z" fill="#4f9c7e" fill-opacity="0.94" stroke="#2b2925" stroke-width="1.1"/>
+<path class="petal" d="M1233.70,408.37 A120.00,120.00 0 0 1 1121.36,489.99 L1120.59,422.00 A52.00,52.00 0 0 0 1169.27,386.63 Z" fill="#d2693e" fill-opacity="0.94" stroke="#2b2925" stroke-width="1.1"/>
+<path class="petal" d="M1118.64,489.99 A120.00,120.00 0 0 1 1006.30,408.37 L1070.73,386.63 A52.00,52.00 0 0 0 1119.41,422.00 Z" fill="#c48e9a" fill-opacity="0.94" stroke="#2b2925" stroke-width="1.1"/>
+<path class="petal" d="M1005.46,405.78 A120.00,120.00 0 0 1 1048.37,273.72 L1088.96,328.28 A52.00,52.00 0 0 0 1070.37,385.51 Z" fill="#7b9aa8" fill-opacity="0.94" stroke="#2b2925" stroke-width="1.1"/>
+<circle cx="1120" cy="370" r="52" fill="none" stroke="#2b2925" stroke-width="1.4"/>
+<text x="1120.00" y="375.20" font-size="13.52" fill="#2b2925" text-anchor="middle" font-weight="600">空</text>
+<line x1="1089.44" y1="327.93" x2="1049.47" y2="272.92" stroke="#2b2925" stroke-width="1.1"/>
+<line x1="1150.56" y1="327.93" x2="1190.53" y2="272.92" stroke="#2b2925" stroke-width="1.1"/>
+<line x1="1169.45" y1="386.07" x2="1234.13" y2="407.08" stroke="#2b2925" stroke-width="1.1"/>
+<line x1="1120.00" y1="422.00" x2="1120.00" y2="490.00" stroke="#2b2925" stroke-width="1.1"/>
+<line x1="1070.55" y1="386.07" x2="1005.87" y2="407.08" stroke="#2b2925" stroke-width="1.1"/>
+<text x="1120.00" y="540.00" font-size="24" fill="#2b2925" text-anchor="middle" font-weight="700">厚壁</text>
+<text x="1120.00" y="574.00" font-size="13" fill="#6b645a" text-anchor="middle" font-weight="400">壁 57% · 空 43%</text>
+<text x="1120.00" y="602.00" font-size="12" fill="#6b645a" text-anchor="middle" font-weight="400">五瓣完整，仍可通</text>
+<circle cx="1560" cy="370" r="120" fill="#f4ecde" stroke="#2b2925" stroke-width="2"/>
+<path class="petal" d="M1560.00,370.00 L1490.15,272.43 A120.00,120.00 0 0 1 1629.85,272.43 Z" fill="#2f4d6d" fill-opacity="0.96" stroke="#2b2925" stroke-width="1.1"/>
+<path class="petal" d="M1560.00,370.00 L1631.21,273.41 A120.00,120.00 0 0 1 1674.38,406.28 Z" fill="#4f9c7e" fill-opacity="0.96" stroke="#2b2925" stroke-width="1.1"/>
+<path class="petal" d="M1560.00,370.00 L1673.87,407.88 A120.00,120.00 0 0 1 1560.84,490.00 Z" fill="#d2693e" fill-opacity="0.96" stroke="#2b2925" stroke-width="1.1"/>
+<path class="petal" d="M1560.00,370.00 L1559.16,490.00 A120.00,120.00 0 0 1 1446.13,407.88 Z" fill="#c48e9a" fill-opacity="0.96" stroke="#2b2925" stroke-width="1.1"/>
+<path class="petal" d="M1560.00,370.00 L1445.62,406.28 A120.00,120.00 0 0 1 1488.79,273.41 Z" fill="#7b9aa8" fill-opacity="0.96" stroke="#2b2925" stroke-width="1.1"/>
+<line x1="1560.00" y1="370.00" x2="1489.47" y2="272.92" stroke="#2b2925" stroke-width="1.1"/>
+<line x1="1560.00" y1="370.00" x2="1630.53" y2="272.92" stroke="#2b2925" stroke-width="1.1"/>
+<line x1="1560.00" y1="370.00" x2="1674.13" y2="407.08" stroke="#2b2925" stroke-width="1.1"/>
+<line x1="1560.00" y1="370.00" x2="1560.00" y2="490.00" stroke="#2b2925" stroke-width="1.1"/>
+<line x1="1560.00" y1="370.00" x2="1445.87" y2="407.08" stroke="#2b2925" stroke-width="1.1"/>
+<circle cx="1560" cy="370" r="3" fill="#2b2925"/>
+<text x="1560.00" y="540.00" font-size="24" fill="#2b2925" text-anchor="middle" font-weight="700">实心</text>
+<text x="1560.00" y="574.00" font-size="13" fill="#6b645a" text-anchor="middle" font-weight="400">壁 100% · 空 0</text>
+<text x="1560.00" y="602.00" font-size="12" fill="#a6543c" text-anchor="middle" font-weight="600">空尽，不通；不成管</text>
+<text x="60.00" y="790.00" font-size="15" fill="#6b645a" text-anchor="start" font-weight="400">五蕴为壁：</text>
+<circle cx="210" cy="785" r="10" fill="#2f4d6d" stroke="#2b2925" stroke-width="0.8"/>
+<text x="230.00" y="791.00" font-size="16" fill="#2b2925" text-anchor="start" font-weight="400">色</text>
+<circle cx="302" cy="785" r="10" fill="#4f9c7e" stroke="#2b2925" stroke-width="0.8"/>
+<text x="322.00" y="791.00" font-size="16" fill="#2b2925" text-anchor="start" font-weight="400">受</text>
+<circle cx="394" cy="785" r="10" fill="#d2693e" stroke="#2b2925" stroke-width="0.8"/>
+<text x="414.00" y="791.00" font-size="16" fill="#2b2925" text-anchor="start" font-weight="400">想</text>
+<circle cx="486" cy="785" r="10" fill="#c48e9a" stroke="#2b2925" stroke-width="0.8"/>
+<text x="506.00" y="791.00" font-size="16" fill="#2b2925" text-anchor="start" font-weight="400">行</text>
+<circle cx="578" cy="785" r="10" fill="#7b9aa8" stroke="#2b2925" stroke-width="0.8"/>
+<text x="598.00" y="791.00" font-size="16" fill="#2b2925" text-anchor="start" font-weight="400">识</text>
+<circle cx="760" cy="785" r="10" fill="none" stroke="#2b2925" stroke-width="1"/>
+<text x="780.00" y="791.00" font-size="16" fill="#2b2925" text-anchor="start" font-weight="400">空（通）</text>
+<text x="60.00" y="850.00" font-size="14" fill="#4f4a42" text-anchor="start" font-weight="400">薄壁、中壁、厚壁都还是管；到实心，五瓣虽在，空腔已无，通性随之失去。</text>
+<text x="60.00" y="878.00" font-size="14" fill="#4f4a42" text-anchor="start" font-weight="400">管壁五瓣各 72°，沿管长通体；不是同心五层，也不是沿长度切五段。</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1080" width="1440" height="1080" role="img" aria-labelledby="title desc">
+<title id="title">茶杯 · 五蕴皆空</title>
+<desc id="desc">茶杯顶视：色为杯底，受想行识为四瓣壁；另加杯柄，区别于碗。</desc>
+<style>text{font-family:'Noto Serif CJK SC','Songti SC',serif;}</style>
+<defs>
+<radialGradient id="teacupBg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#f6f0e4"/><stop offset="1" stop-color="#e7ded0"/></radialGradient>
+<radialGradient id="teacupWall" cx=".38" cy=".32" r=".78"><stop offset="0" stop-color="#fffdf6"/><stop offset=".62" stop-color="#efe7d8"/><stop offset="1" stop-color="#d8ccb9"/></radialGradient>
+<radialGradient id="teacupColor" cx=".4" cy=".34" r=".72"><stop offset="0" stop-color="#42688f"/><stop offset=".55" stop-color="#23425f"/><stop offset="1" stop-color="#12263a"/></radialGradient>
+<radialGradient id="teacupGlaze" cx=".42" cy=".3" r=".7"><stop offset="0" stop-color="#ffffff" stop-opacity=".42"/><stop offset=".55" stop-color="#ffffff" stop-opacity=".10"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+<filter id="teacupSoft"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect x="0" y="0" width="1440" height="1080" fill="url(#teacupBg)"/>
+<ellipse cx="555" cy="525" rx="360" ry="330" fill="#3b3024" fill-opacity="0.10" filter="url(#teacupSoft)"/>
+<g>
+<path d="M805,345 C930,315 1000,395 992,485 C985,575 915,625 805,605" fill="#e9dfce" stroke="#3b3832" stroke-width="11"/>
+<path d="M828,372 C925,350 965,415 958,485 C950,550 895,590 828,575" fill="none" stroke="#fff8ea" stroke-width="5" stroke-opacity="0.62"/>
+</g>
+<circle cx="520" cy="470" r="315" fill="url(#teacupWall)" stroke="#3b3832" stroke-width="4"/>
+<circle cx="520" cy="470" r="300" fill="#f4ecde" stroke="#5a5247" stroke-width="2"/>
+<circle cx="520" cy="470" r="293" fill="none" stroke="#ffffff" stroke-width="3" stroke-opacity="0.55"/>
+<path d="M245,430 A300,300 0 0 1 440,185" fill="none" stroke="#ffffff" stroke-width="9" stroke-opacity="0.36" stroke-linecap="round"/>
+<path class="petal" d="M314.79,262.27 A292.00,292.00 0 0 1 725.21,262.27 L600.82,388.19 A115.00,115.00 0 0 0 439.18,388.19 Z" fill="#8fac6b" fill-opacity="0.92" stroke="#3b3832" stroke-width="1.2"/>
+<path class="glaze" d="M314.79,262.27 A292.00,292.00 0 0 1 725.21,262.27 L600.82,388.19 A115.00,115.00 0 0 0 439.18,388.19 Z" fill="url(#teacupGlaze)" stroke="none"/>
+<path class="petal" d="M727.73,264.79 A292.00,292.00 0 0 1 727.73,675.21 L601.81,550.82 A115.00,115.00 0 0 0 601.81,389.18 Z" fill="#d98a4e" fill-opacity="0.92" stroke="#3b3832" stroke-width="1.2"/>
+<path class="glaze" d="M727.73,264.79 A292.00,292.00 0 0 1 727.73,675.21 L601.81,550.82 A115.00,115.00 0 0 0 601.81,389.18 Z" fill="url(#teacupGlaze)" stroke="none"/>
+<path class="petal" d="M725.21,677.73 A292.00,292.00 0 0 1 314.79,677.73 L439.18,551.81 A115.00,115.00 0 0 0 600.82,551.81 Z" fill="#d8a0a1" fill-opacity="0.92" stroke="#3b3832" stroke-width="1.2"/>
+<path class="glaze" d="M725.21,677.73 A292.00,292.00 0 0 1 314.79,677.73 L439.18,551.81 A115.00,115.00 0 0 0 600.82,551.81 Z" fill="url(#teacupGlaze)" stroke="none"/>
+<path class="petal" d="M312.27,675.21 A292.00,292.00 0 0 1 312.27,264.79 L438.19,389.18 A115.00,115.00 0 0 0 438.19,550.82 Z" fill="#7b9aa8" fill-opacity="0.92" stroke="#3b3832" stroke-width="1.2"/>
+<path class="glaze" d="M312.27,675.21 A292.00,292.00 0 0 1 312.27,264.79 L438.19,389.18 A115.00,115.00 0 0 0 438.19,550.82 Z" fill="url(#teacupGlaze)" stroke="none"/>
+<circle cx="520" cy="470" r="115" fill="url(#teacupColor)" stroke="#2f3f4c" stroke-width="2"/>
+<circle cx="520" cy="470" r="106" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.16"/>
+<line x1="600.61" y1="550.61" x2="727.18" y2="677.18" stroke="#3b3832" stroke-width="1.4"/>
+<line x1="439.39" y1="550.61" x2="312.82" y2="677.18" stroke="#3b3832" stroke-width="1.4"/>
+<line x1="439.39" y1="389.39" x2="312.82" y2="262.82" stroke="#3b3832" stroke-width="1.4"/>
+<line x1="600.61" y1="389.39" x2="727.18" y2="262.82" stroke="#3b3832" stroke-width="1.4"/>
+<circle cx="520" cy="470" r="150" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-opacity="0.13"/>
+<circle cx="520" cy="470" r="197" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-opacity="0.13"/>
+<circle cx="520" cy="470" r="243" fill="none" stroke="#ffffff" stroke-width="1.1" stroke-opacity="0.13"/>
+<text x="60.00" y="70.00" font-size="30" fill="#2b2925" text-anchor="start" font-weight="700">茶杯 · 五蕴皆空</text>
+<text x="60.00" y="106.00" font-size="16" fill="#6b645a" text-anchor="start" font-weight="400">碗的五瓣改成茶杯的四瓣：色在底，受想行识在壁；空为容。</text>
+<text x="60.00" y="132.00" font-size="13" fill="#6b645a" text-anchor="start" font-weight="400">杯柄是茶杯的识别符；四瓣仍是竖切通体，不是五层、不是五段。</text>
+<text x="520" y="930" font-size="48" fill="#2b2925" text-anchor="middle" letter-spacing=".08em">五蕴皆空</text>
+<text x="520.00" y="976.00" font-size="15" fill="#6b645a" text-anchor="middle" font-weight="400">色为底 · 受想行识四瓣 · 空为容</text>
+<text x="1080.00" y="250.00" font-size="22" fill="#6b645a" text-anchor="start" font-weight="400">五蕴</text>
+<circle cx="1088" cy="293" r="14" fill="#23425f" stroke="#3b3832" stroke-width="0.8"/>
+<text x="1128.00" y="300.00" font-size="26" fill="#2b2925" text-anchor="start" font-weight="400">色</text>
+<circle cx="1088" cy="365" r="14" fill="#8fac6b" stroke="#3b3832" stroke-width="0.8"/>
+<text x="1128.00" y="372.00" font-size="26" fill="#2b2925" text-anchor="start" font-weight="400">受</text>
+<circle cx="1088" cy="437" r="14" fill="#d98a4e" stroke="#3b3832" stroke-width="0.8"/>
+<text x="1128.00" y="444.00" font-size="26" fill="#2b2925" text-anchor="start" font-weight="400">想</text>
+<circle cx="1088" cy="509" r="14" fill="#d8a0a1" stroke="#3b3832" stroke-width="0.8"/>
+<text x="1128.00" y="516.00" font-size="26" fill="#2b2925" text-anchor="start" font-weight="400">行</text>
+<circle cx="1088" cy="581" r="14" fill="#7b9aa8" stroke="#3b3832" stroke-width="0.8"/>
+<text x="1128.00" y="588.00" font-size="26" fill="#2b2925" text-anchor="start" font-weight="400">识</text>
+<text x="1080.00" y="700.00" font-size="13" fill="#6b645a" text-anchor="start" font-weight="400">四瓣环色 · 色在中央</text>
+</svg>

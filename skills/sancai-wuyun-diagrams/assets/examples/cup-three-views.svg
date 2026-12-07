@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1180" width="1600" height="1180" role="img" aria-labelledby="title desc">
+<title id="title">杯 · 三视图（四瓣竖壁）</title>
+<desc id="desc">杯体三视图：主视图、俯视图、左视图；色为底，受想行识四瓣竖壁。</desc>
+<style>text{font-family:'Noto Serif CJK SC','Songti SC',serif;}</style>
+<rect x="0" y="0" width="1600" height="1180" fill="#fffdf8"/>
+<text x="60.00" y="60.00" font-size="32" fill="#2b2925" text-anchor="start" font-weight="700">杯 · 三视图（四瓣竖壁）</text>
+<text x="60.00" y="98.00" font-size="15" fill="#6b645a" text-anchor="start" font-weight="400">主视图看前壁，俯视图看四瓣，左视图看侧壁；色为底，受想行识各 90°。</text>
+<text x="60.00" y="126.00" font-size="13" fill="#6b645a" text-anchor="start" font-weight="400">杯体三视图；杯柄只是顶视识别符，不参与四瓣计数。</text>
+<line x1="620.00" y1="220.00" x2="910.00" y2="220.00" stroke="#b7afa2" stroke-width="1" stroke-dasharray="7 7"/>
+<line x1="620.00" y1="620.00" x2="910.00" y2="620.00" stroke="#b7afa2" stroke-width="1" stroke-dasharray="7 7"/>
+<line x1="280.00" y1="640.00" x2="280.00" y2="850.00" stroke="#b7afa2" stroke-width="1" stroke-dasharray="7 7"/>
+<line x1="620.00" y1="640.00" x2="620.00" y2="850.00" stroke="#b7afa2" stroke-width="1" stroke-dasharray="7 7"/>
+<text x="450.00" y="180.00" font-size="18" fill="#6b645a" text-anchor="middle" font-weight="400">主视图</text>
+<path d="M280,220 L340,620 L560,620 L620,220 Z" fill="#f4ecde" stroke="#2b2925" stroke-width="2"/>
+<path class="view-band" d="M280,220 L329.793,220 L372.219,620 L340,620 Z" fill="#7b9aa8" fill-opacity="0.78"/>
+<path class="view-band" d="M329.793,220 L570.207,220 L527.781,620 L372.219,620 Z" fill="#d8a0a1" fill-opacity="0.78"/>
+<path class="view-band" d="M570.207,220 L620,220 L560,620 L527.781,620 Z" fill="#d98a4e" fill-opacity="0.78"/>
+<line x1="329.79" y1="220.00" x2="372.22" y2="620.00" stroke="#2b2925" stroke-width="1.2"/>
+<line x1="570.21" y1="220.00" x2="527.78" y2="620.00" stroke="#2b2925" stroke-width="1.2"/>
+<line x1="280.00" y1="220.00" x2="620.00" y2="220.00" stroke="#2b2925" stroke-width="2"/>
+<line x1="290.00" y1="227.00" x2="610.00" y2="227.00" stroke="#2b2925" stroke-width="1.2"/>
+<path d="M340,620 L560,620 L555,605 L345,605 Z" fill="#23425f" fill-opacity="0.9"/>
+<path d="M298,240 L352,592" fill="none" stroke="#ffffff" stroke-width="6" stroke-opacity="0.28"/>
+<text x="305.00" y="204.00" font-size="17" fill="#2b2925" text-anchor="middle" font-weight="600">识</text>
+<text x="450.00" y="204.00" font-size="17" fill="#2b2925" text-anchor="middle" font-weight="600">行</text>
+<text x="595.00" y="204.00" font-size="17" fill="#2b2925" text-anchor="middle" font-weight="600">想</text>
+<text x="450.00" y="662.00" font-size="13" fill="#6b645a" text-anchor="middle" font-weight="400">色（底）</text>
+<text x="1080.00" y="180.00" font-size="18" fill="#6b645a" text-anchor="middle" font-weight="400">左视图</text>
+<path d="M910,220 L970,620 L1190,620 L1250,220 Z" fill="#f4ecde" stroke="#2b2925" stroke-width="2"/>
+<path class="view-band" d="M910,220 L959.793,220 L1002.219,620 L970,620 Z" fill="#8fac6b" fill-opacity="0.78"/>
+<path class="view-band" d="M959.793,220 L1200.2069999999999,220 L1157.781,620 L1002.219,620 Z" fill="#7b9aa8" fill-opacity="0.78"/>
+<path class="view-band" d="M1200.2069999999999,220 L1250,220 L1190,620 L1157.781,620 Z" fill="#d8a0a1" fill-opacity="0.78"/>
+<line x1="959.79" y1="220.00" x2="1002.22" y2="620.00" stroke="#2b2925" stroke-width="1.2"/>
+<line x1="1200.21" y1="220.00" x2="1157.78" y2="620.00" stroke="#2b2925" stroke-width="1.2"/>
+<line x1="910.00" y1="220.00" x2="1250.00" y2="220.00" stroke="#2b2925" stroke-width="2"/>
+<line x1="920.00" y1="227.00" x2="1240.00" y2="227.00" stroke="#2b2925" stroke-width="1.2"/>
+<path d="M970,620 L1190,620 L1185,605 L975,605 Z" fill="#23425f" fill-opacity="0.9"/>
+<path d="M928,240 L982,592" fill="none" stroke="#ffffff" stroke-width="6" stroke-opacity="0.28"/>
+<text x="935.00" y="204.00" font-size="17" fill="#2b2925" text-anchor="middle" font-weight="600">受</text>
+<text x="1080.00" y="204.00" font-size="17" fill="#2b2925" text-anchor="middle" font-weight="600">识</text>
+<text x="1225.00" y="204.00" font-size="17" fill="#2b2925" text-anchor="middle" font-weight="600">行</text>
+<text x="1080.00" y="662.00" font-size="13" fill="#6b645a" text-anchor="middle" font-weight="400">色（底）</text>
+<text x="450.00" y="1060.00" font-size="18" fill="#6b645a" text-anchor="middle" font-weight="400">俯视图</text>
+<circle cx="450" cy="850" r="170" fill="#f4ecde" stroke="#2b2925" stroke-width="2"/>
+<circle cx="450" cy="850" r="160" fill="#fffaf0" stroke="#5a5247" stroke-width="1.2"/>
+<path class="petal" d="M339.45,737.11 A158.00,158.00 0 0 1 560.55,737.11 L495.48,803.56 A65.00,65.00 0 0 0 404.52,803.56 Z" fill="#8fac6b" fill-opacity="0.9" stroke="#2b2925" stroke-width="1.4"/>
+<path class="petal" d="M562.89,739.45 A158.00,158.00 0 0 1 562.89,960.55 L496.44,895.48 A65.00,65.00 0 0 0 496.44,804.52 Z" fill="#d98a4e" fill-opacity="0.9" stroke="#2b2925" stroke-width="1.4"/>
+<path class="petal" d="M560.55,962.89 A158.00,158.00 0 0 1 339.45,962.89 L404.52,896.44 A65.00,65.00 0 0 0 495.48,896.44 Z" fill="#d8a0a1" fill-opacity="0.9" stroke="#2b2925" stroke-width="1.4"/>
+<path class="petal" d="M337.11,960.55 A158.00,158.00 0 0 1 337.11,739.45 L403.56,804.52 A65.00,65.00 0 0 0 403.56,895.48 Z" fill="#7b9aa8" fill-opacity="0.9" stroke="#2b2925" stroke-width="1.4"/>
+<line x1="495.96" y1="895.96" x2="561.72" y2="961.72" stroke="#2b2925" stroke-width="1.2"/>
+<line x1="404.04" y1="895.96" x2="338.28" y2="961.72" stroke="#2b2925" stroke-width="1.2"/>
+<line x1="404.04" y1="804.04" x2="338.28" y2="738.28" stroke="#2b2925" stroke-width="1.2"/>
+<line x1="495.96" y1="804.04" x2="561.72" y2="738.28" stroke="#2b2925" stroke-width="1.2"/>
+<circle cx="450" cy="850" r="65" fill="#23425f" stroke="#2f3f4c" stroke-width="1.5"/>
+<circle cx="450" cy="850" r="57" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.15"/>
+<text x="450.00" y="744.00" font-size="20" fill="#2b2925" text-anchor="middle" font-weight="600">受</text>
+<text x="562.00" y="856.00" font-size="20" fill="#2b2925" text-anchor="middle" font-weight="600">想</text>
+<text x="450.00" y="968.00" font-size="20" fill="#2b2925" text-anchor="middle" font-weight="600">行</text>
+<text x="338.00" y="856.00" font-size="20" fill="#2b2925" text-anchor="middle" font-weight="600">识</text>
+<text x="450.00" y="848.00" font-size="22" fill="white" text-anchor="middle" font-weight="600">色</text>
+<text x="450.00" y="872.00" font-size="13" fill="#dbe6ee" text-anchor="middle" font-weight="400">底</text>
+<text x="60.00" y="1108.00" font-size="13" fill="#6b645a" text-anchor="start" font-weight="400">四瓣：受想行识各 90°，竖切通体；色在底。缺一瓣，整条壁缺，水漏。</text>
+<text x="60.00" y="1136.00" font-size="13" fill="#6b645a" text-anchor="start" font-weight="400">主视图可见识/行/想，后壁受被遮；左视图可见受/识/行，右壁想被遮。四瓣都在，不是四块侧板。</text>
+</svg>

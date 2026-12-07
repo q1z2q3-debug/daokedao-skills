@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 540" width="860" height="540" role="img" aria-labelledby="title desc"><title id="title">管 · 五瓣壁（横放）</title><desc id="desc">管壁五瓣：色受想行识；五瓣沿管长纵分，缺一瓣沿全长漏。</desc><style>text{font-family:'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;}</style><rect x="0" y="0" width="860" height="540" fill="#fffdf8"/>
+<text x="40.00" y="52.00" font-size="26" fill="#2b2925" text-anchor="start" font-weight="700">管 · 五瓣壁（横放）</text>
+<text x="40.00" y="82.00" font-size="14" fill="#6b645a" text-anchor="start" font-weight="400">五瓣沿管长纵分，不是五层、不是五段（五断）；缺一瓣，沿全长漏。</text>
+<text x="40.00" y="106.00" font-size="13" fill="#6b645a" text-anchor="start" font-weight="400">管没有底：色也是壁的一瓣。</text>
+<circle cx="250.00" cy="290.00" r="92.00" fill="#d9ecf2" fill-opacity="0.92" stroke="#2f5b57" stroke-width="1"/><circle cx="250.00" cy="290.00" r="50.60" fill="none" stroke="#2f5b57" stroke-width="0.8" stroke-opacity="0.45"/>
+<circle cx="250" cy="290" r="100" fill="none" stroke="#2b2925" stroke-width="1"/>
+<path class="petal missing" d="M384.99,291.88 A135.00,135.00 0 0 1 293.51,417.80 L282.23,384.66 A100.00,100.00 0 0 0 349.99,291.40 Z" fill="#a6543c" fill-opacity="0.12" stroke="#a6543c" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="386.72" y="389.34" font-size="15" fill="#a6543c" text-anchor="middle" font-weight="700">缺 色</text>
+<path class="petal" d="M289.92,418.96 A135.00,135.00 0 0 1 141.90,370.87 L169.93,349.90 A100.00,100.00 0 0 0 279.57,385.53 Z" fill="#e2c39e" fill-opacity="0.92" stroke="#2b2925" stroke-width="1.1"/>
+<text x="197.78" y="450.73" font-size="17" fill="#2b2925" text-anchor="middle" font-weight="700">受</text>
+<path class="petal" d="M139.69,367.82 A135.00,135.00 0 0 1 139.69,212.18 L168.29,232.36 A100.00,100.00 0 0 0 168.29,347.64 Z" fill="#bfd3c6" fill-opacity="0.92" stroke="#2b2925" stroke-width="1.1"/>
+<text x="81.00" y="290.00" font-size="17" fill="#2b2925" text-anchor="middle" font-weight="700">想</text>
+<path class="petal" d="M141.90,209.13 A135.00,135.00 0 0 1 289.92,161.04 L279.57,194.47 A100.00,100.00 0 0 0 169.93,230.10 Z" fill="#8fb0a9" fill-opacity="0.92" stroke="#2b2925" stroke-width="1.1"/>
+<text x="197.78" y="129.27" font-size="17" fill="#2b2925" text-anchor="middle" font-weight="700">行</text>
+<path class="petal" d="M293.51,162.20 A135.00,135.00 0 0 1 384.99,288.12 L349.99,288.60 A100.00,100.00 0 0 0 282.23,195.34 Z" fill="#b8cbd8" fill-opacity="0.92" stroke="#2b2925" stroke-width="1.1"/>
+<text x="386.72" y="190.66" font-size="17" fill="#2b2925" text-anchor="middle" font-weight="700">识</text>
+<line x1="348.00" y1="290.00" x2="387.00" y2="290.00" stroke="#2b2925" stroke-width="1.3"/>
+<line x1="280.28" y1="383.20" x2="292.34" y2="420.29" stroke="#2b2925" stroke-width="1.3"/>
+<line x1="170.72" y1="347.60" x2="139.16" y2="370.53" stroke="#2b2925" stroke-width="1.3"/>
+<line x1="170.72" y1="232.40" x2="139.16" y2="209.47" stroke="#2b2925" stroke-width="1.3"/>
+<line x1="280.28" y1="196.80" x2="292.34" y2="159.71" stroke="#2b2925" stroke-width="1.3"/>
+<text x="250.00" y="296.00" font-size="18" fill="#2f5b57" text-anchor="middle" font-weight="700">水</text>
+<line x1="322.00" y1="342.31" x2="419.08" y2="412.85" stroke="#2f5b57" stroke-width="2.2"/><polygon points="419.08,412.85 410.28,410.99 414.59,405.05" fill="#2f5b57"/><path d="M322.00,342.31 q6,-10 12,0 q6,10 12,0" fill="none" stroke="#d9ecf2" stroke-width="7" stroke-opacity="0.85"/><text x="433.65" y="427.43" font-size="14" fill="#2f5b57" text-anchor="middle" font-weight="700">漏</text>
+<text x="670.00" y="208.00" font-size="14" fill="#6b645a" text-anchor="middle" font-weight="400">横放</text>
+<path d="M540 230 L800 230 L800 330 L540 330 Z" fill="#f3e7d2" stroke="#2b2925" stroke-width="1.3"/>
+<ellipse cx="540" cy="280.0" rx="22" ry="50" fill="#d9ecf2" stroke="#2b2925" stroke-width="1.1"/>
+<ellipse cx="540" cy="280.0" rx="13" ry="34" fill="#2f5b57" fill-opacity="0.22" stroke="none"/>
+<ellipse cx="800" cy="280.0" rx="22" ry="50" fill="#d9ecf2" stroke="#2b2925" stroke-width="1.1"/>
+<ellipse cx="800" cy="280.0" rx="13" ry="34" fill="#2f5b57" fill-opacity="0.22" stroke="none"/>
+<rect x="568" y="266.0" width="220" height="28" rx="5" fill="#2b2925" fill-opacity="0.92"/>
+<text x="678.00" y="285.00" font-size="13" fill="#f7f3ea" text-anchor="middle" font-weight="700">缺一瓣</text>
+<line x1="620.00" y1="265.00" x2="602.00" y2="222.00" stroke="#2f5b57" stroke-width="1.3"/><polygon points="602.00,222.00 607.10,226.79 601.84,229.00" fill="#2f5b57"/>
+<line x1="660.00" y1="265.00" x2="642.00" y2="222.00" stroke="#2f5b57" stroke-width="1.3"/><polygon points="642.00,222.00 647.10,226.79 641.84,229.00" fill="#2f5b57"/>
+<line x1="700.00" y1="265.00" x2="682.00" y2="222.00" stroke="#2f5b57" stroke-width="1.3"/><polygon points="682.00,222.00 687.10,226.79 681.84,229.00" fill="#2f5b57"/>
+<text x="670.00" y="374.00" font-size="12" fill="#6b645a" text-anchor="middle" font-weight="400">一瓣缺，沿全长漏</text>
+<text x="40.00" y="510.00" font-size="13" fill="#6b645a" text-anchor="start" font-weight="400">杯：色为底；管：色亦一瓣。五瓣是周向分瓣，不是同心层，也不是五断。</text>
+</svg>

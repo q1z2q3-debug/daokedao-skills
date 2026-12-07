@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" width="900" height="720" role="img" aria-labelledby="title desc"><title id="title">杯 · 四瓣壁（斜视）</title><desc id="desc">斜俯视杯：色为底，受想行识四瓣竖壁；杯口为椭圆，能看见内壁与杯底。</desc><style>text{font-family:'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;}</style><rect x="0" y="0" width="900" height="720" fill="#fffdf8"/>
+<defs><linearGradient id="cupGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".78"/><stop offset=".45" stop-color="#dcece9" stop-opacity=".36"/><stop offset="1" stop-color="#9fc4bd" stop-opacity=".28"/></linearGradient><radialGradient id="void" cx=".5" cy=".42" r=".7"><stop offset="0" stop-color="#d9ecf2" stop-opacity=".62"/><stop offset="1" stop-color="#d9ecf2" stop-opacity=".06"/></radialGradient></defs>
+<text x="40.00" y="52.00" font-size="26" fill="#2b2925" text-anchor="start" font-weight="700">杯 · 四瓣壁（斜视）</text>
+<text x="40.00" y="82.00" font-size="14" fill="#6b645a" text-anchor="start" font-weight="400">斜俯视：看得见杯口、四瓣竖壁和杯底；不是平面正视图。</text>
+<text x="40.00" y="106.00" font-size="13" fill="#6b645a" text-anchor="start" font-weight="400">色为底；受、想、行、识为四瓣壁。</text>
+<ellipse cx="440.00" cy="630.00" rx="216.00" ry="24" fill="#2b2925" fill-opacity="0.07"/>
+<path d="M275.00,200.00 C275.00,414.50 292.00,519.80 310.00,590.00 L550.00,590.00 C568.00,519.80 625.00,414.50 625.00,200.00 C546.25,265.28 353.75,265.28 275.00,200.00 Z" fill="url(#cupGlass)" stroke="#2b2925" stroke-width="1.3"/>
+<path d="M303.00,200.00 C303.00,414.50 331.60,527.60 343.60,590.00 L516.40,590.00 C528.40,527.60 597.00,414.50 597.00,200.00 Z" fill="url(#void)" stroke="none"/>
+<ellipse cx="450.00" cy="200.00" rx="175.00" ry="68.00" fill="none" stroke="#2b2925" stroke-width="1.4"/>
+<ellipse cx="450.00" cy="200.00" rx="157.50" ry="53.04" fill="#eaf4f5" fill-opacity="0.22" stroke="none"/>
+<ellipse cx="430.00" cy="590.00" rx="110.40" ry="36.00" fill="#d8b08a" fill-opacity="0.66" stroke="#2b2925" stroke-width="1.2"/>
+<ellipse cx="430.00" cy="590.00" rx="93.60" ry="28.80" fill="#e2c39e" fill-opacity="0.35" stroke="none"/>
+<path class="petal" d="M275.00,202.00 C281.00,334.60 302.00,480.00 310.00,597.00 L370.00,591.00 C378.00,474.00 356.50,393.49 362.50,260.89 Z" fill="#e2c39e" fill-opacity="0.56" stroke="#2b2925" stroke-width="0.9"/>
+<path class="petal" d="M362.50,260.89 C368.50,393.49 362.00,480.00 370.00,597.00 L430.00,591.00 C438.00,474.00 444.00,402.60 450.00,270.00 Z" fill="#bfd3c6" fill-opacity="0.56" stroke="#2b2925" stroke-width="0.9"/>
+<path class="petal" d="M450.00,270.00 C456.00,402.60 422.00,480.00 430.00,597.00 L490.00,591.00 C498.00,474.00 531.50,393.49 537.50,260.89 Z" fill="#8fb0a9" fill-opacity="0.56" stroke="#2b2925" stroke-width="0.9"/>
+<path class="petal" d="M537.50,260.89 C543.50,393.49 482.00,480.00 490.00,597.00 L550.00,591.00 C558.00,474.00 619.00,334.60 625.00,202.00 Z" fill="#b8cbd8" fill-opacity="0.56" stroke="#2b2925" stroke-width="0.9"/>
+<text x="450.00" y="100.00" font-size="15" fill="#6b645a" text-anchor="middle" font-weight="400">杯 · 斜视</text>
+<text x="285.00" y="164.00" font-size="19" fill="#2b2925" text-anchor="middle" font-weight="700">受</text>
+<text x="370.00" y="132.00" font-size="19" fill="#2b2925" text-anchor="middle" font-weight="700">想</text>
+<text x="530.00" y="132.00" font-size="19" fill="#2b2925" text-anchor="middle" font-weight="700">行</text>
+<text x="615.00" y="164.00" font-size="19" fill="#2b2925" text-anchor="middle" font-weight="700">识</text>
+<text x="430.00" y="470.00" font-size="20" fill="#2f5b57" text-anchor="middle" font-weight="700">容</text>
+<ellipse cx="430" cy="458" rx="78" ry="100" fill="none" stroke="#2f5b57" stroke-width="1" stroke-opacity="0.24" stroke-dasharray="4 6"/>
+<line x1="430.00" y1="625.00" x2="430.00" y2="598.00" stroke="#6b645a" stroke-width="1"/>
+<text x="430.00" y="650.00" font-size="16" fill="#2b2925" text-anchor="middle" font-weight="700">色（底）</text>
+<text x="40.00" y="690.00" font-size="13" fill="#6b645a" text-anchor="start" font-weight="400">杯口是椭圆：斜看才见内壁；四瓣仍是竖切通体。</text>
+</svg>

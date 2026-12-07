@@ -9,3 +9,8 @@
 - `runze-daokedao-yili-fig` 增 `scripts/paint1.py`：白描稿「设色上纸」——纸底、纸纹、分区淡彩、四边压旧、右下朱印，出 1328 宽 JPG。
 - `storykit.py` 回抄第 25/26 批画具：`hed/back/side/case_/footprint/coat/bowl`（含 `guan`、`coffin` 等已在库内）。
 - 插件清单版本 1.0.1。
+
+## v1.0.2　2026-12-07
+
+- `runze-daokedao-yili-fig` 增 `scripts/lj1.py`：图一 Pillow 分层作画引擎（纸本直出，不经 SVG），含人物四姿与器物画具。
+- 增 `references/lj1.md`：分层顺序、画具清单、三条铁律（衣袍填纸色／列距≥90／产物名须等于占位 key）。

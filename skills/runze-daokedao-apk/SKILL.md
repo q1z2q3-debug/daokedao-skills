@@ -50,6 +50,17 @@ cd dist/apk-<slug> && ./build_apk.sh
 
 产物落 `dist/<out>-v<name>.apk`。手工链不拉 gradle，约 1 分钟；CI 走 `apk.yml`（需 `gradlew`，模板已带）。
 
+**正式签名（必用，别用 debug 包交付）**：`build_apk.sh` 默认用 `.debug.keystore` 签，审计「签名」门必 FAIL。对齐系列统一证书，用 `build/aligned.apk` 重签：
+
+```bash
+apksigner sign --ks /home/user/keys/runze-release.keystore --ks-key-alias runze \
+  --ks-pass pass:$(cat /home/user/keys/runze-release.pass) --key-pass pass:$(cat /home/user/keys/runze-release.pass) \
+  --v1-signing-enabled true --v2-signing-enabled true --v3-signing-enabled true \
+  --out dist/<out>-v<name>.apk dist/apk-<slug>/build/aligned.apk
+```
+
+签完证书即 `ab46bead…`（`apksigner verify --print-certs` 可核），重签后体积会略增（v1 块），**SHA 必变**——书库 `docs/dl`、总站 `docs/apk`（本地副本，不入库）、总站 `SHA256SUMS`、Release 资产（先 DELETE asset 再同名重传）四处都要按新哈希/新体积更新。
+
 ## 五条验收（缺一不算完成）
 
 1. **清单**：`aapt2 dump badging` 见 `package=…`、`versionCode`、`application-label`、`launchable-activity`，`minSdkVersion 21`、`targetSdkVersion 35`。
@@ -63,6 +74,10 @@ cd dist/apk-<slug> && ./build_apk.sh
 - **书库**：`cp dist/<out>-v<name>.apk docs/dl/<out>-v<name>.apk`；`cd docs/dl && sha256sum *.apk > SHA256SUMS.txt`；首页按钮下加下载块，块用 `<!-- apk-dl:start --> / <!-- apk-dl:end -->` 包住（灌资产时会自动剥除，包内不留死链）。若首页由生成器出，**改模板**，别只改产物。
 - **总站**（`runze-daokedao`）：按 `docs/APK-PUBLISHING.md` 收口——APK 进 `docs/apk/<slug>-<ver>.apk`、`build.py` 加 `APK_BOOKS` 条目、`segno` 出二维码（编码总站短链、`error=h`、`crispEdges`）、重算 `SHA256SUMS.txt`、`python3 build.py` 重建。书名未入册的（如《论语》尚未进总站书目）先入册，再挂包，不虚设入口。
 - **私库**：把本工程的 `apk-config.json`、`build_apk_assets.py`、`build.sh` 与配置差异回灌 `runze-core-vault/projects/<书>/`，并在 `catalog/links.md` 记新直链。
+
+- `AndroidManifest.xml` 必须落 `app/src/main/`；放工程根时 `build_apk.sh` 报 `can't read app/src/main/AndroidManifest.xml`。
+- 首页下载块进生成器：在站点生成器里加 `apk_block(ver)`（包不存在返回空串），并把两条 `apk-dl` 标记写进 `apk-config.json` 的 `strip_blocks`，否则重灌资产会把死链带进包。
+- `apk_audit.py` 的 `BOOKS` 是硬编码清单：新书未入册则 audit 报「合计 0 部」；先补 `('<slug>', '<repo>', '<书名>')` 再审。它读的是 `{chats}/<repo>/VERSION` 与 `{chats}/runze-daokedao/docs/apk/`，`--chats` 需传一个扁平目录（各仓软链进去即可）。
 
 ## 硬规矩
 

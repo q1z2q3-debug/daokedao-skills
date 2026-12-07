@@ -1,3 +1,7 @@
+## 1.0.11　2026-12-07
+- `runze-daokedao-apk`：补「正式签名」段（`/home/user/keys/runze-release.keystore`、alias `runze`，签后证书 ab46bead、体积与 SHA 必变、四处同步）；坑补 Manifest 须落 `app/src/main/`、首页下载块要进生成器 + `strip_blocks`、`apk_audit.py` 的 `BOOKS` 硬编码需补当册且 `--chats` 要扁平目录（各仓软链）。
+- `runze-daokedao-yili-fig`：补收 `lj1h.py`、`lj1i.py`、`lj1j.py`（442–458 器物图谱与王制图谱引擎）。
+
 ## 1.0.8　2026-12-07
 
 - runze-daokedao-yili-fig：收 `scripts/lj1g.py`（礼记图一第 33 批，课 430–441 图谱与人物并置）；

@@ -14,3 +14,7 @@
 
 - `runze-daokedao-yili-fig` 增 `scripts/lj1.py`：图一 Pillow 分层作画引擎（纸本直出，不经 SVG），含人物四姿与器物画具。
 - 增 `references/lj1.md`：分层顺序、画具清单、三条铁律（衣袍填纸色／列距≥90／产物名须等于占位 key）。
+
+## v1.0.3　2026-12-07
+
+- 增 `runze-daokedao-yili-fig/scripts/lj1b.py`（第批分文件写法）与札记：社树叶为柔团、卧地者单立 `lying`、平铺器物须够大。

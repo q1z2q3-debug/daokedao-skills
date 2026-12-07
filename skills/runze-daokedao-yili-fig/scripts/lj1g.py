@@ -53,13 +53,14 @@ def risestairs(d, x0, ybase, w, n=4, h=64):
     return pts
 
 
-def peak3(d, x0, x1, ybase, w=1.4, col=INK):
+def peak3(d, x0, x1, ybase, w=1.4, col=INK, scale=1.0):
     """三重尖峰山：三峰两谷，峰高不等。"""
     span = x1 - x0
     pts = [(x0, ybase)]
     for i, (cx, top) in enumerate(((0.20, 96), (0.50, 152), (0.80, 118))):
         ax = x0 + span * cx
-        valley = ybase - 34
+        valley = ybase - 34 * scale
+        top = top * scale
         pts.append((ax - span * 0.14, valley))
         pts.append((ax, ybase - top))
         pts.append((ax + span * 0.14, valley))

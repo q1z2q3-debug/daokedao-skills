@@ -1,3 +1,9 @@
+## 1.0.8　2026-12-07
+
+- runze-daokedao-yili-fig：收 `scripts/lj1g.py`（礼记图一第 33 批，课 430–441 图谱与人物并置）；
+  `references/lj1.md` 追加「第 33 批补记」八条：altar 台面收分与竖直立面、plateau 出檐、台阶须落地、
+  竹简密度、两框不可嵌套、点与引线衔接、仰面者与虚线长度。
+
 ## 1.0.7　2026-12-07
 
 - runze-daokedao-yili-fig：收 `scripts/lj1f.py`（礼记图一第 32 批，课 418–429 图示型精描）；

@@ -1,3 +1,10 @@
+## 1.0.13　2026-12-09
+- 新增 `runze-vizbit-canvas`：vizbit 画布（智能画布 AIGC）编排技能——一镜一节点、「定人定地定时」三定提示词母句、生成历史回溯复现、成品落盘验收；画布 MCP 未就绪时的回退表（image-gen／video-gen／video-remix／tts），并在交付说明中标明来源。附 `references/prompt-recipes.md`：漫剧分镜镜表与营销图三件套两套配方、回溯三步、返工对照。
+- 元数据补齐：`plugin.json` 收 `runze-devto-push`（1.0.12 漏收）与 `runze-vizbit-canvas`；`VERSION`／`plugin.json`／`marketplace.json` 与技能数（13）统一。
+
+## 1.0.12　2026-12-08
+- 新增 `runze-devto-push`：dev.to 发布（HTML→MD、台账去重、PUT 更新、四标签上限与坑）。
+
 ## 1.0.11　2026-12-07
 - `runze-daokedao-apk`：补「正式签名」段（`/home/user/keys/runze-release.keystore`、alias `runze`，签后证书 ab46bead、体积与 SHA 必变、四处同步）；坑补 Manifest 须落 `app/src/main/`、首页下载块要进生成器 + `strip_blocks`、`apk_audit.py` 的 `BOOKS` 硬编码需补当册且 `--chats` 要扁平目录（各仓软链）。
 - `runze-daokedao-yili-fig`：补收 `lj1h.py`、`lj1i.py`、`lj1j.py`（442–458 器物图谱与王制图谱引擎）。

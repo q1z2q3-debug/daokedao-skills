@@ -8,9 +8,9 @@
     {
       "name": "runze-daokedao",
       "source": "./",
-      "description": "润泽说 道可道：东方经典数字化出版工作台（11 个技能）",
-      "version": "1.0.8"
+      "description": "润泽说 道可道：东方经典数字化出版工作台（13 个技能：典籍白描／诗经配图／分层作画／成书发布／APK／仓库治理／吟诵音轨／三才五蕴／认知网关／dev.to 发布／vizbit 画布）",
+      "version": "1.0.13"
     }
   ],
-  "version": "1.0.11"
+  "version": "1.0.13"
 }

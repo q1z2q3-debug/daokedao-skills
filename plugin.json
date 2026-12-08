@@ -1,6 +1,6 @@
 {
   "name": "runze-daokedao",
-  "version": "1.0.11",
+  "version": "1.0.13",
   "description": "润泽说 道可道：东方经典数字化出版工作台。典籍白描图、诗经配图与短片、分层代码作画、成书与发布、APK 打包、仓库治理、吟诵音轨、三才五蕴图示与三维模型。",
   "author": {
     "name": "乔忠（润泽）",
@@ -72,6 +72,16 @@
       "name": "btcu-cognitive-layer",
       "path": "skills/btcu-cognitive-layer",
       "summary": "BTCU 认知网关：命中复用、冲突转人工、未命中写回"
+    },
+    {
+      "name": "runze-devto-push",
+      "path": "skills/runze-devto-push",
+      "summary": "dev.to 发布：HTML→MD、front matter 约定、台账去重与 PUT 更新、四标签上限"
+    },
+    {
+      "name": "runze-vizbit-canvas",
+      "path": "skills/runze-vizbit-canvas",
+      "summary": "vizbit 画布编排：一镜一节点、三定提示词母句、历史回溯复现、未就绪回退"
     }
   ]
 }

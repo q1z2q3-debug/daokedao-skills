@@ -1,6 +1,6 @@
 # 润泽说 道可道 · 技能与插件集
 
-东方经典数字化出版的工作台。11 个技能，一套插件清单，随书库一起演进。
+东方经典数字化出版的工作台。13 个技能，一套插件清单，随书库一起演进。
 
 - 书库总站：https://q1z2q3-debug.github.io/runze-daokedao/
 - 礼记：https://q1z2q3-debug.github.io/daokedao-liji/
@@ -33,6 +33,8 @@ cp -r daokedao-skills/skills/* ~/.doubao/agent_mode/workspace/.user_skills/
 | `sancai-wuyun-3d` | 三才五蕴可旋转三维模型页 |
 | `sancai-wuyun-diagrams` | 三才五蕴杯／管模型 SVG |
 | `btcu-cognitive-layer` | BTCU 认知网关（复用判准、冲突转人工） |
+| `runze-devto-push` | dev.to 发布（HTML→MD、台账去重、四标签上限） |
+| `runze-vizbit-canvas` | vizbit 画布编排（一镜一节点、三定母句、历史回溯） |
 
 ## 两条画线
 

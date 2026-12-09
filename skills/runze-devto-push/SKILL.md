@@ -16,7 +16,9 @@ DEVTO_KEY=...        # dev.to → Settings → Extensions → DEV Community API 
 GITHUB_TOKEN=...     # 取远端仓 HTML 源页时用（可选）
 ```
 
-- 读数顺序：环境变量 `DEVTO_KEY` → 技能目录 `.env`。
+- 读数顺序：环境变量 `DEVTO_KEY` → 技能目录 `.env` → **加密凭据库**（首选，长期有效）。
+- 凭据库：`~/.daokedao-vault/credentials.enc`（AES-256-CBC/PBKDF2，密钥 `~/.config/dkv/cred.key`，均 600）；取键 `bash ~/.daokedao-vault/cred devto`。
+- 一步到位：`source scripts/devto_env.sh`，导出 `DEVTO_KEY` 后再跑 `devto_push.py`。
 - **任何回复、日志、提交、回单里都不得出现密钥原文。**
 
 账号：`q1z2q3debug`（显示名 RUNZEAI），主页 `https://dev.to/q1z2q3debug`；接口基址 `https://dev.to/api`，鉴权头 `api-key`。

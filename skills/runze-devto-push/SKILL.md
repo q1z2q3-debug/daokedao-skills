@@ -39,6 +39,18 @@ python3 scripts/html2md.py --src <页面>.html --out <篇名>.md \
 
 转换规则对应本系列页结构：`h1` 不进正文；`.sub` → 斜体副题；`.note/.ji/.z` → 引用块；`h2` 的 `span.k` 并入括号；`b/strong` → `**…**`；`.band` → `— × —` 分隔。
 
+### 1b) 人物页 → 精致排版 Markdown（首选，含义理图）
+
+```
+python3 scripts/polish_person.py --src docs/renwu-xxx.html --out "<篇名>.md" \
+  --title "五蕴讲人物｜某某：以X为身的人" \
+  --fig ls15-23-yili --figcaption "图二 · 石与笔：存与评"
+```
+
+- 版式：开篇「五蕴皆空」读法引 blockquote → 斜体小注 → 每节 `## 一 · 色　·　杯底` → **整句断语提为 blockquote**（读起来有停顿、有节奏）→「六 空」处插义理图 → 材料补记转 bullet（`- **史〔史〕**…`）→ 页脚三行纯链接。
+- 图须先渲 PNG 并推 Pages：`cairosvg.svg2png(..., output_width=1520)`，存 `docs/fig/<key>.png`；**dev.to 不吃 SVG 外链，只吃 PNG/位图**。Pages 发布后先 `curl` 验 200，再发。
+- 页脚链接要**独立成行、不与 `**` 相邻**，否则 dev.to 会把整段（含星号与全角空格）当成一个 URL 自动链接，读者点进去是 404。
+
 ### 2) 发布 / 更新
 
 ```

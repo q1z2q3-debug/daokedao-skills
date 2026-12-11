@@ -1,8 +1,12 @@
 # -*- coding: utf-8 -*-
-"""人物页 -> dev.to 精致排版 Markdown（含义理图 PNG 外链）"""
-import re, sys, argparse, json, os
+"""人物页 -> dev.to 排版 Markdown。两种版式：
+   --style apple  苹果式极简：一句一段、少加粗、只留一处引用，图先导
+   --style ikea   宜家式说明：编号小标题、要点清单、短句直给
+"""
+import re, argparse, os
 
 B = "https://q1z2q3-debug.github.io/daokedao-ershisi"
+
 
 def clean(s):
     s = s.replace("<b>", "**").replace("</b>", "**").replace("<strong>", "**").replace("</strong>", "**")
@@ -10,15 +14,13 @@ def clean(s):
     s = re.sub(r'<span[^>]*>(.*?)</span>', r'\1', s)
     s = re.sub(r'<a[^>]*href="([^"]*)"[^>]*>(.*?)</a>', r'\2', s)
     s = re.sub(r'<[^>]+>', '', s)
-    s = s.replace("&nbsp;", " ").replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
-    return s.strip()
+    return s.replace("&nbsp;", " ").replace("&amp;", "&").strip()
 
-def build(src, figkey, title, figcaption, out):
-    html = open(src, encoding="utf-8").read()
+
+def split_sections(html):
     body = html.split("<body>")[1]
     h1 = clean(re.search(r"<h1>(.*?)</h1>", body).group(1))
     note = clean(re.search(r'<p class="note">(.*?)</p>', body).group(1))
-
     blocks = []
     for m in re.finditer(r'(<h2>.*?</h2>)|(<div class="band">(.*?)</div>)|(<p[^>]*>.*?</p>)', body, re.S):
         if m.group(1):
@@ -27,89 +29,150 @@ def build(src, figkey, title, figcaption, out):
             blocks.append(("band", clean(m.group(3))))
         else:
             blocks.append(("p", m.group(4)))
+    return h1, note, blocks
 
-    md = []
-    md.append("")
-    md.append("> **「五蕴皆空」读法**｜依《心经》五蕴义理：色为杯底，受想行识合围为壁；缘聚则相显，缘散则相消，有相可用而无体可执。此模型为润泽说自建譬喻，非经论原有名相。")
-    md.append("")
-    md.append(f"*{note}*")
-    md.append("")
 
-    in_material = False
+def parse_heading(raw):
+    t = raw[4:-5]
+    k = re.search(r'<span class="k">(.*?)</span>', t)
+    main = clean(re.sub(r'<span class="k">.*?</span>', '', t)).replace("　", " ")
+    return main.strip(), (clean(k.group(1)).strip() if k else "")
+
+
+def paragraphs(blocks):
+    """产出 (kind, payload)：('h', (main, sub)) / ('p', (text, is_bold_only, cls)) / ('band', name)"""
+    out = []
     for kind, raw in blocks:
         if kind == "h":
-            t = raw[4:-5]
-            k = re.search(r'<span class="k">(.*?)</span>', t)
-            main = clean(re.sub(r'<span class="k">.*?</span>', '', t))
-            head = main.replace("　", "　")
-            if k:
-                md.append(f"## {head} · {clean(k.group(1))}")
-            else:
-                md.append(f"## {head}")
-            md.append("")
-            if main.startswith("六　空"):
-                md.append(f"![{figcaption}]({B}/fig/{figkey}.png)")
-                md.append("")
-                md.append(f"*{figcaption}　·　义理图（可放大看）*")
-                md.append("")
-            continue
+            out.append(("h", parse_heading(raw)))
+        elif kind == "band":
+            out.append(("band", raw))
+        else:
+            cls = re.search(r'class="([^"]*)"', raw)
+            cls = cls.group(1) if cls else ""
+            inner = re.sub(r'^<p[^>]*>|</p>$', '', raw)
+            txt = clean(inner)
+            if not txt:
+                continue
+            bold_only = inner.strip().startswith("<b>") and inner.strip().endswith("</b>")
+            out.append(("p", (txt, bold_only, cls)))
+    return out
+
+
+def apple(items, fig, figcap):
+    md = []
+    figline = [f"![{figcap}]({B}/fig/{fig}.png)", "", f"*{figcap}*", ""]
+    in_mat = False
+    first_img_done = False
+    for kind, val in items:
         if kind == "band":
-            if raw in ("材料补记",):
-                in_material = True
-                md.append("## 材料补记")
-                md.append("")
-            elif raw == "卷终":
-                md.append("## 卷终记")
-                md.append("")
+            if val == "材料补记":
+                in_mat = True
+                md += ["## 材料补记", ""]
             continue
-        # paragraph
-        cls = re.search(r'class="([^"]*)"', raw)
-        p = re.sub(r'^<p[^>]*>|</p>$', '', raw)
-        txt = clean(p)
-        if not txt:
+        if kind == "h":
+            main, sub = val
+            if main.startswith("附"):
+                continue
+            sub2 = sub.replace("　", " · ")
+            md += [f"## {main}" + (f"　{sub2}" if sub2 and "三才" not in main else ""), ""]
+            if sub and "　" in sub:
+                pass
+            if main.startswith("六") and not first_img_done:
+                md += figline
+                first_img_done = True
             continue
-        if cls and "end" in cls.group(1):
+        txt, bold_only, cls = val
+        if "end" in cls:
             continue
-        if cls and "note" in cls.group(1):
-            # 材料域说明行，保留为斜体小字
+        if "note" in cls:
             if "按体例" in txt:
-                md.append(f"*{txt}*")
-                md.append("")
+                md += [f"*{txt}*", ""]
             continue
-        if txt.startswith("五蕴问："):
-            rest = txt[len("五蕴问："):].strip().strip("*")
-            md.append("> **五蕴问。**" + rest)
-            md.append("")
+        if main_is_note := (txt.startswith("五蕴问：")):
+            md += ["> **问。**" + txt[len("五蕴问："):].strip().strip("*"), ""]
             continue
-        if re.match(r"^[一二三四五六七八九十]、", txt) and len(txt) < 60:
-            pass
-        if in_material and re.match(r"^(史|文|考)〔", txt.lstrip("*")):
+        if in_mat and re.match(r"^(史|文|考)〔", txt.lstrip("*")):
             t0 = txt.replace("**", "")
             mm = re.match(r'^(史〔[^〕]*〕|文〔[^〕]*〕|考〔[^〕]*〕)(.*)', t0)
-            md.append(("- **%s**%s" % (mm.group(1), mm.group(2))) if mm else ("- " + t0))
-            md.append("")
+            md += [("- %s%s" % (mm.group(1), mm.group(2).strip())) if mm else ("- " + t0), ""]
             continue
-        if p.strip().startswith("<b>") and p.strip().endswith("</b>"):
-            md.append("> " + txt)
-            md.append("")
+        bare = txt.replace("**", "")
+        if bare.startswith("依模型配属"):
+            md += [f"*{bare}*", ""]
             continue
-        if txt.startswith(("十二字可括", "判语一句")):
-            md.append("**" + txt.strip("*") + "**")
-            md.append("")
+        if bold_only or bare.startswith(("此", "受之要", "想蕴之限", "行蕴之习", "识蕴之薄", "最深一处", "判语一句", "十二字")):
+            md += [bare, ""]
             continue
-        md.append(txt)
-        md.append("")
+        md += [bare, ""]
+    if not first_img_done:
+        md += figline
+    return md
 
-    md.append("---")
-    md.append("")
-    md.append(f"原页（GitHub Pages）：{B}/{os.path.basename(src)}")
-    md.append("")
-    md.append(f"卷十五纲目：{B}/gangmu15.html")
-    md.append("")
-    md.append("系列仓库：https://github.com/q1z2q3-debug/daokedao-ershisi")
-    md.append("")
-    md.append("*《润泽说 道可道之读史》：读事依九向（体、事、文、笔、势、制、义、批、疑），读人依五蕴（色受想行识）。以九向读一章，以五蕴读一人；解读以企及大道为归，不以文本同频为足。*")
-    md.append("")
+
+def ikea(items, fig, figcap):
+    md = []
+    md += ["**怎么读**：三步——① 先看〈问〉；② 逐瓣看色受想行识；③ 最后读〈是名〉与义理图。", ""]
+    md += ["---", ""]
+    md += [f"![{figcap}]({B}/fig/{fig}.png)", "", f"*{figcap}*", ""]
+    in_mat = False
+    n = 0
+    for kind, val in items:
+        if kind == "band":
+            if val == "材料补记":
+                in_mat = True
+                md += ["## 材料补记", ""]
+            continue
+        if kind == "h":
+            main, sub = val
+            if main.startswith("附"):
+                continue
+            if main.startswith("材料"):
+                continue
+            n += 1
+            core = re.sub(r'^[一二三四五六七八九十]+\s*', '', main)
+            sub2 = sub.replace("　", " · ")
+            md += [f"## {n:02d}　{core}" + (f"　·　{sub2}" if sub2 else ""), ""]
+            continue
+        txt, bold_only, cls = val
+        if "end" in cls:
+            continue
+        if "note" in cls:
+            if "按体例" in txt:
+                md += [f"*{txt}*", ""]
+            continue
+        if txt.startswith("五蕴问："):
+            md += ["> **这一问**", ">", "> " + txt[len("五蕴问："):].strip().strip("*"), ""]
+            continue
+        if in_mat and re.match(r"^(史|文|考)〔", txt.lstrip("*")):
+            t0 = txt.replace("**", "")
+            mm = re.match(r'^(史〔[^〕]*〕|文〔[^〕]*〕|考〔[^〕]*〕)(.*)', t0)
+            md += [("- **%s**%s" % (mm.group(1), mm.group(2))) if mm else ("- " + t0), ""]
+            continue
+        bare = txt.replace("**", "")
+        if bold_only or bare.startswith(("此", "受之要", "想蕴之限", "行蕴之习", "识蕴之薄", "最深一处", "判语一句")):
+
+            md += ["- " + bare, ""]
+        else:
+            md += [bare, ""]
+    return md
+
+
+def build(src, figkey, title, figcaption, out, style="apple"):
+    html = open(src, encoding="utf-8").read()
+    h1, note, blocks = split_sections(html)
+    items = paragraphs(blocks)
+    body = apple(items, figkey, figcaption) if style == "apple" else ikea(items, figkey, figcaption)
+
+    md = []
+    md += ["> 色为杯底，受想行识合围为壁；缘聚则相显，缘散则相消，有相可用而无体可执。", ""]
+    md += [f"*{note}*", ""]
+    md += body
+    md += ["---", ""]
+    md += [f"原页：{B}/{os.path.basename(src)}", ""]
+    md += [f"卷十五纲目：{B}/gangmu15.html", ""]
+    md += ["系列仓库：https://github.com/q1z2q3-debug/daokedao-ershisi", ""]
+    md += ["*读事依九向，读人依五蕴。解读以企及大道为归，不以文本同频为足。*", ""]
 
     fm = "\n".join([
         "---",
@@ -126,12 +189,14 @@ def build(src, figkey, title, figcaption, out):
     open(out, "w", encoding="utf-8").write(fm + "\n".join(md))
     print("写出", out, len(fm + "\n".join(md)))
 
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--title", required=True)
     ap.add_argument("--fig", required=True)
-    ap.add_argument("--figcaption", default="图二 · 义理图")
+    ap.add_argument("--figcaption", default="义理图")
+    ap.add_argument("--style", default="apple", choices=["apple", "ikea"])
     a = ap.parse_args()
-    build(a.src, a.fig, a.title, a.figcaption, a.out)
+    build(a.src, a.fig, a.title, a.figcaption, a.out, a.style)

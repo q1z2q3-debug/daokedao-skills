@@ -47,7 +47,10 @@ python3 scripts/polish_person.py --src docs/renwu-xxx.html --out "<篇名>.md" \
   --fig ls15-23-yili --figcaption "图二 · 石与笔：存与评"
 ```
 
-- 版式：开篇「五蕴皆空」读法引 blockquote → 斜体小注 → 每节 `## 一 · 色　·　杯底` → **整句断语提为 blockquote**（读起来有停顿、有节奏）→「六 空」处插义理图 → 材料补记转 bullet（`- **史〔史〕**…`）→ 页脚三行纯链接。
+- 两套版式，`--style apple|ikea`，默认 `apple`：
+  - **apple（苹果式）**：一句一段、去掉整屏加粗，节标题 `## 一 色　杯壁之一 · 感受`，全篇只留一个引用（〈问〉），断语作正文不加重，义理图紧跟「六 空」标题先出图，材料补记细目列表，页脚三行纯链接。安静、留白多，适合长文连读。
+  - **ikea（宜家式）**：开篇「怎么读：三步」＋编号小标题 `## 02　色　·　杯底`，每条关键断语化为要点 bullet，像说明书，适合扫读。
+- 义理图统一放「六 空」处（apple）或开篇（ikea），figcaption 去掉「图二 · 」前缀，只留图题。
 - 图须先渲 PNG 并推 Pages：`cairosvg.svg2png(..., output_width=1520)`，存 `docs/fig/<key>.png`；**dev.to 不吃 SVG 外链，只吃 PNG/位图**。Pages 发布后先 `curl` 验 200，再发。
 - 页脚链接要**独立成行、不与 `**` 相邻**，否则 dev.to 会把整段（含星号与全角空格）当成一个 URL 自动链接，读者点进去是 404。
 

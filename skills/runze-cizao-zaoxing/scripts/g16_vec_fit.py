@@ -60,6 +60,7 @@ def gourd_unit():
     return catmull(u, 16)
 
 
+CLU = []
 GU = gourd_unit()
 
 
@@ -102,6 +103,17 @@ def paste_kid(img, mk, cx, cy, rw, rh):
     img[ya:yb, xa:xb][sub] = LINE
 
 
+def load_clusters():
+    """真形裂叶簇（leaf_lib2.py 产出）。缺则回退参数化叶。"""
+    try:
+        d = json.load(open('vec/叶簇真形.lib.json'))
+        return [{'c': np.array(r['c'], float),
+                 'h': [np.array(x, float) for x in r.get('holes', [])],
+                 'w': r['area']} for r in d['clusters'] if r['id'] in (181, 72)]
+    except Exception:
+        return []
+
+
 def load_lib():
     try:
         d = json.load(open('vec/青花葫芦娃.lib.json'))
@@ -132,7 +144,32 @@ def leaf_pts(cx, cy, sx, sy, ang):
     return Q, v
 
 
+def cluster_at(img, tm, cx, cy, y, s_cm, ang, thick=0.18, wrap=True):
+    """真形裂叶簇上器。模板：(质心归零, 长边=1, y 与图像同向)。
+    上器用 y 取正——簇各向同性，朝向全由 ang 决定；这里的不变量是
+    「画布 y 增大 = 器身向上」，与模板 y 增大方向一致，故不翻。
+    (人物 / 开光另走 flip，见 paste_kid 的 [::-1]。)"""
+    s = s_cm
+    sx, sy = s * ax(y), s * ay(y)
+    a = math.radians(ang); ca, sa = math.cos(a), math.sin(a)
+    for dx in ((-TW, 0, TW) if wrap else (0,)):
+        def mp(P):
+            q = np.c_[P[:, 0] * ca - P[:, 1] * sa, P[:, 0] * sa + P[:, 1] * ca]
+            return np.round(np.c_[q[:, 0] * sx + cx + dx, q[:, 1] * sy + cy]).astype(np.int32)
+        q = mp(tm['c'])
+        if FILL:
+            cv2.fillPoly(img, [q], FILLC, cv2.LINE_AA)
+        for hp in tm['h']:
+            cv2.fillPoly(img, [mp(hp)], GROUND, cv2.LINE_AA)
+        cv2.polylines(img, [q], True, LINE, max(1, int(round(thick * LWK * PX))), cv2.LINE_AA)
+        for hp in tm['h']:
+            cv2.polylines(img, [mp(hp)], True, LINE, max(1, int(round(thick * 0.7 * LWK * PX))), cv2.LINE_AA)
+
+
 def leaf_at(img, lib, cx, cy, y, s_cm, ang, thick=0.22, wrap=True):
+    if CLU:
+        cluster_at(img, CLU[int(abs(cx*7919+cy*104729))%len(CLU)], cx, cy, y, s_cm, ang, thick, wrap)
+        return
     sx, sy = s_cm * ax(y) * 0.78, s_cm * ay(y)
     Q, veins = leaf_pts(cx, cy, sx, sy, ang)
     for dx in ((-TW, 0, TW) if wrap else (0,)):
@@ -147,6 +184,9 @@ def leaf_at(img, lib, cx, cy, y, s_cm, ang, thick=0.22, wrap=True):
 
 
 def main():
+    global CLU
+    CLU = load_clusters()
+    print('簇库 %d' % len(CLU))
     rng = np.random.RandomState(7)
     img = np.full((TH, TW, 3), GROUND, np.uint8)
     img[:int(YP(Y_FOOT))] = PLAIN
@@ -218,13 +258,14 @@ def main():
             ang = math.degrees(math.atan2(-(q[1] - p[1]), q[0] - p[0]))
             sgn = 1 if cnt % 2 == 0 else -1
             cil = (1.30 + 0.70 * rng.rand()) * PX
-            for ds, sg, sz in ((1.00, +1, 1.00), (0.62, -1, 0.55), (1.50, +1, 0.46)):
-                a2 = ang + sg * sgn * 55 + rng.uniform(-16, 16)
+            tiers = ((1.00, +1, 1.00), (0.62, -1, 0.58)) if CLU else ((1.00, +1, 1.00), (0.62, -1, 0.55), (1.50, +1, 0.46))
+            for ds, sg, sz in tiers:
+                a2 = ang + sg * sgn * 55 + rng.uniform(-34, 34) + (12 * sgn if CLU else 0)
                 base = np.array([p[0], p[1]]) + cil * ds * np.array(
                     [math.cos(math.radians(ang + sg * sgn * 90)),
                      -math.sin(math.radians(ang + sg * sgn * 90))])
                 leaf_at(img, lib, base[0], base[1], yy,
-                        (2.65 + 1.05 * rng.rand()) * sc * LSK * sz, a2)
+                        (2.65 + 1.05 * rng.rand()) * sc * LSK * sz * (1.95 if CLU else 1.0), a2)
             if cnt % 2 == 0:
                 th0 = math.radians(ang + sgn * 90)
                 cc = []

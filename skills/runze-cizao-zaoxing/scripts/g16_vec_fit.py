@@ -244,38 +244,82 @@ def main():
         xi = int(np.clip(x, 0, TW - 1)); yi = int(np.clip(YP(y), 0, TH - 1))
         return occl[yi, xi] > 0
 
-    def hang(P, step=None, pair=False, sc=1.0):
-        """缠枝三级：主叶(1.4cm) + 反向小叶 + 前向小叶 + 卷须，节点距≈2.4cm"""
+    placed = []
+
+    def _room(cx, cy, rr):
+        for px, py, pr in placed:
+            if math.hypot(cx - px, cy - py) < 0.60 * (rr + pr):
+                return False
+        return True
+
+    def _cluster(cx, cy, yy, s_cm, ang):
+        rr = 0.5 * s_cm * PX
+        if blocked(cx, yy):
+            return False
+        for dx, dy in ((rr, 0), (-rr, 0), (0, rr), (0, -rr),
+                       (rr * .72, rr * .72), (-rr * .72, rr * .72),
+                       (rr * .72, -rr * .72), (-rr * .72, -rr * .72)):
+            if blocked(cx + dx, yy + dy / PX):
+                return False
+        if not _room(cx, cy, rr):
+            return False
+        leaf_at(img, lib, cx, cy, yy, s_cm, ang)
+        placed.append((cx, cy, rr))
+        return True
+
+    def hang(P, step=None, pair=False, sc=1.0, phase=0.0):
+        """缠枝叶簇：周向疏密调制 + 节点间隙填空 + 全局重叠门限。
+        密带叶大、疏带叶小；塞不下（与已放置簇过近）就留白——疏密由此生成，而非均匀撒点。"""
         if step is None:
-            step = max(20, int(5.6 * PX / max(LNK, 0.5)))
+            step = max(16, int(5.2 * PX / max(LNK, 0.5)))
         m = len(P)
+        if m < 4:
+            return
+
+        def dens(x):
+            return 0.5 + 0.5 * math.sin(2 * math.pi * x * 3.0 / TW + phase)
+
+        i = 0
         cnt = 0
-        for i in range(0, m, step):
+        while i < m - 3:
             p = P[i]; q = P[min(m - 1, i + 3)]
             yy = p[1] / PX
-            if not (Y_FOOT + 0.4 < yy < Y_N - 0.4) or blocked(p[0], yy):
-                continue
-            ang = math.degrees(math.atan2(-(q[1] - p[1]), q[0] - p[0]))
-            sgn = 1 if cnt % 2 == 0 else -1
-            cil = (1.30 + 0.70 * rng.rand()) * PX
-            tiers = ((1.00, +1, 1.00), (0.62, -1, 0.58)) if CLU else ((1.00, +1, 1.00), (0.62, -1, 0.55), (1.50, +1, 0.46))
-            for ds, sg, sz in tiers:
-                a2 = ang + sg * sgn * 55 + rng.uniform(-34, 34) + (12 * sgn if CLU else 0)
-                base = np.array([p[0], p[1]]) + cil * ds * np.array(
-                    [math.cos(math.radians(ang + sg * sgn * 90)),
-                     -math.sin(math.radians(ang + sg * sgn * 90))])
-                leaf_at(img, lib, base[0], base[1], yy,
-                        (2.65 + 1.05 * rng.rand()) * sc * LSK * sz * (1.95 if CLU else 1.0), a2)
-            if cnt % 2 == 0:
-                th0 = math.radians(ang + sgn * 90)
-                cc = []
-                for u in np.linspace(0, 2.0, 20):
-                    rr = (0.08 + 0.12 * u) * PX
-                    cc.append((p[0] + rr * math.cos(th0 + u * 2.6),
-                               p[1] + rr * math.sin(th0 + u * 2.6)))
-                cv2.polylines(img, [np.round(np.array(cc)).astype(np.int32)], False, LINE,
-                              max(1, int(0.16 * LWK * PX)), cv2.LINE_AA)
-            cnt += 1
+            dm = dens(p[0])
+            st = max(10, int(step * (1.42 - 0.78 * dm)))
+            if Y_FOOT + 0.4 < yy < Y_N - 0.4 and not blocked(p[0], yy):
+                ang = math.degrees(math.atan2(-(q[1] - p[1]), q[0] - p[0]))
+                sgn = 1 if cnt % 2 == 0 else -1
+                cil = (1.12 + 0.55 * rng.rand()) * PX
+                big = (2.30 + 1.15 * rng.rand()) * (0.78 + 0.52 * dm) * sc * LSK * (1.88 if CLU else 1.0)
+                tiers = ((1.00, +1, 1.00), (0.62, -1, 0.60)) if CLU else \
+                        ((1.00, +1, 1.00), (0.62, -1, 0.55), (1.50, +1, 0.46))
+                for ds, sg, sz in tiers:
+                    a2 = ang + sg * sgn * 55 + rng.uniform(-36, 36)
+                    base = np.array([p[0], p[1]]) + cil * ds * np.array(
+                        [math.cos(math.radians(ang + sg * sgn * 90)),
+                         -math.sin(math.radians(ang + sg * sgn * 90))])
+                    _cluster(base[0], base[1], yy, big * sz, a2)
+                # 节点间隙填空：贴藤小簇，朝向与主簇错开
+                j = min(m - 1, i + max(8, st // 2))
+                pm = P[j]; ym = pm[1] / PX
+                qq = P[min(m - 1, j + 3)]
+                if Y_FOOT + 0.5 < ym < Y_N - 0.5 and not blocked(pm[0], ym) and rng.rand() < 0.72:
+                    an = math.degrees(math.atan2(-(qq[1] - pm[1]), qq[0] - pm[0]))
+                    nb = pm + (0.40 * PX) * np.array([math.cos(math.radians(an - sgn * 90)),
+                                                      -math.sin(math.radians(an - sgn * 90))])
+                    _cluster(nb[0], nb[1], ym, big * (0.46 + 0.24 * rng.rand()),
+                             an + sgn * 118 + rng.uniform(-30, 30))
+                if cnt % 2 == 0:
+                    th0 = math.radians(ang + sgn * 90)
+                    cc = []
+                    for u in np.linspace(0, 2.0, 20):
+                        rr = (0.08 + 0.12 * u) * PX
+                        cc.append((p[0] + rr * math.cos(th0 + u * 2.6),
+                                   p[1] + rr * math.sin(th0 + u * 2.6)))
+                    cv2.polylines(img, [np.round(np.array(cc)).astype(np.int32)], False, LINE,
+                                  max(1, int(0.16 * LWK * PX)), cv2.LINE_AA)
+                cnt += 1
+            i += st
 
     def seam_vine(x0, y0, y1, amp=1.35, per=7.0, thick=0.22, sc=1.0):
         """竖直缝里的 S 藤：绕开两侧开光上下穿行"""
@@ -286,7 +330,7 @@ def main():
         for dx in (-TW, 0, TW):
             cv2.polylines(img, [np.round(np.array(pts) + [dx, 0]).astype(np.int32)], False, LINE,
                           max(1, int(thick * PX)), cv2.LINE_AA)
-        hang(pts, sc=sc)
+        hang(pts, sc=sc, phase=1.9)
 
     def route(y0, amp=1.2, per=34.0, thick=0.24, sc=1.0, clear=1.0):
         """横向绕器的主藤：遇开光上下绕行，绕完平滑回位"""
@@ -317,7 +361,7 @@ def main():
         P = np.c_[xs, ys2 * PX]
         cv2.polylines(img, [np.round(P).astype(np.int32)], False, LINE,
                       max(1, int(thick * LWK * PX)), cv2.LINE_AA)
-        hang(P, sc=sc)
+        hang(P, sc=sc, phase=(y0 * 0.62) - 6.283 * int(y0 * 0.62 / 6.283))
         print('route y0=%.1f  y范围 %.1f–%.1f' % (y0, ys.min(), ys.max()))
         return P
 
@@ -330,7 +374,7 @@ def main():
             pts.append((xx, YP(y)))
         cv2.polylines(img, [np.round(np.array(pts)).astype(np.int32)], False, LINE,
                       max(1, int(thick * PX)), cv2.LINE_AA)
-        hang(pts, sc=sc)
+        hang(pts, sc=sc, phase=3.10)
 
     # 下肚：主藤横向绕器两条（遇开光绕行）+ 缝藤辅助
     n_ = LOW['n']

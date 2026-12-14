@@ -1,6 +1,6 @@
 # 润泽说 道可道 · 技能与插件集
 
-东方经典数字化出版的工作台。13 个技能，一套插件清单，随书库一起演进。
+东方经典数字化出版与器物造形的工作台。14 个技能，一套插件清单，随书库一起演进。
 
 - 书库总站：https://q1z2q3-debug.github.io/runze-daokedao/
 - 礼记：https://q1z2q3-debug.github.io/daokedao-liji/
@@ -35,6 +35,7 @@ cp -r daokedao-skills/skills/* ~/.doubao/agent_mode/workspace/.user_skills/
 | `btcu-cognitive-layer` | BTCU 认知网关（复用判准、冲突转人工） |
 | `runze-devto-push` | dev.to 发布（HTML→MD、台账去重、四标签上限） |
 | `runze-vizbit-canvas` | vizbit 画布编排（一镜一节点、三定母句、历史回溯） |
+| `runze-cizao-zaoxing` | 新造器：实测剖面取形锚、鼓度判饱满、AI 满铺带断处立界、四态上器与三视图 |
 
 ## 两条画线
 

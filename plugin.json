@@ -1,7 +1,7 @@
 {
   "name": "runze-daokedao",
-  "version": "1.0.13",
-  "description": "润泽说 道可道：东方经典数字化出版工作台。典籍白描图、诗经配图与短片、分层代码作画、成书与发布、APK 打包、仓库治理、吟诵音轨、三才五蕴图示与三维模型。",
+  "version": "1.0.14",
+  "description": "润泽说 道可道：东方经典数字化出版工作台。典籍白描图、诗经配图与短片、分层代码作画、成书与发布、APK 打包、仓库治理、吟诵音轨、三才五蕴图示与三维模型、新造器形与纹饰上器。",
   "author": {
     "name": "乔忠（润泽）",
     "url": "https://github.com/q1z2q3-debug"
@@ -82,6 +82,11 @@
       "name": "runze-vizbit-canvas",
       "path": "skills/runze-vizbit-canvas",
       "summary": "vizbit 画布编排：一镜一节点、三定提示词母句、历史回溯复现、未就绪回退"
+    },
+    {
+      "name": "runze-cizao-zaoxing",
+      "path": "skills/runze-cizao-zaoxing",
+      "summary": "新造器：从参考图实测剖面取形锚、鼓度判饱满、定展开比、AI 满铺带断处立界、四态单文件 HTML 与三视图"
     }
   ]
 }

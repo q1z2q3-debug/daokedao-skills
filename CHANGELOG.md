@@ -1,3 +1,7 @@
+## 1.0.14　2026-12-14
+- 新增 `runze-cizao-zaoxing`：新造器（非复原）产线——参考图逐行取边得 r/H 剖面（去柄、无量纲）、**鼓度 s=2R/h_seg** 判饱满（<0.90 判瘦、≥0.95 饱满）、椭圆串残差 <2% 可重建；展开比 k=2πR/h 与母本宽高比对齐（差 >5% 必预缩）；AI 满铺带先搜周期，无周期改「断处立界」素柱双竖线（跨缝比 0.057 vs 硬挪缝 0.34～0.81）；细带 >6:1 交程序化；上器四条坑（y 向上、`y-H*0.5`、提线阈值、单件翻正）；四态＋三视图三等＋复核清单＋死路清单。附 `scripts/hulu_profile.py`（剖面实测）、`scripts/hulu_views.py`（三视图 SVG）。
+- 案例：七子葫芦瓶（腹 ⌀39.9、腰 ⌀17.7、口 ⌀5.9、H 60；实测鼓度 下 1.12／上 0.94）。
+
 ## 1.0.13　2026-12-09
 - 新增 `runze-vizbit-canvas`：vizbit 画布（智能画布 AIGC）编排技能——一镜一节点、「定人定地定时」三定提示词母句、生成历史回溯复现、成品落盘验收；画布 MCP 未就绪时的回退表（image-gen／video-gen／video-remix／tts），并在交付说明中标明来源。附 `references/prompt-recipes.md`：漫剧分镜镜表与营销图三件套两套配方、回溯三步、返工对照。
 - 元数据补齐：`plugin.json` 收 `runze-devto-push`（1.0.12 漏收）与 `runze-vizbit-canvas`；`VERSION`／`plugin.json`／`marketplace.json` 与技能数（13）统一。

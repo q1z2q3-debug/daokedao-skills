@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "若引用本编，请注明书名与站点。"
+title: "润泽说 道可道"
+version: "1.0.21"
+license: CC-BY-NC-SA-4.0
+repository-code: https://github.com/q1z2q3-debug/daokedao-skills
+authors:
+  - family-names: "乔忠"
+    name: "润泽"

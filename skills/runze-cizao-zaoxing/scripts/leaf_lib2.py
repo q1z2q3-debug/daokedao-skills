@@ -15,7 +15,7 @@ import numpy as np
 SRC = sys.argv[1] if len(sys.argv) > 1 else \
     '/home/user/.doubao/agent_mode/workspace/.sessions/38459349869194242/attachments/attachment_1797255647_0'
 S = 6
-KEEP = [181, 72, 77, 251]      # 眼检：四块均带清晰裂缘（181 为主，六裂叶簇）
+KEEP = [181, 72]               # 眼检：只有这两块是纯裂叶簇（77/251 是「秆+叶」竖条，弃）
 
 
 def resample(P, n=72):
@@ -57,6 +57,55 @@ def main():
             hs.append(np.round(resample((hh.reshape(-1, 2) - [ox, oy]) / L), 4).tolist())
         out.append({'id': int(i), 'ar': round(w / h, 3), 'area': round(float(st[i, 4] / tot), 5),
                     'c': np.round(resample(o), 4).tolist(), 'holes': hs})
+
+    # —— 非刚性变形：极坐标半径调制 ——
+    # 裂叶的尖长、叶宽随角度变化，但轮廓保持 C0 连续，不产生自交或锯齿。
+    def warp(P, amp, k, ph, sx=1.0, sy=1.0, mirror=False):
+        P = np.asarray(P, float).copy()
+        if mirror:
+            P[:, 0] = -P[:, 0]
+        c = P.mean(0)
+        Q = P - c
+        r = np.linalg.norm(Q, axis=1) + 1e-12
+        th = np.arctan2(Q[:, 1], Q[:, 0])
+        f = 1.0 + amp * np.sin(k * th + ph) + 0.5 * amp * np.sin((k + 2) * th - 1.7 * ph)
+        Q = Q * f[:, None]
+        Q[:, 0] *= sx
+        Q[:, 1] *= sy
+        P = Q + c
+        P -= P.mean(0)
+        L = max(np.ptp(P[:, 0]), np.ptp(P[:, 1]))
+        return P / L
+
+    base = list(out)
+    out = []
+    for b in base:
+        c0 = np.array(b['c'], float)
+        hs0 = [np.array(x, float) for x in b['holes']]
+        gen = [('src', None)]
+        for gi, (amp, k, ph, sx, sy) in enumerate((
+                (0.070, 4, 0.60, 1.00, 1.00),
+                (0.055, 6, 2.30, 1.10, 0.92),
+                (0.085, 5, 4.10, 0.92, 1.08),
+                (0.050, 7, 5.20, 1.00, 1.00))):
+            gen.append(('w%d' % gi, (amp, k, ph, sx, sy)))
+        for tag, prm in gen:
+            for mir in (False, True):
+                if tag == 'src' and mir:
+                    P = c0.copy(); P[:, 0] = -P[:, 0]; P -= P.mean(0)
+                    L = max(np.ptp(P[:, 0]), np.ptp(P[:, 1])); P /= L
+                    H = []
+                    for h in hs0:
+                        hh = h.copy(); hh[:, 0] = -hh[:, 0]; H.append(hh)
+                elif tag == 'src':
+                    P, H = c0, hs0
+                else:
+                    P = warp(c0, *prm, mirror=mir)
+                    H = [warp(h, *prm, mirror=mir) for h in hs0]
+                out.append({'id': b['id'], 'variant': tag + ('m' if mir else ''),
+                            'ar': b['ar'], 'area': b['area'],
+                            'c': np.round(resample(P), 4).tolist(),
+                            'holes': [np.round(resample(h), 4).tolist() for h in H]})
 
     os.makedirs('vec', exist_ok=True)
     json.dump({'src': os.path.basename(SRC), 'unit': '裂叶簇，长边归一 1，质心在原点',

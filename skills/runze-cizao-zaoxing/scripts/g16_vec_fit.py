@@ -246,9 +246,19 @@ def main():
 
     placed = []
 
+    def _curv(A, B, C):
+        """三点圆曲率 1/cm（像素坐标输入）。共线返回 0。"""
+        A = np.asarray(A, float); B = np.asarray(B, float); C = np.asarray(C, float)
+        a = np.linalg.norm(B - C) / PX; b = np.linalg.norm(A - C) / PX; c = np.linalg.norm(A - B) / PX
+        if a * b * c <= 1e-12:
+            return 0.0
+        s = 0.5 * (a + b + c)
+        ar = max(s * (s - a) * (s - b) * (s - c), 0.0) ** 0.5
+        return 4.0 * ar / (a * b * c)
+
     def _room(cx, cy, rr):
         for px, py, pr in placed:
-            if math.hypot(cx - px, cy - py) < 0.60 * (rr + pr):
+            if math.hypot(cx - px, cy - py) < 0.80 * (rr + pr):
                 return False
         return True
 
@@ -305,10 +315,19 @@ def main():
                 qq = P[min(m - 1, j + 3)]
                 if Y_FOOT + 0.5 < ym < Y_N - 0.5 and not blocked(pm[0], ym) and rng.rand() < 0.72:
                     an = math.degrees(math.atan2(-(qq[1] - pm[1]), qq[0] - pm[0]))
-                    nb = pm + (0.40 * PX) * np.array([math.cos(math.radians(an - sgn * 90)),
-                                                      -math.sin(math.radians(an - sgn * 90))])
-                    _cluster(nb[0], nb[1], ym, big * (0.46 + 0.24 * rng.rand()),
-                             an + sgn * 118 + rng.uniform(-30, 30))
+                    ss = big * (0.46 + 0.24 * rng.rand())
+                    # 偏移取簇半径的 0.55 倍（叶柄端贴藤），并受局部曲率半径限制：
+                    # 曲率大处藤拐得急，常数偏移会让簇飞离藤线（v10 遗留缺陷）
+                    kappa = _curv(P[max(0, j - 10)], pm, P[min(m - 1, j + 10)])
+                    rho = 1e9 if kappa < 1e-9 else 1.0 / kappa
+                    d_cm = min(0.55 * ss, max(0.16, 0.30 * rho))
+                    off = (d_cm * PX) * np.array([math.cos(math.radians(an - sgn * 90)),
+                                                  -math.sin(math.radians(an - sgn * 90))])
+                    nb = pm + off
+                    # 现实校验：偏移后到这条藤的最近距离不应远大于偏移量，否则视为脱藤，弃
+                    dist = float(np.min(np.linalg.norm(P - nb, axis=1))) / PX
+                    if dist < 1.8 * d_cm + 0.35:
+                        _cluster(nb[0], nb[1], ym, ss, an + sgn * 100 + rng.uniform(-26, 26))
                 if cnt % 2 == 0:
                     th0 = math.radians(ang + sgn * 90)
                     cc = []

@@ -1,0 +1,2781 @@
+{
+ "title": "道可道系列治理闸门报告 v2",
+ "registry": "series_registry.json",
+ "repos": 87,
+ "checks": 345,
+ "passed": 345,
+ "failed": 0,
+ "fix_count": 0,
+ "results": [
+  {
+   "repo": "daokedao",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "Attribution-NonCommercial-ShareAlike 4.0 International  =============="
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "道可道 · 道德经心法读本 → 道可道 · 道德经心法读本"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "3.0.1 → 3.0.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "《道德经》八十一章三版本读本：全本 Markdown、单文件 HTML 阅读页、原稿清排本",
+    "branch": "main",
+    "pages": false,
+    "version": "3.0.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-archive",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true,
+     "note": "archive 例外"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "道可道·归档仓：旧样张、历史安装包、原图",
+    "branch": "main",
+    "pages": false,
+    "version": null,
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-baijiaxing",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "本读本文字以 CC BY-NC-SA 4.0 授权（署名—非商业—相同方式共享）。 构建代码（scripts/）以 MIT 授权。 字体：A"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之百家姓 → 润泽说 道可道之百家姓"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "1.2.2 → 1.2.2"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之百家姓：四卷八十四课、五百零四姓的蒙学读本",
+    "branch": "main",
+    "pages": true,
+    "version": "1.2.2",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-chunqiu",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之春秋 Copyright (c) 2026 润泽  正文（导读、今译、传旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之春秋 → 润泽说 道可道之春秋"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.9.2 → 0.9.2"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之春秋：经传通释读本，一年一篇",
+    "branch": "main",
+    "pages": true,
+    "version": "0.9.2",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-cilinzhengyun",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之詞林正韻 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之詞林正韻 → 润泽说 道可道之詞林正韻"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.1 → 0.1.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之詞林正韻 · 十九部逐部读",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-daxue",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之大学 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、少年读、附论）"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之大学 → 润泽说 道可道之大学"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "1.0.1 → 1.0.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之大学 — 成人通释＋少年读，朱子《大学章句》为底本，附《礼记·大学》古本全文与校勘",
+    "branch": "main",
+    "pages": true,
+    "version": "1.0.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-dengzi",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之四聲等子 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之四聲等子 → 润泽说 道可道之四聲等子"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.0 → 0.1.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之四聲等子 · 十六攝十五課 · 門法十目 · APK",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.0",
+    "readme_h1_conflict": true
+   }
+  },
+  {
+   "repo": "daokedao-dizigui",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之弟子规 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之弟子规 → 润泽说 道可道之弟子规"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.0 → 0.1.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之弟子规 · 蒙学读本（四十七课）",
+    "branch": "master",
+    "pages": true,
+    "version": "0.1.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-ershisi",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "正文许可：CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享） 构建脚本：MIT 底本诗文版权归属原权利人；本书只作引录与对读"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之读史 → 润泽说 道可道之读史"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.0 → 0.1.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之读史：以九个方向释读二十四史",
+    "branch": "master",
+    "pages": true,
+    "version": "0.1.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-erya",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "正文：CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享）。 scripts/ 与 tools/：MIT License。 底"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之尔雅 → 润泽说 道可道之尔雅"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "1.0.3 → 1.0.3"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之尔雅：十九篇逐篇读，以雅训通经",
+    "branch": "main",
+    "pages": true,
+    "version": "1.0.3",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-fangyan",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "CC BY-NC-SA 4.0  润泽说 道可道之方言 · 润泽（润泽博士）2026 "
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之方言 → 润泽说 道可道之方言"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "1.0.0 → 1.0.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之方言 · 十三卷逐卷导读（大雅之后接上地域这一路）",
+    "branch": "main",
+    "pages": true,
+    "version": "1.0.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-guangya",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "正文：CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享）。 scripts/ 与 tools/：MIT License。 底"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之广雅 → 润泽说 道可道之广雅"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "1.0.0 → 1.0.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之广雅：十九篇导读，以广求雅（形·类·声·广 小学四路）",
+    "branch": "main",
+    "pages": true,
+    "version": "1.0.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-guangyun",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "CC BY-NC-SA 4.0  润泽说 道可道之广韵 · 润泽（润泽博士）2026 "
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之广韵 → 润泽说 道可道之广韵"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "8.42.1 → 8.42.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之广韵 · 五卷导读（七课）",
+    "branch": "main",
+    "pages": true,
+    "version": "8.42.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-guanzi",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之管子 Copyright (c) 2026 润泽  正文（章旨、校勘与句读、字义、今译、篇旨与结构、义理四论与反证、管学之辨"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之管子 → 润泽说 道可道之管子"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.29 → 0.1.29"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之管子：七十六篇选格通释读本（五卷二十四格，每格十四节，双图双版）",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.29",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-hanfeizi",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之韩非子 Copyright (c) 2026 润泽  正文（导读、今译、传旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之韩非子 → 润泽说 道可道之韩非子"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.61 → 0.1.61"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之韩非子：五十五篇通释，六卷五十五格，四体双图",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.61",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-hanwu",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "正文（book/、docs/）采用 CC BY-NC-SA 4.0：   署名—非商业性使用—相同方式共享。 scripts/ 与 tool"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之漢武 → 润泽说 道可道之漢武"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.31.0 → 0.31.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之漢武 — 以《史记》为骨的三十年三十回",
+    "branch": "main",
+    "pages": true,
+    "version": "0.31.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-hongwu",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之洪武正韻 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之洪武正韻 → 润泽说 道可道之洪武正韻"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.1 → 0.1.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之洪武正韻 · 十六卷一課通释读本",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-jiaguwen",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "Attribution-NonCommercial-ShareAlike 4.0 International  =============="
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之甲骨文 → 润泽说 道可道之甲骨文"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.80.0 → 0.80.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之甲骨文：一字一世界，一字一智慧",
+    "branch": "main",
+    "pages": true,
+    "version": "0.80.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-jingang",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "Attribution-NonCommercial-ShareAlike 4.0 International  =============="
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之金刚经 → 润泽说 道可道之金刚经"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "1.0.2 → 1.0.2"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之金刚经 —— 《金刚般若波罗蜜经》三十二分通释，七段体例（原文底本／分题释义／字源名相／逐段深解／俗见勘破／般若范式＋跨典互参／小结），附阅读版与五篇附录",
+    "branch": "main",
+    "pages": true,
+    "version": "1.0.2",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-jiyun",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "CC BY-NC-SA 4.0  本读本之解读文字、图一、图二、田字格，版权归作者润泽（乔忠）所有，依 CC BY-NC-SA 4.0 授权"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之集韵 → 润泽说 道可道之集韵"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.2.206 → 0.2.206"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之集韵：十卷二百六韵逐卷读",
+    "branch": "main",
+    "pages": true,
+    "version": "0.2.206",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-kangxi",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之康熙字典 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之康熙字典 → 润泽说 道可道之康熙字典"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.1 → 0.1.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之康熙字典：十二集三十六卷二百十四部逐卷读",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-leipian",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之類篇 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之類篇 → 润泽说 道可道之類篇"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.0 → 0.1.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之類篇：五百四十部次谱",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-lengqie",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "Attribution-NonCommercial-ShareAlike 4.0 International  =============="
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之楞伽经 → 润泽说 道可道之楞伽经"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.8.6 → 0.8.6"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之楞伽经 · 《楞伽阿跋多罗宝经》通释（骨架 v0.1.0）",
+    "branch": "main",
+    "pages": true,
+    "version": "0.8.6",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-lengyan",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "Attribution-NonCommercial-ShareAlike 4.0 International  =============="
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之楞严经 → 润泽说 道可道之楞严经"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "1.1.3 → 1.1.3"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之楞严经 · 《大佛顶首楞严经》通释",
+    "branch": "main",
+    "pages": true,
+    "version": "1.1.3",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-libuyunlve",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之禮部韻略 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之禮部韻略 → 润泽说 道可道之禮部韻略"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.1 → 0.1.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之禮部韻略：一百六部逐部读，官韻之裁与四聲相承",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-liji",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "正文采用 CC BY-NC-SA 4.0：署名—非商业性使用—相同方式共享。 底本原文属公有领域。 "
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之礼记 → 润泽说 道可道之礼记"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.370 → 0.1.370"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之礼记 · 四十九篇通释",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.370",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-liuzu",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "Attribution-NonCommercial-ShareAlike 4.0 International  =============="
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之六祖坛经 · 自性五句与风幡公案（重校本） → 润泽说 道可道之六祖坛经"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.3.0 → 0.3.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之六祖坛经 · 自性五句与风幡公案（存疑稿）｜此篇经作者判定不成立，作存疑稿保留，不作定论引用。",
+    "branch": "main",
+    "pages": true,
+    "version": "0.3.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-liwengduiyun",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之笠翁对韵 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之笠翁对韵 → 润泽说 道可道之笠翁对韵"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.29.1 → 0.29.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之笠翁对韵 · 蒙学读本：三十韵九十课",
+    "branch": "main",
+    "pages": true,
+    "version": "0.29.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-longkanshoujian",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之龍龕手鑑 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之龍龕手鑑 → 润泽说 道可道之龍龕手鑑"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.0 → 0.1.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之龍龕手鑑 · 遼釋行均 · 部释一百四十二课 · 双图田字格 · APK",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-lunyu",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "Attribution-NonCommercial-ShareAlike 4.0 International  =============="
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之论语：通释读本 → 润泽说 道可道之论语"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.16.44 → 0.16.44"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之论语：一章一课、一课两页（少儿页可念、成人页可考）的通释读本，底本朱熹《论语集注》，四百九十八章按篇连载",
+    "branch": "main",
+    "pages": true,
+    "version": "0.16.44",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-luzou",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "正文（book/、docs/）采用 CC BY-NC-SA 4.0：   署名—非商业性使用—相同方式共享。 scripts/ 与 tool"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之鹿走 → 润泽说 道可道之鹿走"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.5.1 → 0.5.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之鹿走：以史记为骨的四十回小说",
+    "branch": "main",
+    "pages": true,
+    "version": "0.5.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-lvshi",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之吕氏春秋 Copyright (c) 2026 润泽  正文（章旨、校勘与句读、字义、今译、篇旨与结构、义理四论与反证、管学"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之吕氏春秋 → 润泽说 道可道之吕氏春秋"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.31 → 0.1.31"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之吕氏春秋 · 五卷二十五格选读",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.31",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-maoshi",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "正文许可：CC BY-NC-SA 4.0（署名—非商业性使用—相同方式共享） 构建脚本：MIT 底本诗文版权归属原权利人；本书只作引录与对读"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之毛诗证境 → 润泽说 道可道之毛诗证境"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.55.0 → 0.55.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之毛诗证境：以六十七首诗词为经、以其人生境遇为纬的读本（七卷三十五题，附编五种）。",
+    "branch": "main",
+    "pages": true,
+    "version": "0.55.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-mengzi",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之孟子 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之孟子 → 润泽说 道可道之孟子"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.37.0 → 0.37.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之孟子 · 《孟子》七篇十四卷二百六十章通释读本",
+    "branch": "main",
+    "pages": true,
+    "version": "0.37.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-mozi",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之墨子 Copyright (c) 2026 润泽  正文（导读、今译、传旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之墨子 → 润泽说 道可道之墨子"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.53 → 0.1.53"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之墨子 · 墨子五十三篇四体分卷通释读本（六卷五十三格 MZ001–MZ053）",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.53",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-pinchen",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "正文（book/、docs/）采用 CC BY-NC-SA 4.0：   署名—非商业性使用—相同方式共享。 scripts/ 与 tool"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之牝晨 → 润泽说 道可道之牝晨"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.18.0 → 0.18.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之牝晨 ——《史记·吕太后本纪》为骨的小说，二十回",
+    "branch": "main",
+    "pages": true,
+    "version": "0.18.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-qianjiashi",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "本读本文字以 CC BY-NC-SA 4.0 授权（署名—非商业—相同方式共享）。 构建代码（scripts/）以 MIT 授权。 字体：A"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之千家诗 → 润泽说 道可道之千家诗"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.13 → 0.1.13"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之千家诗 · 蒙学读本（一课一诗：原文拼音、逐句一解、儿童版、书法栏、主图）",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.13",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-qianlu",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "Attribution-NonCommercial-ShareAlike 4.0 International  =============="
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "小虔鹿 → 小虔鹿"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.2.0 → 0.2.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "小虔鹿·三字经共读 MATE：提示词、知识库与定稿形象，扣子/自托管可部署",
+    "branch": "main",
+    "pages": false,
+    "version": "0.2.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-qianziwen",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "# 许可  本书正文、注释与插图：CC BY-NC-SA 4.0 https://creativecommons.org/licenses/"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 蒙学之千字文 → 《千字文》全文通释，三十三课，亲子共读｜润泽说 蒙学"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.5.4 → 0.5.4"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "《千字文》全文通释，三十三课，亲子共读｜润泽说 蒙学",
+    "branch": "main",
+    "pages": true,
+    "version": "0.5.4",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-qieyun",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之切韻 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之切韻 → 润泽说 道可道之切韻"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.2 → 0.1.2"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之切韻：王仁昫刊谬补缺切韵通释，五卷百九十四韵",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.2",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-qieyunzhinan",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之切韻指南 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之切韻指南 → 润泽说 道可道之切韻指南"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.0 → 0.1.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之切韻指南 · 十六攝二十四圖 · 門法十三門 · 三十七课 · APK",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-qixinlun",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "Attribution-NonCommercial-ShareAlike 4.0 International  =============="
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之起信论 → 润泽说 道可道之起信论"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.6.3 → 0.6.3"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之起信论 ·《大乘起信论》通释",
+    "branch": "main",
+    "pages": true,
+    "version": "0.6.3",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-qiyinlve",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之七音略 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之七音略 → 润泽说 道可道之七音略"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.0 → 0.1.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之七音略 · 四十三圖釋 · 双图田字格 · APK",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-qusongguyinyi",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之屈宋古音義 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之屈宋古音義 → 润泽说 道可道之屈宋古音義"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.0 → 0.1.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之屈宋古音義 · 明陳第 · 三卷廿八篇 · 以古音讀古 · 33課 · APK",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.0",
+    "readme_h1_conflict": true
+   }
+  },
+  {
+   "repo": "daokedao-sanzijing",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "Attribution-NonCommercial-ShareAlike 4.0 International  =============="
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 → 润泽说"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "4.24 → 4.24"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说·少儿启蒙国学读本《三字经》：一课一句，少儿共读＋成人研学双页样张",
+    "branch": "main",
+    "pages": true,
+    "version": "4.24",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-shangjunshu",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之商君书 Copyright (c) 2026 润泽  正文（导读、今译、传旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之商君书 → 润泽说 道可道之商君书"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.30 → 0.1.30"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之商君书：五卷二十四格，一篇一格，十四节，双图",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.30",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-shangshu",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之尚书 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、少年读、附论）"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之尚书 → 润泽说 道可道之尚书"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.3.9 → 0.3.9"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之尚书 · 五十八篇通释读本（阶段稿 v0.2.0：底本58篇定稿，正文9/58成稿）",
+    "branch": "main",
+    "pages": true,
+    "version": "0.3.9",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-shenglv",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之声律启蒙 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之声律启蒙 → 润泽说 道可道之声律启蒙"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.30.2 → 0.30.2"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之声律启蒙：三十韵九十课，一段一课",
+    "branch": "main",
+    "pages": true,
+    "version": "0.30.2",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-shibenyin",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之詩本音 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之詩本音 → 润泽说 道可道之詩本音"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.0 → 0.1.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之詩本音 · 崑山顧炎武 · 十卷三百五篇 · 逐字注部 · 29課 · APK",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.0",
+    "readme_h1_conflict": true
+   }
+  },
+  {
+   "repo": "daokedao-shiji",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之史记 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之史记 → 润泽说 道可道之史记"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.8.9 → 0.8.9"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之史记：百三十篇通释",
+    "branch": "main",
+    "pages": true,
+    "version": "0.8.9",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-shijing",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "正文（解题、今译、章旨、诗教、分寸、存疑、跨典、图）采用 CC BY-NC-SA 4.0。 《诗经》原文及毛传、郑笺、朱熹《诗集传》等所引古"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之诗经 → 润泽说 道可道之诗经"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.3.174 → 0.3.174"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之诗经 —— 毛诗三百五篇逐篇通释",
+    "branch": "main",
+    "pages": true,
+    "version": "0.3.174",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-shiming",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/ "
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之释名 → 润泽说 道可道之释名"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "1.0.0 → 1.0.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之释名 · 八卷二十七篇导读 · 以声求名",
+    "branch": "main",
+    "pages": true,
+    "version": "1.0.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-shiyun",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之佩文詩韻 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之佩文詩韻 → 润泽说 道可道之佩文詩韻"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.1 → 0.1.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之佩文詩韻 · 一百六韻一韻一课通释读本",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-shuowen",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "正文（book/、docs/ 下的文字与图像）：CC BY-NC-SA 4.0 https://creativecommons.org/li"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之说文解字 → 润泽说 道可道之说文解字"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.0 → 0.1.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之说文解字：五百四十部逐部读，一课双图",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-shuzixue",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4."
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之数字学——369 宇宙能量体系整理稿 → 润泽说 道可道之数字学"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "1.0.0 → 1.0.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之数字学——369 宇宙能量体系整理稿（附复算校验脚本）",
+    "branch": "main",
+    "pages": true,
+    "version": "1.0.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-skills",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/ "
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道 → 润泽说 道可道"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "1.0.21 → 1.0.21"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道 · 技能与插件集（典籍白描／诗经配图／分层作画／成书发布／APK 打包／仓库治理）",
+    "branch": "main",
+    "pages": false,
+    "version": "1.0.21",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-songci",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "本库双许可：  - 正文、课页、选目、释义文字：CC BY-NC-SA 4.0   （署名—非商业性使用—相同方式共享；转载须注明「润泽说 "
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之宋词 → 润泽说 道可道之宋词"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.11.5 → 0.11.5"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之宋词 · 蒙学八十课",
+    "branch": "main",
+    "pages": true,
+    "version": "0.11.5",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-songshi",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之宋诗 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之宋诗 → 润泽说 道可道之宋诗"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.7.3 → 0.7.3"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之宋诗 · 蒙学读本（六十四课）",
+    "branch": "main",
+    "pages": true,
+    "version": "0.7.3",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-sunzi",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之孙子兵法 Copyright (c) 2026 润泽  正文（导读、今译、传旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之孙子兵法 → 润泽说 道可道之孙子兵法"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.63 → 0.1.63"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之孙子兵法：十三篇为卷、文意为章，64 章，双图双版",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.63",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-tangshi",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之唐诗 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之唐诗 → 润泽说 道可道之唐诗"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "1.7.6 → 1.7.6"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之唐诗 · 蒙学读本：99首，一课一首，拼音声调线谱+田字格，儿童版与家长版对读",
+    "branch": "main",
+    "pages": true,
+    "version": "1.7.6",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-tanjing",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "Attribution-NonCommercial-ShareAlike 4.0 International  =============="
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之坛经 → 润泽说 道可道之坛经"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "1.2.1 → 1.2.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之坛经 · 通释｜敦煌本 S.5475 底本，三才五蕴太极空杯 · 阴阳太和 · 和合之辨 · 金刚般若范式",
+    "branch": "main",
+    "pages": true,
+    "version": "1.2.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-wenjing",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "正文（book/、docs/）采用 CC BY-NC-SA 4.0：   署名—非商业性使用—相同方式共享。 scripts/ 与 tool"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之文景 → 润泽说 道可道之文景"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.2.9 → 0.2.9"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之文景",
+    "branch": "main",
+    "pages": true,
+    "version": "0.2.9",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-wuyin",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之五音集韻 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之五音集韻 → 润泽说 道可道之五音集韻"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.1 → 0.1.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之五音集韻 · 十五卷一課通释读本",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-wuyinjinyun",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之五音集韻 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之五音集韻 → 润泽说 道可道之五音集韻"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.0 → 0.1.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之五音集韻 · 三十六母四等排字 · 百六十韻 · 二十三课 · APK",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-xiaojing",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之孝经 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之孝经 → 润泽说 道可道之孝经"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.5 → 0.1.5"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之孝经：今文十八章通释读本",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.5",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-xinjing",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "Attribution-NonCommercial-ShareAlike 4.0 International  =============="
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之心经通释 → 润泽说 道可道之心经通释"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "1.1.0 → 1.1.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之心经通释 —— 《心经》二百六十字通释，附阅读版与安卓离线包",
+    "branch": "main",
+    "pages": true,
+    "version": "1.1.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-xinzhili",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "文字内容：Creative Commons Attribution-NonCommercial-ShareAlike 4.0 Interna"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之心之力 → 润泽说 道可道之心之力"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "2.7.0 → 2.7.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之心之力 · 集成级通识读本",
+    "branch": "main",
+    "pages": true,
+    "version": "2.7.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-xunzi",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之荀子 Copyright (c) 2026 润泽  正文（导读、今译、传旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之荀子 → 润泽说 道可道之荀子"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.32 → 0.1.32"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之荀子：六卷三十二篇通释读本",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.32",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-yijing",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "Attribution-NonCommercial-ShareAlike 4.0 International  =============="
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之易传 → 润泽说 道可道之易传"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "1.50.0 → 1.50.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "《润泽说 道可道之易传》：周易六十四卦与系辞读本，72 卷／50 万字，含 PDF、离线 APK 与七节同构校订留痕",
+    "branch": "main",
+    "pages": true,
+    "version": "1.50.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-yinchangwei",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之音韻闡微 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之音韻闡微 → 润泽说 道可道之音韻闡微"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.1 → 0.1.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之音韻闡微 · 十八卷一課通释读本",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-yinfujing",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "Attribution-NonCommercial-ShareAlike 4.0 International  =============="
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之黄帝阴符经·通释 → 润泽说 道可道之黄帝阴符经·通释"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "1.0.0 → 1.0.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之黄帝阴符经·通释（v1.0.0）：三章三十一句逐句解读，五贼相克为用、三盗循环",
+    "branch": "main",
+    "pages": true,
+    "version": "1.0.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-yinlun",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之音論 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之音論 → 润泽说 道可道之音論"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.0 → 0.1.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之音論 · 崑山顧炎武 · 音學五書之首 · 三卷十四目 · 20課 · APK",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.0",
+    "readme_h1_conflict": true
+   }
+  },
+  {
+   "repo": "daokedao-youxueqionglin",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之幼学琼林 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之幼学琼林 → 润泽说 道可道之幼学琼林"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.58.0 → 0.58.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "《润泽说 道可道之幼学琼林》：三十三类、九百六十八句、一百六十四课；六句一课，六格句图＋拼音声调线谱＋朗诵音轨。",
+    "branch": "main",
+    "pages": true,
+    "version": "0.58.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-yuanjue",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "Attribution-NonCommercial-ShareAlike 4.0 International  =============="
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之圆觉经 → 润泽说 道可道之圆觉经"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.4.9 → 0.4.9"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之圆觉经 · 《大方广圆觉修多罗了义经》通释",
+    "branch": "main",
+    "pages": true,
+    "version": "0.4.9",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-yuanqu",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "本库双许可：  - 正文、课页、选目、释义文字、主图与书法栏：CC BY-NC-SA 4.0   （署名—非商业性使用—相同方式共享；转载须"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之元曲 → 润泽说 道可道之元曲"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.94 → 0.1.94"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之元曲：八十课＋附册套数四支",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.94",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-yunbu",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之韻補 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之韻補 → 润泽说 道可道之韻補"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.1 → 0.1.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之韻補：宋吴棫《韻補》五卷通释，三十八课",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-yunhui",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之古今韻會舉要 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之古今韻會舉要 → 润泽说 道可道之古今韻會舉要"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.1 → 0.1.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之古今韻會舉要 · 二十九卷一課通释读本",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-yunjing",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之韻鏡 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之韻鏡 → 润泽说 道可道之韻鏡"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.0 → 0.1.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之韻鏡 · 四十三轉圖釋 · 双图田字格 · APK",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-yupian",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之玉篇 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之玉篇 → 润泽说 道可道之玉篇"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.559 → 0.1.559"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之玉篇：三十卷五百四十二部，一部一课",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.559",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-zengguangxianwen",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之增广贤文 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之增广贤文 → 润泽说 道可道之增广贤文"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.4.1 → 0.4.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之增广贤文 · 蒙学读本：三则/六则一课，五十八课",
+    "branch": "main",
+    "pages": true,
+    "version": "0.4.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-zhaojian",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之照见 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之照见 → 润泽说 道可道之照见"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.33.0 → 0.33.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之照见 · 禅修集大成",
+    "branch": "main",
+    "pages": true,
+    "version": "0.33.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-zhizhangtu",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之切韻指掌圖 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之切韻指掌圖 → 润泽说 道可道之切韻指掌圖"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.0 → 0.1.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之切韻指掌圖 · 二十圖釋 · 双图田字格 · APK",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-zhongyong",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之中庸 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、少年读、附论）"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之中庸 → 润泽说 道可道之中庸"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "1.0.1 → 1.0.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之中庸 · 三十三章",
+    "branch": "main",
+    "pages": true,
+    "version": "1.0.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-zhongyuan",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之中原音韻 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之中原音韻 → 润泽说 道可道之中原音韻"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.1 → 0.1.1"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之中原音韻 · 十九部一課通释读本",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.1",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-zhuangzi",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "Attribution-NonCommercial-ShareAlike 4.0 International  =============="
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之庄子 → 润泽说 道可道之庄子"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "1.33.0 → 1.33.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之庄子｜内七篇全帙、外十五篇与杂六篇逐篇深解，290,793 字。",
+    "branch": "main",
+    "pages": true,
+    "version": "1.33.0",
+    "readme_h1_conflict": false
+   }
+  },
+  {
+   "repo": "daokedao-zhuanzhuguyinlve",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之轉注古音略 Copyright (c) 2026 润泽  正文（导读、今译、章旨、义理、时代之问、跨典、存疑、双卡、图说）采"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之轉注古音略 → 润泽说 道可道之轉注古音略"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.1.0 → 0.1.0"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之轉注古音略 · 明楊慎 · 五卷百五韻 · 一字一音一證 · 113課 · APK",
+    "branch": "main",
+    "pages": true,
+    "version": "0.1.0",
+    "readme_h1_conflict": true
+   }
+  },
+  {
+   "repo": "daokedao-zuozhuan",
+   "checks": [
+    {
+     "name": "license_present",
+     "ok": true
+    },
+    {
+     "name": "license_title",
+     "ok": true,
+     "note": "润泽说 道可道之左传 Copyright (c) 2026 润泽  正文（导读、今译、传旨、义理、时代之问、跨典、存疑、双卡、图说）采用"
+    },
+    {
+     "name": "citation_title",
+     "ok": true,
+     "note": "润泽说 道可道之左传 → 润泽说 道可道之左传"
+    },
+    {
+     "name": "citation_version",
+     "ok": true,
+     "note": "0.7.108 → 0.7.108"
+    }
+   ],
+   "fixes": [],
+   "reports": {
+    "description": "润泽说 道可道之左传 · 春秋左传编年通释读本（十二公 255 格）",
+    "branch": "main",
+    "pages": true,
+    "version": "0.7.108",
+    "readme_h1_conflict": false
+   }
+  }
+ ]
+}

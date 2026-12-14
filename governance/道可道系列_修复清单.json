@@ -1,0 +1,338 @@
+{
+ "note": "只读审核生成的修复清单，未修改任何仓库",
+ "license_mismatch": [
+  {
+   "repo": "daokedao-hanfeizi",
+   "license_says": "春秋",
+   "description": "润泽说 道可道之韩非子：五十五篇通释，六卷五十五格，四体双图"
+  },
+  {
+   "repo": "daokedao-lvshi",
+   "license_says": "管子",
+   "description": "润泽说 道可道之吕氏春秋 · 五卷二十五格选读"
+  },
+  {
+   "repo": "daokedao-mozi",
+   "license_says": "春秋",
+   "description": "润泽说 道可道之墨子 · 墨子五十三篇四体分卷通释读本（六卷五十三格 MZ001–MZ053）"
+  },
+  {
+   "repo": "daokedao-shangjunshu",
+   "license_says": "春秋",
+   "description": "润泽说 道可道之商君书：五卷二十四格，一篇一格，十四节，双图"
+  },
+  {
+   "repo": "daokedao-shangshu",
+   "license_says": "中庸",
+   "description": "润泽说 道可道之尚书 · 五十八篇通释读本（阶段稿 v0.2.0：底本58篇定稿，正文9/58成稿）"
+  },
+  {
+   "repo": "daokedao-sunzi",
+   "license_says": "春秋",
+   "description": "润泽说 道可道之孙子兵法：十三篇为卷、文意为章，64 章，双图双版"
+  },
+  {
+   "repo": "daokedao-tangshi",
+   "license_says": "孟子",
+   "description": "润泽说 道可道之唐诗 · 蒙学读本：99首，一课一首，拼音声调线谱+田字格，儿童版与家长版对读"
+  },
+  {
+   "repo": "daokedao-xunzi",
+   "license_says": "春秋",
+   "description": "润泽说 道可道之荀子：六卷三十二篇通释读本"
+  }
+ ],
+ "citation_title_mismatch": [
+  {
+   "repo": "daokedao-hanfeizi",
+   "citation_title": "润泽说 道可道之左传",
+   "description": "润泽说 道可道之韩非子：五十五篇通释，六卷五十五格，四体双图"
+  },
+  {
+   "repo": "daokedao-hanwu",
+   "citation_title": "润泽说 道可道之鹿走",
+   "description": "润泽说 道可道之漢武 — 以《史记》为骨的三十年三十回"
+  },
+  {
+   "repo": "daokedao-liuzu",
+   "citation_title": "润泽说 道可道之六祖坛经 · 自性五句与风幡公案（重校本）",
+   "description": "润泽说 道可道之六祖坛经 · 自性五句与风幡公案（存疑稿）｜此篇经作者判定不成立，作存疑稿保留，不作定论引用。"
+  },
+  {
+   "repo": "daokedao-lunyu",
+   "citation_title": "润泽说 道可道之论语：通释读本",
+   "description": "润泽说 道可道之论语：一章一课、一课两页（少儿页可念、成人页可考）的通释读本，底本朱熹《论语集注》，四百九十八章按篇连载"
+  },
+  {
+   "repo": "daokedao-lvshi",
+   "citation_title": "润泽说 道可道之管子",
+   "description": "润泽说 道可道之吕氏春秋 · 五卷二十五格选读"
+  },
+  {
+   "repo": "daokedao-mozi",
+   "citation_title": "润泽说 道可道之左传",
+   "description": "润泽说 道可道之墨子 · 墨子五十三篇四体分卷通释读本（六卷五十三格 MZ001–MZ053）"
+  },
+  {
+   "repo": "daokedao-pinchen",
+   "citation_title": "润泽说 道可道之鹿走",
+   "description": "润泽说 道可道之牝晨 ——《史记·吕太后本纪》为骨的小说，二十回"
+  },
+  {
+   "repo": "daokedao-qianjiashi",
+   "citation_title": "润泽说 道可道之千家诗：蒙学读本（卷一 七绝）",
+   "description": "润泽说 道可道之千家诗 · 蒙学读本（一课一诗：原文拼音、逐句一解、儿童版、书法栏、主图）"
+  },
+  {
+   "repo": "daokedao-qianziwen",
+   "citation_title": "润泽说 蒙学之千字文",
+   "description": "《千字文》全文通释，三十三课，亲子共读｜润泽说 蒙学"
+  },
+  {
+   "repo": "daokedao-shangjunshu",
+   "citation_title": "润泽说 道可道之左传",
+   "description": "润泽说 道可道之商君书：五卷二十四格，一篇一格，十四节，双图"
+  },
+  {
+   "repo": "daokedao-wenjing",
+   "citation_title": "润泽说 道可道之鹿走",
+   "description": "润泽说 道可道之文景"
+  },
+  {
+   "repo": "daokedao-xunzi",
+   "citation_title": "润泽说 道可道之左传",
+   "description": "润泽说 道可道之荀子：六卷三十二篇通释读本"
+  }
+ ],
+ "citation_version_mismatch": [
+  {
+   "repo": "daokedao-baijiaxing",
+   "VERSION": "1.2.2",
+   "citation_version": "0.1.0"
+  },
+  {
+   "repo": "daokedao-chunqiu",
+   "VERSION": "0.9.2",
+   "citation_version": "0.1.0"
+  },
+  {
+   "repo": "daokedao-erya",
+   "VERSION": "1.0.3",
+   "citation_version": "1.0.0"
+  },
+  {
+   "repo": "daokedao-fangyan",
+   "VERSION": "1.0.0",
+   "citation_version": "0.1.0"
+  },
+  {
+   "repo": "daokedao-guangya",
+   "VERSION": "1.0.0",
+   "citation_version": "0.1.0"
+  },
+  {
+   "repo": "daokedao-guangyun",
+   "VERSION": "8.42.1",
+   "citation_version": "1.0.0"
+  },
+  {
+   "repo": "daokedao-guanzi",
+   "VERSION": "0.1.29",
+   "citation_version": "0.1.0"
+  },
+  {
+   "repo": "daokedao-hanfeizi",
+   "VERSION": "0.1.61",
+   "citation_version": "0.1.0"
+  },
+  {
+   "repo": "daokedao-hanwu",
+   "VERSION": "0.31.0",
+   "citation_version": "0.1.1"
+  },
+  {
+   "repo": "daokedao-lengqie",
+   "VERSION": "0.8.6",
+   "citation_version": "0.8.2"
+  },
+  {
+   "repo": "daokedao-luzou",
+   "VERSION": "0.5.1",
+   "citation_version": "0.1.1"
+  },
+  {
+   "repo": "daokedao-lvshi",
+   "VERSION": "0.1.31",
+   "citation_version": "0.1.0"
+  },
+  {
+   "repo": "daokedao-maoshi",
+   "VERSION": "0.55.0",
+   "citation_version": "0.1.0"
+  },
+  {
+   "repo": "daokedao-mengzi",
+   "VERSION": "0.37.0",
+   "citation_version": "0.1.0"
+  },
+  {
+   "repo": "daokedao-mozi",
+   "VERSION": "0.1.53",
+   "citation_version": "0.1.0"
+  },
+  {
+   "repo": "daokedao-pinchen",
+   "VERSION": "0.18.0",
+   "citation_version": "0.1.1"
+  },
+  {
+   "repo": "daokedao-qianjiashi",
+   "VERSION": "0.1.13",
+   "citation_version": "0.1.0"
+  },
+  {
+   "repo": "daokedao-qieyun",
+   "VERSION": "0.1.2",
+   "citation_version": "0.1.1"
+  },
+  {
+   "repo": "daokedao-qixinlun",
+   "VERSION": "0.6.3",
+   "citation_version": "0.6.2"
+  },
+  {
+   "repo": "daokedao-shangjunshu",
+   "VERSION": "0.1.30",
+   "citation_version": "0.1.0"
+  },
+  {
+   "repo": "daokedao-shangshu",
+   "VERSION": "0.3.9",
+   "citation_version": "0.3.8"
+  },
+  {
+   "repo": "daokedao-shijing",
+   "VERSION": "0.3.174",
+   "citation_version": "0.1.0"
+  },
+  {
+   "repo": "daokedao-songci",
+   "VERSION": "0.11.5",
+   "citation_version": "0.3.0"
+  },
+  {
+   "repo": "daokedao-sunzi",
+   "VERSION": "0.1.63",
+   "citation_version": "0.1.0"
+  },
+  {
+   "repo": "daokedao-tangshi",
+   "VERSION": "1.7.6",
+   "citation_version": "0.4.0"
+  },
+  {
+   "repo": "daokedao-tanjing",
+   "VERSION": "1.2.1",
+   "citation_version": "1.2.0"
+  },
+  {
+   "repo": "daokedao-wenjing",
+   "VERSION": "0.2.9",
+   "citation_version": "0.1.1"
+  },
+  {
+   "repo": "daokedao-xiaojing",
+   "VERSION": "0.1.5",
+   "citation_version": "0.1.0"
+  },
+  {
+   "repo": "daokedao-xunzi",
+   "VERSION": "0.1.32",
+   "citation_version": "0.1.0"
+  },
+  {
+   "repo": "daokedao-yuanjue",
+   "VERSION": "0.4.9",
+   "citation_version": "0.4.4"
+  },
+  {
+   "repo": "daokedao-zuozhuan",
+   "VERSION": "0.7.108",
+   "citation_version": "0.1.0"
+  }
+ ],
+ "description_stale": [
+  {
+   "repo": "daokedao-lengqie",
+   "description": "润泽说 道可道之楞伽经 · 《楞伽阿跋多罗宝经》通释（骨架 v0.1.0）",
+   "version": "0.8.6",
+   "readme_head": "# 润泽说 道可道之楞伽经\n\n《楞伽阿跋多罗宝经》通释：一本可读、可查、可在手机上离线打开的书。\n\n> 这本书的全部工作，只做一件事：**把\"唯心、如来藏、阿赖耶识\"这一条唯识—如来藏的脉络，一节一节辨清——妄识与真心是什么关系，如何转识成智。** 不取玄虚之说，不做宗教附会。\n\n**当前进度：v0.8.6 · 四卷十二节七段体例，十二节各补「白话讲读」（家常话、故事化场景串讲，先通俗后精解，不另立义理断语），以五蕴杯管模型贯穿解读，配义理图十三张（总图零·杯管相应＋法会请起／百八问／藏识海·转识浪／一泥聚作种种器"
+  },
+  {
+   "repo": "daokedao-liuzu",
+   "description": "润泽说 道可道之六祖坛经 · 自性五句与风幡公案（存疑稿）｜此篇经作者判定不成立，作存疑稿保留，不作定论引用。",
+   "version": "0.3.0",
+   "readme_head": "# 润泽说 道可道之六祖坛经 · 自性五句与风幡公案（重校本）\n\n> **重校本 v0.3.0。** 此前两版解读经作者指出不成立，已整篇替换（旧稿仅存 git 历史）；本版依《心经通释》原版「三才五蕴太极空杯」重写，以**幡为阴、风为阳、慧能之心为太和**立骨，会通《金刚经》「应无所住而生其心」「此心非心，故名此心」。\n\n## 这是什么\n\n对《坛经·行由品》两处的一次解读尝试：\n\n1. 六祖闻《金刚经》「应无所住而生其心」言下大悟，说出那五句「何期自性」；\n2. 「不是风动，不是幡动，仁者心动」这则公案。\n\n做法"
+  },
+  {
+   "repo": "daokedao-shangshu",
+   "description": "润泽说 道可道之尚书 · 五十八篇通释读本（阶段稿 v0.2.0：底本58篇定稿，正文9/58成稿）",
+   "version": "0.3.9",
+   "readme_head": "# 润泽说 道可道之尚书\n\n《尚书》五十八篇通释读本。今文二十八篇为正经，古文二十五篇单列「存疑别录」。\n\n- 站点：https://q1z2q3-debug.github.io/daokedao-shangshu/\n- 当前版本见 `VERSION`（阶段稿）　正文 9/58 已成稿；底本 58 篇全部定稿（24,849 汉字，两轮逐字终校）\n- 底本：《十三经注疏·尚书正义》所载通行本五十八篇\n- 注参：蔡沈《书集传》；真伪考辨参阎若璩《尚书古文疏证》以降近现代考辨\n- 参校：中国哲学书电子化计划（ctext."
+  }
+ ],
+ "no_license": [
+  "daokedao-archive",
+  "daokedao-cilinzhengyun",
+  "daokedao-dengzi",
+  "daokedao-dizigui",
+  "daokedao-hongwu",
+  "daokedao-kangxi",
+  "daokedao-leipian",
+  "daokedao-libuyunlve",
+  "daokedao-liwengduiyun",
+  "daokedao-longkanshoujian",
+  "daokedao-qieyun",
+  "daokedao-qieyunzhinan",
+  "daokedao-qiyinlve",
+  "daokedao-qusongguyinyi",
+  "daokedao-shenglv",
+  "daokedao-shibenyin",
+  "daokedao-shiji",
+  "daokedao-shiyun",
+  "daokedao-songshi",
+  "daokedao-wuyin",
+  "daokedao-wuyinjinyun",
+  "daokedao-yinchangwei",
+  "daokedao-yinlun",
+  "daokedao-youxueqionglin",
+  "daokedao-yunbu",
+  "daokedao-yunhui",
+  "daokedao-yunjing",
+  "daokedao-yupian",
+  "daokedao-zengguangxianwen",
+  "daokedao-zhaojian",
+  "daokedao-zhizhangtu",
+  "daokedao-zhongyuan",
+  "daokedao-zhuanzhuguyinlve"
+ ],
+ "no_changelog": [
+  "daokedao-archive",
+  "daokedao-dizigui",
+  "daokedao-ershisi",
+  "daokedao-qianlu"
+ ],
+ "no_version": [
+  "daokedao-archive"
+ ],
+ "master_branch": [
+  "daokedao-dizigui",
+  "daokedao-ershisi"
+ ],
+ "no_pages": [
+  "daokedao",
+  "daokedao-archive",
+  "daokedao-qianlu",
+  "daokedao-skills"
+ ]
+}

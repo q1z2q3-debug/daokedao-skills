@@ -35,7 +35,7 @@ cp -r daokedao-skills/skills/* ~/.doubao/agent_mode/workspace/.user_skills/
 | `btcu-cognitive-layer` | BTCU 认知网关（复用判准、冲突转人工） |
 | `runze-devto-push` | dev.to 发布（HTML→MD、台账去重、四标签上限） |
 | `runze-vizbit-canvas` | vizbit 画布编排（一镜一节点、三定母句、历史回溯） |
-| `runze-cizao-zaoxing` | 新造器：实测剖面取形锚、鼓度判饱满、AI 满铺带断处立界、四态上器与三视图 |
+| `runze-cizao-zaoxing` | 新造器：实测剖面取形锚、鼓度判饱满、母本按齿轮比零压缩、细处按周长预缩、满铺带断处立界、四态上器与三视图 |
 
 ## 两条画线
 

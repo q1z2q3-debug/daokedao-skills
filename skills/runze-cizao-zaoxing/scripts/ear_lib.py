@@ -20,7 +20,7 @@ BODY = (226, 218, 200)      # BGR，与 g28 的 body 一致
 
 # 唯一来源：kind / 纵向区间 y1..y2 / 管径 w(cm) / 外撇 out(cm)
 EAR = {
- '贯耳瓶':     dict(kind='tube',   y1=26.8, y2=32.6, w=1.95, out=0.10),
+ '贯耳瓶':     dict(kind='tube',   y1=27.4, y2=31.8, w=1.95, out=0.10),
  '双耳瓶':     dict(kind='scroll', y1=23.0, y2=30.5, w=1.4, out=1.30),
  '螭耳瓶':     dict(kind='scroll', y1=20.5, y2=26.0, w=1.6, out=1.20),
  '象耳瓶':     dict(kind='boss',   y1=18.0, y2=27.0, w=2.4, out=0.30),
@@ -73,22 +73,61 @@ def _tube(img, cy1, cy2, xc, w, ss):
     hw = w / 2.0
     x0, x1 = int(round(xc - hw)), int(round(xc + hw))
     yt, yb = int(round(cy1)), int(round(cy2))
-    # 管身：左暗右亮（光从左上来，管右侧背光 → 取左亮右暗）
-    for x in range(x0, x1 + 1):
-        u = (x - x0) / max(1, (x1 - x0))          # 0 左 → 1 右
-        k = 1.00 - 0.34 * u ** 1.8
-        cv2.line(img, (x, yt), (x, yb), _shade(BODY, k), 1)
-    # 管口：椭圆，内壁暗
-    cxm = int(round(xc)); eh = max(2, int(hw * 0.80))
-    cv2.ellipse(img, (cxm, yt), (int(hw), eh), 0, 0, 360, _shade(BODY, 1.02), -1, cv2.LINE_AA)
-    cv2.ellipse(img, (cxm, yt + max(1, ss)), (int(hw * 0.62), max(1, int(eh * 0.62))), 0, 0,
-                360, (118, 112, 101), -1, cv2.LINE_AA)
+    cxm = int(round(xc))
+    # ---- 0. 耳投在器身上的淡影（光自左上，影落右下）。先影后管，管不被自己压暗
+    pad = int(hw * 2.6) + 2
+    y0_, y1_ = max(0, yt - pad), min(img.shape[0], yb + pad * 2)
+    x0_, x1_ = max(0, x0 - pad), min(img.shape[1], x1 + pad * 2)
+    if y1_ > y0_ and x1_ > x0_:
+        m = np.zeros((y1_ - y0_, x1_ - x0_), np.uint8)
+        cv2.ellipse(m, (int((x1_ - x0_) * 0.5 + hw * 0.60), int((y1_ - y0_) * 0.54)),
+                    (int(hw * 1.10), int((yb - yt) * 0.55)), 0, 0, 360, 255, -1)
+        m = cv2.GaussianBlur(m, (0, 0), max(1.6, hw * 0.72)).astype(np.float32) / 255.0 * 0.30
+        sub = img[y0_:y1_, x0_:x1_].astype(np.float32)
+        img[y0_:y1_, x0_:x1_] = (sub * (1 - m[..., None])).astype(np.uint8)
+
+    # ---- 1. 管身：逐行画，宽度随 y 向下外扩 —— 根部自然摊进器壁，不另画"垫片"
+    nh = max(1, yb - yt)
+    for yy in range(yt, yb + 1):
+        t = (yy - yt) / nh
+        ww = hw * (1.0 + 0.12 * t ** 3.0)          # 底端外扩 12%：只在根部微收成喇叭
+        xa, xb = cxm - ww, cxm + ww
+        ia, ib = int(round(xa)), int(round(xb))
+        for x in range(ia, ib + 1):
+            u = (x - xa) / max(1e-3, (xb - xa))     # 0 左 → 1 右
+            if u < 0.32:
+                k = 0.90 + 0.20 * (u / 0.32)
+            elif u < 0.44:
+                k = 1.10                            # 最亮带
+            elif u < 0.86:
+                k = 1.10 - 0.48 * ((u - 0.44) / 0.42)
+            else:
+                k = 0.62 + 0.32 * ((u - 0.86) / 0.14)
+            # 根部最后 20%：逐渐压暗，直接融进壁面（好泥接是看不出来的）
+            if t > 0.80:
+                k *= 1.0 - 0.20 * ((t - 0.80) / 0.20)
+            img[yy, x] = _shade(BODY, k)
+
+    # ---- 2. 管口三层：唇（亮）／壁厚／内腔（深暗，读作"通"）
+    eh = max(3, int(hw * 0.74))
+    cv2.ellipse(img, (cxm, yt), (int(hw), eh), 0, 0, 360, _shade(BODY, 1.14), -1, cv2.LINE_AA)
+    iw, ih = max(2, int(hw * 0.60)), max(2, int(eh * 0.60))
+    cv2.ellipse(img, (cxm, yt + max(1, ss // 2)), (iw, ih), 0, 0, 360, (74, 70, 64), -1, cv2.LINE_AA)
+    # 内腔上沿一线微反光（管腔深处仍有一点光，不是纯黑洞）
+    cv2.ellipse(img, (cxm - int(iw * 0.10), yt + max(1, int(ih * 0.40))),
+                (max(1, int(iw * 0.62)), max(1, int(ih * 0.26))), 0, 180, 360,
+                (104, 99, 91), -1, cv2.LINE_AA)
+    cv2.ellipse(img, (cxm, yt + max(1, ss // 2)), (iw, ih), 0, 0, 360, (128, 122, 112), max(1, ss), cv2.LINE_AA)
     cv2.ellipse(img, (cxm, yt), (int(hw), eh), 0, 0, 360, (150, 143, 130), max(1, ss), cv2.LINE_AA)
-    # 下端与器的接缝
-    cv2.line(img, (x0, yb), (x1, yb), _shade(BODY, 0.52), max(1, ss))
-    # 外侧（远离中线那侧）轮廓线
-    xe = x0 if xc > 0 else x1
-    cv2.line(img, (xe, yt), (xe, yb), (146, 139, 127), max(1, ss))
+
+    # ---- 3. 根部：不画接缝。管子下来变宽、变暗、直接没入壁面即为"抹平"
+    #      （真器耳根几乎看不出交界，画线反而是破绽；只保留底部极浅的一条影）
+    cv2.ellipse(img, (cxm, yb + max(1, int(hw * 0.02))), (int(hw * 0.96), max(2, int(hw * 0.20))),
+                0, 30, 150, _shade(BODY, 0.84), max(1, ss), cv2.LINE_AA)
+
+    # ---- 4. 两侧轮廓线（外侧暗、贴壁侧更暗）
+    cv2.line(img, (x0, yt + max(1, ss)), (x0, yb), (146, 139, 127), max(1, ss), cv2.LINE_AA)
+    cv2.line(img, (x1, yt + max(1, ss)), (x1, yb), (134, 127, 116), max(1, ss), cv2.LINE_AA)
 
 
 def _loop(img, cx, cy1, cy2, side, w, ss):

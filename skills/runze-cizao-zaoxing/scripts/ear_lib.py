@@ -20,7 +20,7 @@ BODY = (226, 218, 200)      # BGR，与 g28 的 body 一致
 
 # 唯一来源：kind / 纵向区间 y1..y2 / 管径 w(cm) / 外撇 out(cm)
 EAR = {
- '贯耳瓶':     dict(kind='tube',   y1=27.4, y2=31.8, w=1.95, out=0.10),
+ '贯耳瓶':     dict(kind='tube',   y1=27.4, y2=31.8, w=1.95, out=1.05),
  '双耳瓶':     dict(kind='scroll', y1=23.0, y2=30.5, w=1.4, out=1.30),
  '螭耳瓶':     dict(kind='scroll', y1=20.5, y2=26.0, w=1.6, out=1.20),
  '象耳瓶':     dict(kind='boss',   y1=18.0, y2=27.0, w=2.4, out=0.30),
@@ -68,7 +68,7 @@ def _upright(img, cx, cy1, cy2, side, w, ss, r_rim, sc):
     cv2.line(img, (x0, yb), (x1, yb), (118, 112, 100), max(1, ss))
 
 
-def _tube(img, cy1, cy2, xc, w, ss):
+def _tube(img, cy1, cy2, xc, w, ss, out_px=0.0):
     """贯耳：竖管。cy1=上端（口），cy2=下端。"""
     hw = w / 2.0
     x0, x1 = int(round(xc - hw)), int(round(xc + hw))
@@ -88,13 +88,17 @@ def _tube(img, cy1, cy2, xc, w, ss):
 
     # ---- 1. 管身：逐行画，宽度随 y 向下外扩 —— 根部自然摊进器壁，不另画"垫片"
     nh = max(1, yb - yt)
+    side = 1 if xc > img.shape[1] * 0.5 else -1   # 耳在器轴哪一侧
     for yy in range(yt, yb + 1):
         t = (yy - yt) / nh
-        ww = hw * (1.0 + 0.12 * t ** 3.0)          # 底端外扩 12%：只在根部微收成喇叭
-        xa, xb = cxm - ww, cxm + ww
+        ww = hw * (1.0 + 0.10 * t ** 3.0)          # 管身：细微喇叭
+        # 管根朝壁面张开：内侧扩到 (out+管半径)，与器壁相交处自然收住
+        grow = max(0.0, out_px - hw) * t ** 2.2
+        xa = cxm - ww - (grow if side > 0 else 0.0)
+        xb = cxm + ww + (grow if side < 0 else 0.0)
         ia, ib = int(round(xa)), int(round(xb))
         for x in range(ia, ib + 1):
-            u = (x - xa) / max(1e-3, (xb - xa))     # 0 左 → 1 右
+            u = min(1.0, max(0.0, 0.5 + (x - cxm) / max(1e-3, 2.0 * hw)))
             if u < 0.32:
                 k = 0.90 + 0.20 * (u / 0.32)
             elif u < 0.44:
@@ -104,8 +108,8 @@ def _tube(img, cy1, cy2, xc, w, ss):
             else:
                 k = 0.62 + 0.32 * ((u - 0.86) / 0.14)
             # 根部最后 20%：逐渐压暗，直接融进壁面（好泥接是看不出来的）
-            if t > 0.80:
-                k *= 1.0 - 0.20 * ((t - 0.80) / 0.20)
+            if t > 0.72:                            # 贴壁区压暗，融进壁面
+                k *= 1.0 - 0.26 * ((t - 0.72) / 0.28)
             img[yy, x] = _shade(BODY, k)
 
     # ---- 2. 管口三层：唇（亮）／壁厚／内腔（深暗，读作"通"）
@@ -210,7 +214,7 @@ def draw(img, name, cx, y0, sc, ss, ys, rs, ear):
         if kind == 'tube':
             r = _r_at(ys, rs, 0.5 * (y1 + y2))
             xc = cx + side * (r * sc + out * sc)
-            _tube(img, _cy(y2, y0, sc), _cy(y1, y0, sc), xc, w * sc, ss)
+            _tube(img, _cy(y2, y0, sc), _cy(y1, y0, sc), xc, w * sc, ss, out * sc)
         elif kind == 'loop':
             r = _r_at(ys, rs, y1)          # 按耳的下端（此处器最宽）定位，下端才贴壁
             xc = cx + side * (r * sc + out * sc + w * sc * 0.46)

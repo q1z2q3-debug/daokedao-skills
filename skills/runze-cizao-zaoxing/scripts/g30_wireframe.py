@@ -6,7 +6,7 @@
 """
 import json, pathlib
 import numpy as np, cv2
-import ear_lib as E, lid_lib as LD, foot_lib as F
+import ear_lib as E, lid_lib as LD, foot_lib as F, spout_lib as SP
 from PIL import Image, ImageDraw, ImageFont
 
 D = pathlib.Path('/home/user/Doubao/chats/38459349869194242')
@@ -14,7 +14,8 @@ ORDER = [
          '天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶', '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶', '菊瓣瓶', '莲瓣瓶', '葵瓣口瓶', '莲瓣罐', '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶', '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶', '笔筒', '大缸', '将军罐', '壮罐', '灯笼瓶', '盘口瓶', '洗口瓶', '直颈瓶', '长颈瓶', '牛头尊', '鱼篓尊', '石榴尊', '琵琶尊', '双陆尊', '甘露瓶', '藏草瓶', '无挡尊', '莱菔尊', '萝卜瓶', '扁瓶', '抱月瓶', '宝月瓶', '扁壶', '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶',
          '贯耳瓶', '双耳瓶', '螭耳瓶', '象耳瓶', '铺首衔环瓶', '抱月瓶·双耳',
          '将军罐·带盖', '壮罐·带盖', '甘露瓶·带盖',
-         '三足炉', '四足方炉', '三足冲耳炉', '高足杯']
+         '三足炉', '四足方炉', '三足冲耳炉', '高足杯',
+         '瓜棱壶', '执壶', '注子', '提梁壶', '军持', '凤首壶', '鸡首壶']
 SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶', '苹果尊': '苹果尊', '太白尊': '太白尊',
          '梅瓶': '梅瓶', '橄榄瓶': '橄榄瓶', '观音瓶': '观音瓶', '凤尾尊': '凤尾尊', '弦纹瓶': '弦纹瓶',
          '纸槌瓶': '纸槌瓶', '棒槌瓶': '棒槌瓶', '油锤瓶': '油锤瓶', '鸡腿瓶': '鸡腿瓶', '胆瓶': '胆瓶',
@@ -24,7 +25,7 @@ SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶',
          '四方瓶': '四方瓶', '六方瓶': '六方瓶', '八方瓶': '八方瓶',
          '方尊': '方尊', '方罐': '方罐', '扁方瓶': '扁方瓶'}
 FLAT = {'扁瓶': 0.50, '抱月瓶': 0.40, '宝月瓶': 0.44, '扁壶': 0.44}
-FLUTE = {'瓜棱瓶': (12, 0.055), '菱花盘口瓶': (6, 0.050), '海棠瓶': (4, 0.075),
+FLUTE = {'瓜棱瓶': (12, 0.055), '瓜棱壶': (12, 0.045), '菱花盘口瓶': (6, 0.050), '海棠瓶': (4, 0.075),
          '出戟尊': (4, 0.030), '棱纸槌瓶': (8, 0.050), '瓜棱罐': (14, 0.050), '棱腹瓶': (8, 0.045), '菊瓣瓶': (40, 0.026), '莲瓣瓶': (20, 0.034), '葵瓣口瓶': (8, 0.042), '莲瓣罐': (16, 0.040)}
 SQUARE = {'四方瓶': (4, 1.00), '六方瓶': (6, 1.00), '八方瓶': (8, 1.00),
           '方尊': (4, 1.00), '方罐': (4, 1.00), '扁方瓶': (4, 0.66)}
@@ -85,7 +86,14 @@ def wire(name, cw=360, ch=440, yaw=0.30, pitch=-0.16, ntheta=16, ny=22, nseg=64)
         if _ld.get('knob'):
             _hext = max(_hext, _ld['knob'][0] + _ld['knob'][1])
     _hext += F.foot_heights(name)
-    sc = min(Hh * (1 - 2 * pad) / (H + _hext), W_ * (1 - 2 * pad) / (2 * Rm * 1.45))
+    _hext = max(_hext, SP.heights(name))
+    _wsp = SP.SPOUT.get(name); _whd = SP.HANDLE.get(name)
+    _wext = 0.0
+    if _wsp:
+        _wext = max(_wext, _wsp['out'] + _wsp['w2'] * 0.6)
+    if _whd and _whd['kind'] != 'over':
+        _wext = max(_wext, _whd['out'] + _whd['w'] * 0.6)
+    sc = min(Hh * (1 - 2 * pad) / (H + _hext), W_ * (1 - 2 * pad) / (2 * (Rm + _wext)))
     cx = W_ / 2.0; y0 = Hh * (1 - pad) - F.foot_heights(name) * sc
     cy = y0 - H * sc / 2.0
     ca, sa = np.cos(yaw), np.sin(yaw)
@@ -134,6 +142,11 @@ def wire(name, cw=360, ch=440, yaw=0.30, pitch=-0.16, ntheta=16, ny=22, nseg=64)
             P = [proj(*p3) for p3 in poly]
             for k in range(len(P) - 1):
                 segs.append(((P[k][2] + P[k + 1][2]) / 2, P[k][0], P[k][1], P[k + 1][0], P[k + 1][1], True, False))
+    if SP.SPOUT.get(name) or SP.HANDLE.get(name):
+        for poly in SP.wire_polys(name, ys, rs):
+            P = [proj(*p3) for p3 in poly]
+            for k in range(len(P) - 1):
+                segs.append(((P[k][2] + P[k + 1][2]) / 2, P[k][0], P[k][1], P[k + 1][0], P[k + 1][1], True, True))
     segs.sort(key=lambda s: s[0])
     zmin, zmax = segs[0][0], segs[-1][0]
     zr = max(zmax - zmin, 1e-6)
@@ -144,12 +157,19 @@ def wire(name, cw=360, ch=440, yaw=0.30, pitch=-0.16, ntheta=16, ny=22, nseg=64)
         col = tuple(int(PALE[i] + (INK[i] - PALE[i]) * t) for i in range(3))
         cv2.line(img, (int(round(x1)), int(round(y1_))), (int(round(x2)), int(round(y2_))), col,
                  S + 1, cv2.LINE_AA)
+    # 附加体（耳/盖/足/流/柄）再重描一遍：它们常落在器身轮廓之内，会被几十条纬线淹没。
+    # 只加重"版"、不改线宽比例 —— 加宽会让小图上糊成实块。
+    for zc, x1, y1_, x2, y2_, ridge, is_ear in segs:
+        if not is_ear:
+            continue
+        cv2.line(img, (int(round(x1)), int(round(y1_))), (int(round(x2)), int(round(y2_))), INK,
+                 max(2, S), cv2.LINE_AA)
     img = cv2.resize(img, (cw, ch), interpolation=cv2.INTER_AREA)
     return img, d
 
 
 def main():
-    cols, rows = 6, 12
+    cols, rows = 7, 11
     cw, ch = 360, 440
     TW, TH = cols * cw, rows * (ch + 52) + 112
     canvas = np.full((TH, TW, 3), (250, 248, 243), np.uint8)
@@ -177,7 +197,7 @@ def main():
               ('  方 %d 边%s' % (SQUARE[nm][0], '·扁' if SQUARE[nm][1] < 0.9 else '') if nm in SQUARE else '')
         dr.text((x0 + 22, y0 + ch + 34), 'H%.1f  D%.1f%s' % (d['H'], d['D'], tag), font=f_m, fill=(128, 122, 112))
     canvas = cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
-    out = D / '拓扑线图_70台.png'
+    out = D / '拓扑线图_77台.png'
     cv2.imwrite(str(out), canvas)
     print('out', out, canvas.shape)
 

@@ -234,48 +234,69 @@ def occlude(img, base, cx, y0, sc, ys, rs, cxb, cyb, R, z_surf, band=0.15):
 
 
 # ---------------------------------------------------------------- 兽首
-def _beast(img, cx, cy1, cy2, side, w, ss):
-    """兽首衔环：铺首的雕塑形态。
+def relief(img, cx, cy, RX, RY, bumps, blade=0.52, base=0.54, gain=0.62):
+    """高度场浮雕：不画任何线，让曲面在单光源下自己生出明暗交界线。
 
-    要点全在比例，不在细节：
-      · 脸是**横宽**的（宽 = 1.3 高），不是圆——圆脸一律读成卡通
-      · 眉骨是**一条横贯的粗骨**，不是两道眉
-      · 眼是**杏核**（横椭圆），不是圆点
-      · 鼻是**宽三角**（下端最宽），不是竖线
-      · 口是**横向大口**，獠牙从口角伸
-    少一条就退化成表情包。
+    bumps: [(u, v, su, sv, amp)] —— 归一化坐标下的高斯凸起，amp<0 为凹。
+    光与器身同一个 L（左上），所以浮雕读起来属于同一件器。
+
+    「圆就是线的极致」：一个球冠的明暗交界线本身就是最准确的形，
+    再往上贴五官只会把它毁成表情包。骨相全交给高度场。
     """
-    r = max(6, int(w * ss))
-    RW, RH = int(r * 1.32), int(r * 1.00)          # 横宽椭圆的脸
+    x0 = max(0, int(cx - RX * 1.7)); x1 = min(img.shape[1], int(cx + RX * 1.7))
+    y0 = max(0, int(cy - RY * 1.7)); y1 = min(img.shape[0], int(cy + RY * 1.7))
+    if x1 <= x0 or y1 <= y0:
+        return
+    ys_, xs_ = np.mgrid[y0:y1, x0:x1]
+    u = (xs_ - cx) / RX; v = (ys_ - cy) / RY
+    rr = np.sqrt(u * u + v * v)
+    H = 1.35 * np.exp(-(rr ** 2) / 1.15)            # 基底球冠
+    for dx, dy, su, sv, amp in bumps:
+        H += amp * np.exp(-(((u - dx) / su) ** 2 + ((v - dy) / sv) ** 2))
+    H *= np.clip((1.22 - rr) / 0.30, 0, 1)          # 边缘切平 → 脸缘自然收住
+    gy, gx = np.gradient(H)          # 注意：对像素索引求导，须乘回转半径才回到 dH/du 量纲
+    nx, ny, nz = -gx * RX * blade, -gy * RY * blade, np.ones_like(H)
+    nrm = np.sqrt(nx * nx + ny * ny + nz * nz)
+    nx, ny, nz = nx / nrm, ny / nrm, nz / nrm
+    L = np.array([-0.42, 0.52, 0.74]); L /= np.linalg.norm(L)
+    lam = np.clip(nx * L[0] + ny * L[1] + nz * L[2], 0, 1)
+    sh = base + gain * lam
+    col = np.clip(np.array(BODY)[None, None, :] * sh[..., None], 0, 255).astype(np.uint8)
+    m = rr < 1.04
+    sub = img[y0:y1, x0:x1]
+    sub[m] = col[m]
+    img[y0:y1, x0:x1] = sub
+
+
+# 兽面骨相：额脊／眉弓／眼窝／鼻梁／蒜头／颧／口／颌
+BEAST = [
+    (0.00, -0.62, 0.55, 0.30, 0.46),    # 额脊
+    (-0.36, -0.34, 0.30, 0.16, 0.42),   # 眉弓 左
+    (0.36, -0.34, 0.30, 0.16, 0.42),    # 眉弓 右
+    (-0.34, -0.06, 0.23, 0.17, -0.34),  # 眼窝 左
+    (0.34, -0.06, 0.23, 0.17, -0.34),   # 眼窝 右
+    (0.00, 0.02, 0.13, 0.34, 0.34),     # 鼻梁
+    (0.00, 0.30, 0.24, 0.16, 0.50),     # 蒜头鼻
+    (-0.66, 0.06, 0.24, 0.28, 0.30),    # 颧 左
+    (0.66, 0.06, 0.24, 0.28, 0.30),     # 颧 右
+    (0.00, 0.52, 0.50, 0.11, -0.42),    # 口（横长凹槽）
+    (0.00, 0.74, 0.34, 0.14, 0.40),     # 下颌
+    (-0.44, 0.50, 0.12, 0.10, 0.34),    # 口角 左
+    (0.44, 0.50, 0.12, 0.10, 0.34),     # 口角 右
+]
+
+
+def _beast(img, cx, cy1, cy2, side, w, ss):
+    """兽首衔环：脸是高度场，环是真几何。"""
+    r = max(7, int(w * ss))
     cxb = int(round(cx + side * w * 0.30)); cyb = int(round(cy1))
-    # 1) 面部：椭圆分档，外暗内亮
-    for i in range(100, 0, -4):
-        u = i / 100.0
-        k = 0.48 + 0.46 * (1 - u) ** 1.3
-        cv2.ellipse(img, (cxb - int(RW * 0.06 * (1 - u)), cyb - int(RH * 0.06 * (1 - u))),
-                    (max(1, int(RW * u)), max(1, int(RH * u))), 0, 0, 360,
-                    _shade(BODY, k), -1, cv2.LINE_AA)
-    # 2) 眉骨：一条横贯的粗隆起，只给亮面，不勾线
-    cv2.ellipse(img, (cxb, cyb + int(RH * 0.30)), (max(2, int(RW * 0.66)), max(2, int(RH * 0.62))),
-                0, 196, 344, _shade(BODY, 1.10), max(3, int(RH * 0.30)), cv2.LINE_AA)
-    # 3) 眼：不画。用眉骨下的两道**浅暗**暗示凹处
-    for sgn in (-1, 1):
-        cv2.ellipse(img, (cxb + sgn * int(RW * 0.34), cyb + int(RH * 0.02)),
-                    (max(2, int(RW * 0.22)), max(1, int(RH * 0.13))), 0, 0, 360,
-                    _shade(BODY, 0.72), max(1, int(RH * 0.16)), cv2.LINE_AA)
-    # 4) 鼻：一块隆起的蒜头（模糊椭圆），给亮面 + 下沿影，不画轮廓
-    cv2.ellipse(img, (cxb, cyb + int(RH * 0.16)), (max(2, int(RW * 0.24)), max(2, int(RH * 0.26))),
-                0, 0, 360, _shade(BODY, 1.08), -1, cv2.LINE_AA)
-    cv2.ellipse(img, (cxb, cyb + int(RH * 0.34)), (max(2, int(RW * 0.22)), max(1, int(RH * 0.10))),
-                0, 20, 160, _shade(BODY, 0.62), max(1, int(RH * 0.10)), cv2.LINE_AA)
-    # 5) 口：一道暗缝，两端收圆——只给暗，不给唇
-    cv2.ellipse(img, (cxb, cyb + int(RH * 0.58)), (max(2, int(RW * 0.52)), max(1, int(RH * 0.12))),
-                0, 5, 175, (74, 71, 65), max(2, int(RH * 0.14)), cv2.LINE_AA)
-    # 6) 衔口 + 活环（环从口中穿出）
-    cv2.ellipse(img, (cxb, cyb + int(RH * 0.80)), (max(1, int(RW * 0.22)), max(1, int(RH * 0.11))),
+    relief(img, cxb, cyb, int(r * 1.30), int(r * 1.00), BEAST)
+    # 衔口：口下一个深孔
+    cv2.ellipse(img, (cxb, cyb + int(r * 0.80)), (max(1, int(r * 0.22)), max(1, int(r * 0.11))),
                 0, 0, 360, (100, 95, 87), -1, cv2.LINE_AA)
-    rh, rw2 = int(RH * 0.92), int(RW * 0.46)
-    cyt = cyb + int(RH * 0.84) + rh - max(2, int(RH * 0.42))
+    # 活环
+    rh, rw2 = int(r * 0.92), int(r * 0.46)
+    cyt = cyb + int(r * 0.84) + rh - max(2, int(r * 0.42))
     th = max(2, int(round(w * ss * 0.30)))
     cv2.ellipse(img, (cxb, cyt), (rw2, rh), 0, 0, 360, _shade(BODY, 0.56), th, cv2.LINE_AA)
     cv2.ellipse(img, (cxb, cyt), (rw2, rh), 0, 0, 360, (132, 125, 113), max(1, ss), cv2.LINE_AA)

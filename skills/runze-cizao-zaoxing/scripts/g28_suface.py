@@ -12,7 +12,8 @@ ORDER = [
          '贯耳瓶', '双耳瓶', '螭耳瓶', '象耳瓶', '铺首衔环瓶', '抱月瓶·双耳',
          '将军罐·带盖', '壮罐·带盖', '甘露瓶·带盖',
          '三足炉', '四足方炉', '三足冲耳炉', '高足杯',
-         '瓜棱壶', '执壶', '注子', '提梁壶', '军持', '凤首壶', '鸡首壶']
+         '瓜棱壶', '执壶', '注子', '提梁壶', '军持', '凤首壶', '鸡首壶',
+         '委角方瓶', '委角长方炉', '委角方洗', '委角方盒', '委角方笔筒']
 SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶', '苹果尊': '苹果尊', '太白尊': '太白尊',
          '梅瓶': '梅瓶', '橄榄瓶': '橄榄瓶', '观音瓶': '观音瓶', '凤尾尊': '凤尾尊', '弦纹瓶': '弦纹瓶',
          '纸槌瓶': '纸槌瓶', '棒槌瓶': '棒槌瓶', '油锤瓶': '油锤瓶', '鸡腿瓶': '鸡腿瓶', '胆瓶': '胆瓶',
@@ -33,7 +34,13 @@ def load(name):
 
 
 # 有棱器：截面 r(θ)=r·(1+a·cos(nθ))。n 瓣数、a 相对瓣深。a<0.03 看不出来。
-SQUARE = {'四方瓶': (4, 1.00), '六方瓶': (6, 1.00), '八方瓶': (8, 1.00),
+# 委角：方器四角向内凹。cv=角点凹进量/半径，cw=角两侧各占边长的比例
+CORNER = {'委角方瓶': (0.155, 0.56), '委角长方炉': (0.135, 0.58), '委角方洗': (0.165, 0.56),
+          '委角方盒': (0.145, 0.56), '委角方笔筒': (0.125, 0.54)}
+
+SQUARE = {'委角方瓶': (4, 1.00), '委角长方炉': (4, 0.70), '委角方洗': (4, 1.00),
+          '委角方盒': (4, 1.00), '委角方笔筒': (4, 1.00),
+          '四方瓶': (4, 1.00), '六方瓶': (6, 1.00), '八方瓶': (8, 1.00),
           '方尊': (4, 1.00), '方罐': (4, 1.00), '扁方瓶': (4, 0.66)}
 FLAT = {'扁瓶': 0.50, '抱月瓶': 0.40, '宝月瓶': 0.44, '扁壶': 0.44}
 FLUTES = {'瓜棱瓶': (12, 0.055), '瓜棱壶': (12, 0.045), '菱花盘口瓶': (6, 0.050), '海棠瓶': (4, 0.075),
@@ -41,7 +48,7 @@ FLUTES = {'瓜棱瓶': (12, 0.055), '瓜棱壶': (12, 0.045), '菱花盘口瓶':
           '棱腹瓶': (8, 0.045), '菊瓣瓶': (40, 0.026), '莲瓣瓶': (20, 0.034), '葵瓣口瓶': (8, 0.042), '莲瓣罐': (16, 0.040)}
 
 
-def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2, yaw=0.0, kz=1.0):
+def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2, yaw=0.0, kz=1.0, corner=True):
     """正交投影渲染一台器，返回 BGR 图。ss=超采样倍数。"""
     d, ys, rs = load(name)
     if kz != 1.0:
@@ -96,25 +103,48 @@ def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2,
             # 方器：截面是正 n 边形（可扁）。θ 采样 → 前向映射 → 列深度缓冲，与有棱器同框架；
             # 区别只在 r(θ) 用多边形 r=w/cosψ，法线取「面法线」（整面恒定 → 正是方器的平光观感）
             ns, kk = sq
-            th = np.linspace(-np.pi / 2, np.pi / 2, max(2600, int(W_ * 2.6)))
-            psi = ((th + np.pi / ns) % (2 * np.pi / ns)) - np.pi / ns
+            # 方器必须整周采样并扣除 yaw：只采前半周、又不扣 yaw 的话，
+            # 方器永远「一面正对」，棱线永不出现，看上去和圆器一模一样
+            th = np.linspace(-np.pi, np.pi, max(3200, int(W_ * 3.4)))
+            ang = th + yaw
+            psi = (((ang + np.pi / ns) % (2 * np.pi / ns)) - np.pi / ns)
             rr = r_i / np.cos(psi)
-            xc = rr * np.sin(th); zc = kk * rr * np.cos(th)
+            cn = CORNER.get(name) if corner else None
+            if cn:
+                # 角部向内凹成弧：面中不动，角点最深。p=0 面中，p=1 角点
+                # 注意：绝不能写成 cv, cw = cn —— cw 是 render 的「画布宽」形参，
+                # 一旦被覆成 0.55，末尾 cv2.resize(img,(cw,ch)) 直接崩
+                cvk, cwk = cn
+                p_ = np.abs(psi) / (np.pi / ns)
+                t_ = np.clip((p_ - (1.0 - cwk)) / cwk, 0, 1)
+            else:
+                t_ = np.zeros_like(rr)
+            if cn:
+                rr = rr - cvk * r_i * (0.5 - 0.5 * np.cos(np.pi * t_))
+            xc = rr * np.sin(ang); zc = kk * rr * np.cos(ang)
             cols = np.round(cx + xc * sc).astype(np.int64)
             ok = (cols >= 0) & (cols < W_)
             if not ok.any():
                 continue
             cols, zc2, th2, rr2 = cols[ok], zc[ok], th[ok], rr[ok]
+            t_ = t_[ok]                    # 角部凹陷量必须跟着 ok/order/keep 一起压缩，否则与 sh 长度不匹配
             order = np.lexsort((-zc2, cols))
             cols, zc2, th2, rr2 = cols[order], zc2[order], th2[order], rr2[order]
+            t_ = t_[order]
             keep = np.ones(len(cols), bool); keep[1:] = cols[1:] != cols[:-1]
             cols, zc2, th2 = cols[keep], zc2[keep], th2[keep]
+            t_ = t_[keep]
             fang = np.floor((th2 + np.pi / ns) / (2 * np.pi / ns)) * (2 * np.pi / ns)
             nv = np.stack([r_i * np.sin(fang), np.full_like(fang, -r_i * rpi * 0.42), r_i * np.cos(fang) / kk], 1)   # y 分量必须带 r 量纲，否则每行法线朝天、出横向亮带
             nv /= np.maximum(np.linalg.norm(nv, axis=1, keepdims=True), 1e-9)
             lam = np.clip(nv @ L, 0, None) * (0.94 + 0.06 * np.cos(2 * th2))
             spec = np.clip(nv @ Hv, 0, None) ** 8
             sh = 0.26 + 0.74 * lam + 0.22 * spec
+            if cn is not None:
+                # 角部凹弧的法线用「面法线」近似会退化成 0 → 一片死黑。
+                # 委角的观感是「角变软、暗下去一档」，不是黑条：向 0.62 拉 55%
+                tsh = t_ * (0.5 - 0.5 * np.cos(np.pi * t_))
+                sh = sh + tsh * (0.62 - sh) * 0.55
             sh = np.clip(sh + 0.10 * np.clip((y_i / H - 0.55) / 0.45, 0, 1), 0, 1.35)
             cb = np.clip(np.array(body, float)[None, :] * sh[:, None], 0, 255).astype(np.uint8)
             for cc, cv_ in zip(cols, cb):
@@ -226,7 +256,7 @@ def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2,
 
 
 def main():
-    cols, rows = 7, 11
+    cols = 7; rows = (len(ORDER) + cols - 1) // cols
     cw, ch = 360, 440
     TW, TH = cols * cw, rows * (ch + 62) + 108
     canvas = np.zeros((TH, TW, 3), np.uint8); canvas[:] = (247, 245, 240)
@@ -252,8 +282,8 @@ def main():
             cv2.line(canvas, (x0 + 20, y0 - 8), (x0 + cw - 20, y0 - 8), (234, 230, 221), 1)
     pil = Image.fromarray(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB)); dr = ImageDraw.Draw(pil)
     dr.text((30, 14), '素面形制 · 立体模型', font=f_t, fill=(48, 46, 42))
-    dr.text((412, 34), 'Shape only — 77 forms · 12 fluted · 7 squared · 4 flat · 6 eared · 3 lidded · 3 footed · 7 spouted', font=f_s, fill=(120, 114, 104))
-    dr.text((30, 64), '77 台器 · 40 回转 · 12 有棱 · 7 方 · 4 扁 · 6 带耳 · 3 带盖 · 3 多足 · 7 带流柄（附加体四类齐）', font=f_s, fill=(110, 104, 96))
+    dr.text((412, 34), 'Shape only — 82 forms · 12 fluted · 7 squared · 4 flat · 6 eared · 3 lidded · 3 footed · 7 spouted', font=f_s, fill=(120, 114, 104))
+    dr.text((30, 64), '82 台器 · 40 回转 · 12 有棱 · 12 方（内含 5 委角） · 4 扁 · 6 带耳 · 3 带盖 · 3 多足 · 7 带流柄（附加体四类齐）', font=f_s, fill=(110, 104, 96))
     for x0, y0, lab, d, nm in LABS:
         dr.text((x0 + 26, y0 + ch + 12), lab, font=f_n, fill=(44, 42, 38))
         fl = FLUTES.get(nm)
@@ -263,7 +293,7 @@ def main():
                 + ('  %d 边%s' % (SQUARE[nm][0], '·扁' if SQUARE[nm][1] < 0.9 else '') if nm in SQUARE else ''),
                 font=f_m, fill=(128, 122, 112))
     canvas = cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
-    out = D / '素面形制立体_77台.png'
+    out = D / '素面形制立体_82台.png'
     cv2.imwrite(str(out), canvas)
     print('out', out, canvas.shape)
 

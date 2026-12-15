@@ -94,7 +94,13 @@ function prep(i){const o=DATA[i],R=o.R,ys=R.map(p=>p[0]),rs=R.map(p=>p[1]);
  let nt=NT;
  if(o.SQ)nt=Math.max(12,o.SQ[0]*4);
  else if(o.F)nt=o.F>=8?o.F*2:o.F*4;
- return{o,ys,rs,H:ys[ys.length-1],maxR:Math.max.apply(null,rs),nt};}
+ let nper=1;
+ if(o.SQ)nper=Math.max(1,nt/o.SQ[0]);
+ else if(o.F)nper=Math.max(1,nt/o.F[0]);
+ let nth=72;
+ if(o.SQ)nth=Math.max(72,o.SQ[0]*12);
+ else if(o.F)nth=Math.max(72,o.F*10);
+ return{o,ys,rs,H:ys[ys.length-1],maxR:Math.max.apply(null,rs),nt,nth,nper};}
 let P=null;
 function interp(ys,arr,y){if(y<=ys[0])return arr[0];if(y>=ys[ys.length-1])return arr[arr.length-1];
  let lo=0,hi=ys.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(ys[m]<=y)lo=m;else hi=m;}
@@ -121,25 +127,27 @@ function draw(){
  // 经线
  for(let a=0;a<P.nt;a++){
   const th=a*2*Math.PI/P.nt;
+  const ridge=(P.nper>1&&a%P.nper===0);
   let prev=null;
   for(let j=0;j<=40;j++){
    const y=Hc*j/40,p3=pt(th,y);
    const x1=p3[0]*ca+p3[2]*sa, z1=-p3[0]*sa+p3[2]*ca;
    const y2=(p3[1]-Hc/2)*cp-z1*sp, z2=(p3[1]-Hc/2)*sp+z1*cp;
    const sx=cx+x1*sc, sy=cy-y2*sc;
-   if(prev)buf.push([(z2+prev[2])/2,prev[0],prev[1],sx,sy]);
+   if(prev)buf.push([(z2+prev[2])/2,prev[0],prev[1],sx,sy,ridge]);
    prev=[sx,sy,z2];
   }
  }
  // 纬线
  for(let b=0;b<=NY;b++){
   const y=Hc*(0.004+0.992*b/NY);let prev=null;
-  for(let k=0;k<=72;k++){
-   const th=k*2*Math.PI/72,p3=pt(th,y);
+  const NS=P.nth;
+  for(let k=0;k<=NS;k++){
+   const th=k*2*Math.PI/NS,p3=pt(th,y);
    const x1=p3[0]*ca+p3[2]*sa, z1=-p3[0]*sa+p3[2]*ca;
    const y2=(p3[1]-Hc/2)*cp-z1*sp, z2=(p3[1]-Hc/2)*sp+z1*cp;
    const sx=cx+x1*sc, sy=cy-y2*sc;
-   if(prev)buf.push([(z2+prev[2])/2,prev[0],prev[1],sx,sy]);
+   if(prev)buf.push([(z2+prev[2])/2,prev[0],prev[1],sx,sy,false]);
    prev=[sx,sy,z2];
   }
  }
@@ -148,6 +156,7 @@ function draw(){
  for(const s of buf){
   let t=(s[0]-zlo)/zr;t=Math.pow(t,2.0);
   let k=Math.min(K-1,Math.floor(t*K));
+  if(s[5])k=Math.max(k,K-2);
   paths[k].moveTo(s[1],s[2]);paths[k].lineTo(s[3],s[4]);
  }
  ctx.lineCap='round';

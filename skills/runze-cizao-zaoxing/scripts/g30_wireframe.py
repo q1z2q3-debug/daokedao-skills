@@ -50,6 +50,8 @@ def wire(name, cw=360, ch=440, yaw=0.30, pitch=-0.16, ntheta=16, ny=22, nseg=64)
         ntheta = max(12, sq[0] * 4)
     elif fl:
         ntheta = fl[0] * 2 if fl[0] >= 8 else fl[0] * 4
+    # 纬线 θ 采样必须够密，否则棱脊被采成锯齿毛刺（不是瓣）
+    nseg = max(nseg, fl[0] * 10) if fl else (max(nseg, sq[0] * 12) if sq else nseg)
 
     def r_at(y):
         return float(np.interp(y, ys, rs))
@@ -89,23 +91,29 @@ def wire(name, cw=360, ch=440, yaw=0.30, pitch=-0.16, ntheta=16, ny=22, nseg=64)
     # 经线
     ths = np.linspace(0, 2 * np.pi, ntheta, endpoint=False)
     yv = np.linspace(0, H, nseg)
-    for th in ths:
+    nper = 1
+    if sq: nper = max(1, ntheta // sq[0])
+    elif fl: nper = max(1, ntheta // fl[0])
+    for ia, th in enumerate(ths):
+        ridge = (nper > 1 and ia % nper == 0)   # 落在棱脊/顶点上的经线 → 结构线
         P = [proj(*pt(th, y)) for y in yv]
         for k in range(len(P) - 1):
-            segs.append(((P[k][2] + P[k + 1][2]) / 2, P[k][0], P[k][1], P[k + 1][0], P[k + 1][1]))
+            segs.append(((P[k][2] + P[k + 1][2]) / 2, P[k][0], P[k][1], P[k + 1][0], P[k + 1][1], ridge))
     # 纬线
     thv = np.linspace(0, 2 * np.pi, nseg, endpoint=True)
     for y in np.linspace(0.004 * H, H * 0.996, ny):
         P = [proj(*pt(th, y)) for th in thv]
         for k in range(len(P) - 1):
-            segs.append(((P[k][2] + P[k + 1][2]) / 2, P[k][0], P[k][1], P[k + 1][0], P[k + 1][1]))
+            segs.append(((P[k][2] + P[k + 1][2]) / 2, P[k][0], P[k][1], P[k + 1][0], P[k + 1][1], False))
     segs.sort(key=lambda s: s[0])
     zmin, zmax = segs[0][0], segs[-1][0]
     zr = max(zmax - zmin, 1e-6)
-    for zc, x1, y1_, x2, y2_ in segs:
+    for zc, x1, y1_, x2, y2_, ridge in segs:
         t = (zc - zmin) / zr
-        col = tuple(int(PALE[i] + (INK[i] - PALE[i]) * (t ** 2.0)) for i in range(3))
-        cv2.line(img, (int(round(x1)), int(round(y1_))), (int(round(x2)), int(round(y2_))), col, S + 1, cv2.LINE_AA)
+        t = min(1.0, (t ** 2.0) + (0.42 if ridge else 0.0))
+        col = tuple(int(PALE[i] + (INK[i] - PALE[i]) * t) for i in range(3))
+        cv2.line(img, (int(round(x1)), int(round(y1_))), (int(round(x2)), int(round(y2_))), col,
+                 S + 1, cv2.LINE_AA)
     img = cv2.resize(img, (cw, ch), interpolation=cv2.INTER_AREA)
     return img, d
 

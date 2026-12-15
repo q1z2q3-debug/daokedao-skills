@@ -6,13 +6,14 @@
 """
 import json, pathlib
 import numpy as np, cv2
-import ear_lib as E
+import ear_lib as E, lid_lib as LD
 from PIL import Image, ImageDraw, ImageFont
 
 D = pathlib.Path('/home/user/Doubao/chats/38459349869194242')
 ORDER = [
          '天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶', '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶', '菊瓣瓶', '莲瓣瓶', '葵瓣口瓶', '莲瓣罐', '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶', '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶', '笔筒', '大缸', '将军罐', '壮罐', '灯笼瓶', '盘口瓶', '洗口瓶', '直颈瓶', '长颈瓶', '牛头尊', '鱼篓尊', '石榴尊', '琵琶尊', '双陆尊', '甘露瓶', '藏草瓶', '无挡尊', '莱菔尊', '萝卜瓶', '扁瓶', '抱月瓶', '宝月瓶', '扁壶', '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶',
-         '贯耳瓶', '双耳瓶', '螭耳瓶', '象耳瓶', '铺首衔环瓶', '抱月瓶·双耳']
+         '贯耳瓶', '双耳瓶', '螭耳瓶', '象耳瓶', '铺首衔环瓶', '抱月瓶·双耳',
+         '将军罐·带盖', '壮罐·带盖', '甘露瓶·带盖']
 SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶', '苹果尊': '苹果尊', '太白尊': '太白尊',
          '梅瓶': '梅瓶', '橄榄瓶': '橄榄瓶', '观音瓶': '观音瓶', '凤尾尊': '凤尾尊', '弦纹瓶': '弦纹瓶',
          '纸槌瓶': '纸槌瓶', '棒槌瓶': '棒槌瓶', '油锤瓶': '油锤瓶', '鸡腿瓶': '鸡腿瓶', '胆瓶': '胆瓶',
@@ -76,7 +77,13 @@ def wire(name, cw=360, ch=440, yaw=0.30, pitch=-0.16, ntheta=16, ny=22, nseg=64)
     W_, Hh = cw * S, ch * S
     img = np.full((Hh, W_, 3), (247, 245, 240), np.uint8)
     pad = 0.13
-    sc = min(Hh * (1 - 2 * pad) / H, W_ * (1 - 2 * pad) / (2 * Rm * 1.45))
+    _ld = LD.LID.get(name)
+    _hext = 0.0
+    if _ld:
+        _hext = max(p[0] for p in _ld['cp'])
+        if _ld.get('knob'):
+            _hext = max(_hext, _ld['knob'][0] + _ld['knob'][1])
+    sc = min(Hh * (1 - 2 * pad) / (H + _hext), W_ * (1 - 2 * pad) / (2 * Rm * 1.45))
     cx = W_ / 2.0; y0 = Hh * (1 - pad)
     cy = y0 - H * sc / 2.0
     ca, sa = np.cos(yaw), np.sin(yaw)
@@ -114,6 +121,11 @@ def wire(name, cw=360, ch=440, yaw=0.30, pitch=-0.16, ntheta=16, ny=22, nseg=64)
             P = [proj(*p3) for p3 in poly]
             for k in range(len(P) - 1):
                 segs.append(((P[k][2] + P[k + 1][2]) / 2, P[k][0], P[k][1], P[k + 1][0], P[k + 1][1], True, True))
+    if _ld:
+        for poly in LD.wire_polys(name, ys, rs, _ld):
+            P = [proj(*p3) for p3 in poly]
+            for k in range(len(P) - 1):
+                segs.append(((P[k][2] + P[k + 1][2]) / 2, P[k][0], P[k][1], P[k + 1][0], P[k + 1][1], True, False))
     segs.sort(key=lambda s: s[0])
     zmin, zmax = segs[0][0], segs[-1][0]
     zr = max(zmax - zmin, 1e-6)
@@ -148,7 +160,7 @@ def main():
     FR = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
     f_t = ImageFont.truetype(FB, 40); f_s = ImageFont.truetype(FR, 19)
     f_n = ImageFont.truetype(FB, 21); f_m = ImageFont.truetype(FR, 12)
-    dr.text((30, 14), '拓扑线图 · 63 台（含 6 台带耳）', font=f_t, fill=(48, 46, 42))
+    dr.text((30, 14), '拓扑线图 · 66 台（6 带耳 · 3 带盖）', font=f_t, fill=(48, 46, 42))
     dr.text((360, 32), 'Topology wireframe — meridians × parallels, depth-sorted', font=f_s, fill=(120, 114, 104))
     dr.text((30, 64), '24 条经线 × 34 圈纬线 · 按段中心深度排序 → 远淡近深 · 无填充、无贴图', font=f_s, fill=(110, 104, 96))
     for x0, y0, lab, d, nm in labs:
@@ -157,7 +169,7 @@ def main():
               ('  方 %d 边%s' % (SQUARE[nm][0], '·扁' if SQUARE[nm][1] < 0.9 else '') if nm in SQUARE else '')
         dr.text((x0 + 22, y0 + ch + 34), 'H%.1f  D%.1f%s' % (d['H'], d['D'], tag), font=f_m, fill=(128, 122, 112))
     canvas = cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
-    out = D / '拓扑线图_63台.png'
+    out = D / '拓扑线图_66台.png'
     cv2.imwrite(str(out), canvas)
     print('out', out, canvas.shape)
 

@@ -251,6 +251,23 @@ function drawSpout(ctx,o,cx,y0,sc,yaw){
  ctx.fillStyle='#8e8778'; ctx.fill();
  ctx.restore();
 }
+
+// 方器口沿：必须走多边形（含委角），画椭圆就会与方器身对不上
+function rimLoop(ctx,o,cx,cy,r,sc,yaw,ky,scl){
+ const ns=o.SQ[0], kk=o.SQ[1], tw=2*Math.PI/ns, CN=o.CN;
+ const N=Math.max(180,ns*40);
+ for(let k=0;k<=N;k++){
+  const th=k*2*Math.PI/N, ang=th+yaw;
+  const psi=((ang+Math.PI/ns)%tw+tw)%tw-Math.PI/ns;
+  let rr=(r*scl)/Math.max(Math.cos(psi),1e-6);
+  if(CN){const p_=Math.abs(psi)/(Math.PI/ns);
+         const t_=Math.max(0,Math.min(1,(p_-(1-CN[1]))/CN[1]));
+         rr-=CN[0]*r*scl*(0.5-0.5*Math.cos(Math.PI*t_));}
+  const x=cx+rr*Math.sin(ang)*sc, y=cy+kk*rr*Math.cos(ang)*sc*ky;
+  if(k===0)ctx.moveTo(x,y); else ctx.lineTo(x,y);
+ }
+ // 不做 closePath：起止点重合自然闭合，closePath 会在接缝处补一条直线
+}
 function drawHandle(ctx,o,cx,y0,sc,yaw){
  const H=o.HD; if(!H)return;
  if(H.kind==='over'){
@@ -401,8 +418,18 @@ function render(){
  // 口沿 + 底影
  const rtop=P.rs[P.rs.length-1];
  if(rtop>0.2){const cy=y0-Hc*sc,aa=rtop*sc,bb=Math.max(1.5,rtop*0.30*sc*Math.cos(pitch));
+  const ky=0.22*Math.cos(pitch);   /* 方口后沿压得更扁，否则顶出一个方块 */
+  if(o.SQ){
+   // rimLoop 收的是「厘米」，内部自己乘 sc —— 传像素进去就会二次缩放、糊满画布
+   const rc=Math.max(0.02,rtop);
+   ctx.beginPath();rimLoop(ctx,o,cx,cy,rc,sc,yaw,ky,1.00);ctx.closePath();
+   ctx.fillStyle='#8E887C';ctx.fill();
+   ctx.strokeStyle='rgba(96,90,80,.55)';ctx.lineWidth=1;ctx.stroke();
+   ctx.beginPath();rimLoop(ctx,o,cx,cy+rc*sc*ky*0.62,rc*0.93,sc,yaw,ky,1.00);ctx.closePath();
+   ctx.fillStyle='#B3AC9E';ctx.fill();
+  }else{
   ctx.beginPath();ctx.ellipse(cx,cy,aa,bb,0,0,7);ctx.fillStyle='#8E887C';ctx.fill();
-  ctx.beginPath();ctx.ellipse(cx,cy+bb*0.72,aa*0.94,bb*0.94,0,0,7);ctx.fillStyle='#A9A294';ctx.fill();}
+  ctx.beginPath();ctx.ellipse(cx,cy+bb*0.72,aa*0.94,bb*0.94,0,0,7);ctx.fillStyle='#A9A294';ctx.fill();}}
  // 影
  const g=ctx.createRadialGradient(cx,y0+2,1,cx,y0+2,Rm*sc*0.95);
  g.addColorStop(0,'rgba(90,86,78,.22)');g.addColorStop(1,'rgba(90,86,78,0)');
@@ -414,7 +441,12 @@ function render(){
  drawHandle(ctx,o,cx,y0,sc,yaw);
  drawSpout(ctx,o,cx,y0,sc,yaw);
 }
-function loop(){if(spin&&!drag){yaw+=0.006;render();}
+let _u=0;
+function loop(){
+ if(!_u){_u=1;   /* URL ?i=N 只在首帧解析一次：尾部那句 if(_q.has('i')) 常常到不了（前面任一句抛错就断），分享链接因此一直打不开指定器 */
+  try{const q=new URLSearchParams(location.search);if(q.has('i')){const t=+q.get('i');if(t>=0&&t<DATA.length)pick(t);}}catch(e){}
+ }
+ if(spin&&!drag){yaw+=0.006;render();}
  document.getElementById('ang').textContent=Math.round((yaw*180/Math.PI)%360)+'°';
  raf=requestAnimationFrame(loop);}
 function pick(i){cur=i;P=prep(i);

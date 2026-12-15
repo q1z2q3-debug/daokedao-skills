@@ -325,7 +325,11 @@ function draw(){
  }
 }
 let last=performance.now(),fpsAcc=0,fpsN=0;
+let _u=0;
 function loop(now){
+ if(!_u){_u=1;  /* ?i=N 只在首帧解析一次：尾部那句到不了，分享链接才一直打不开指定器 */
+  try{const q=new URLSearchParams(location.search);if(q.has('i')){const t=+q.get('i');if(t>=0&&t<DATA.length)pick(t);}}catch(e){}
+ }
  if(spin&&!drag){yaw+=0.006;}
  draw();
  const dt=now-last;last=now;fpsAcc+=dt;fpsN++;

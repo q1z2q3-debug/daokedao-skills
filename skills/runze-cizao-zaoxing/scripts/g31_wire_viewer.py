@@ -1,0 +1,200 @@
+# -*- coding: utf-8 -*-
+"""g31 拓扑线图 · 可旋转查看器（单文件零外链）
+真三维旋转：每帧把经纬线投影、按深度分 7 档、分档批量 stroke（不是逐段 stroke，否则掉帧）。
+"""
+import json, pathlib
+
+D = pathlib.Path('/home/user/Doubao/chats/38459349869194242')
+ORDER = ['天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶',
+         '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶',
+         '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶',
+         '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶',
+         '笔筒', '大缸',
+         '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶']
+SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶', '苹果尊': '苹果尊', '太白尊': '太白尊',
+         '梅瓶': '梅瓶', '橄榄瓶': '橄榄瓶', '观音瓶': '观音瓶', '凤尾尊': '凤尾尊', '弦纹瓶': '弦纹瓶',
+         '纸槌瓶': '纸槌瓶', '棒槌瓶': '棒槌瓶', '油锤瓶': '油锤瓶', '鸡腿瓶': '鸡腿瓶', '胆瓶': '胆瓶',
+         '玉壶春瓶': '玉壶春', '蒜头瓶': '蒜头瓶', '花觚': '花觚', '笔筒': '笔筒', '大缸': '大缸',
+         '菱花盘口瓶': '菱花盘口', '海棠瓶': '海棠瓶', '出戟尊': '出戟尊',
+         '棱纸槌瓶': '棱纸槌', '瓜棱罐': '瓜棱罐', '棱腹瓶': '棱腹瓶',
+         '四方瓶': '四方瓶', '六方瓶': '六方瓶', '八方瓶': '八方瓶',
+         '方尊': '方尊', '方罐': '方罐', '扁方瓶': '扁方瓶'}
+FLUTE = {'瓜棱瓶': (12, 0.055), '菱花盘口瓶': (6, 0.050), '海棠瓶': (4, 0.075),
+         '出戟尊': (4, 0.030), '棱纸槌瓶': (8, 0.050), '瓜棱罐': (14, 0.050), '棱腹瓶': (8, 0.045)}
+SQUARE = {'四方瓶': (4, 1.00), '六方瓶': (6, 1.00), '八方瓶': (8, 1.00),
+          '方尊': (4, 1.00), '方罐': (4, 1.00), '扁方瓶': (4, 0.66)}
+
+data = []
+for n in ORDER:
+    p = D / (n + '_剖面.json')
+    if not p.exists():
+        p = D / (n.replace('瓶', '') + '_剖面.json')
+    d = json.loads(p.read_text(encoding='utf-8'))
+    ring = [[round(float(a), 3), round(float(b), 3)] for a, b in d['pts']][::2]
+    data.append(dict(n=SHORT.get(n, n), H=d['H'], D=d['D'], rim=d['rim'], base=d['base'], R=ring,
+                     F=FLUTE.get(n, (0, 0))[0], FA=FLUTE.get(n, (0, 0))[1], SQ=SQUARE.get(n)))
+
+HTML = """<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拓扑线图 · 32 台 · 可旋转</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100vh;overflow:hidden;background:#F7F5F0;color:#221F1A;
+ font-family:system-ui,-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif}
+#wrap{position:fixed;inset:0;display:flex}
+#stage{flex:1;position:relative;min-width:0;overflow:hidden}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#stage canvas.drag{cursor:grabbing}
+#side{width:290px;border-left:1px solid #E4DED0;background:#FBFAF6;overflow:auto;padding:18px 16px 24px}
+h1{font-size:17px;font-weight:600}
+h1 span{font-weight:400;font-size:11.5px;color:#9A9182;margin-left:6px;display:block;margin-top:3px}
+#meta{margin-top:13px;font-size:12px;line-height:1.85;color:#6B6458}
+#meta b{color:#8A3A2E;font-weight:600}
+#list{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#list button{font:inherit;font-size:11.5px;padding:6px 3px;border:1px solid #E4DED0;background:#fff;
+ color:#4A463E;border-radius:3px;cursor:pointer}
+#list button:hover{border-color:#C4B89E}
+#list button.on{background:#8A3A2E;border-color:#8A3A2E;color:#fff}
+.ctl{margin-top:14px;font-size:11.5px;color:#6B6458}
+.ctl label{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.ctl input[type=range]{width:130px}
+#hint{margin-top:14px;font-size:11px;line-height:1.75;color:#9A9182}
+#bar{position:absolute;left:0;right:0;bottom:0;padding:9px 16px;font-size:11px;color:#9A9182;
+ display:flex;gap:16px;align-items:center;background:linear-gradient(transparent,#F7F5F0)}
+#bar label{display:flex;gap:5px;align-items:center;cursor:pointer}
+@media(max-width:880px){#wrap{flex-direction:column}#side{width:100%;border-left:0;border-top:1px solid #E4DED0;
+ max-height:44%;padding:12px}#list{grid-template-columns:1fr 1fr 1fr}h1{font-size:15px}}
+</style></head><body>
+<div id="wrap">
+ <div id="stage"><canvas id="cv"></canvas>
+  <div id="bar"><label><input type="checkbox" id="spin" checked> 自转</label>
+   <span id="ang">yaw 0°　pitch −9°</span>
+   <span id="fps"></span></div>
+ </div>
+ <aside id="side">
+  <h1>拓扑线图<span>32 forms · meridians × parallels</span></h1>
+  <div id="meta"></div>
+  <div class="ctl">
+   <label>经线 <input type="range" id="nt" min="8" max="48" value="16" step="4"></label>
+   <label>纬线 <input type="range" id="ny" min="10" max="60" value="22" step="2"></label>
+  </div>
+  <div id="list"></div>
+  <div id="hint">拖动 = 真三维旋转（近深远淡）<br>滚轮 = 缩放<br>线是经纬网格：经线沿母线、纬线沿水平截面<br>不填色、不贴图 —— 只有拓扑。</div>
+ </aside>
+</div>
+<script>
+const DATA=__DATA__;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+let cur=0,yaw=0.30,pitch=-0.16,spin=true,drag=null,zoom=1,NT=16,NY=22;
+const INK=[36,32,28],PALE=[192,186,174],BG='#F7F5F0';
+function resize(){const d=Math.min(devicePixelRatio||1,2);
+ const r=cv.getBoundingClientRect();cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);
+ ctx.setTransform(1,0,0,1,0,0);}
+function prep(i){const o=DATA[i],R=o.R,ys=R.map(p=>p[0]),rs=R.map(p=>p[1]);
+ let nt=NT;
+ if(o.SQ)nt=Math.max(12,o.SQ[0]*4);
+ else if(o.F)nt=o.F>=8?o.F*2:o.F*4;
+ return{o,ys,rs,H:ys[ys.length-1],maxR:Math.max.apply(null,rs),nt};}
+let P=null;
+function interp(ys,arr,y){if(y<=ys[0])return arr[0];if(y>=ys[ys.length-1])return arr[arr.length-1];
+ let lo=0,hi=ys.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(ys[m]<=y)lo=m;else hi=m;}
+ const t=(y-ys[lo])/Math.max(ys[hi]-ys[lo],1e-9);return arr[lo]+(arr[hi]-arr[lo])*t;}
+function draw(){
+ const W=cv.width,H=cv.height,o=P.o;
+ ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
+ const Hc=P.H,Rm=P.maxR;
+ const pad=0.12,sc=Math.min(H*(1-2*pad)/Hc,W*(1-2*pad)/(2*Rm*1.5))*zoom;
+ const cx=W/2,cy=H/2;
+ const ca=Math.cos(yaw),sa=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ function rAt(y){return interp(P.ys,P.rs,y);}
+ function pt(th,y){
+  const r=rAt(y);
+  if(o.SQ){const ns=o.SQ[0],kk=o.SQ[1],tw=2*Math.PI/ns;
+   const psi=((th+Math.PI/ns)%tw+tw)%tw-Math.PI/ns;
+   const rr=r/Math.max(Math.cos(psi),1e-6);
+   return[rr*Math.sin(th),y,kk*rr*Math.cos(th)];}
+  if(o.F){const R2=r*(1+o.FA*Math.cos(o.F*th));return[R2*Math.sin(th),y,R2*Math.cos(th)];}
+  return[r*Math.sin(th),y,r*Math.cos(th)];}
+ const K=7,paths=[];for(let k=0;k<K;k++)paths.push(new Path2D());
+ let zlo=1e9,zhi=-1e9;
+ const buf=[];  // [z, x1,y1,x2,y2]
+ // 经线
+ for(let a=0;a<P.nt;a++){
+  const th=a*2*Math.PI/P.nt;
+  let prev=null;
+  for(let j=0;j<=40;j++){
+   const y=Hc*j/40,p3=pt(th,y);
+   const x1=p3[0]*ca+p3[2]*sa, z1=-p3[0]*sa+p3[2]*ca;
+   const y2=(p3[1]-Hc/2)*cp-z1*sp, z2=(p3[1]-Hc/2)*sp+z1*cp;
+   const sx=cx+x1*sc, sy=cy-y2*sc;
+   if(prev)buf.push([(z2+prev[2])/2,prev[0],prev[1],sx,sy]);
+   prev=[sx,sy,z2];
+  }
+ }
+ // 纬线
+ for(let b=0;b<=NY;b++){
+  const y=Hc*(0.004+0.992*b/NY);let prev=null;
+  for(let k=0;k<=72;k++){
+   const th=k*2*Math.PI/72,p3=pt(th,y);
+   const x1=p3[0]*ca+p3[2]*sa, z1=-p3[0]*sa+p3[2]*ca;
+   const y2=(p3[1]-Hc/2)*cp-z1*sp, z2=(p3[1]-Hc/2)*sp+z1*cp;
+   const sx=cx+x1*sc, sy=cy-y2*sc;
+   if(prev)buf.push([(z2+prev[2])/2,prev[0],prev[1],sx,sy]);
+   prev=[sx,sy,z2];
+  }
+ }
+ for(const s of buf){if(s[0]<zlo)zlo=s[0];if(s[0]>zhi)zhi=s[0];}
+ const zr=Math.max(zhi-zlo,1e-6);
+ for(const s of buf){
+  let t=(s[0]-zlo)/zr;t=Math.pow(t,2.0);
+  let k=Math.min(K-1,Math.floor(t*K));
+  paths[k].moveTo(s[1],s[2]);paths[k].lineTo(s[3],s[4]);
+ }
+ ctx.lineCap='round';
+ for(let k=0;k<K;k++){
+  const t=(k+0.5)/K;
+  const c=[Math.round(PALE[0]+(INK[0]-PALE[0])*t),Math.round(PALE[1]+(INK[1]-PALE[1])*t),Math.round(PALE[2]+(INK[2]-PALE[2])*t)];
+  ctx.strokeStyle='rgb('+c[0]+','+c[1]+','+c[2]+')';
+  ctx.lineWidth=(1.15+1.5*t)*(cv.width/1400);
+  ctx.stroke(paths[k]);
+ }
+}
+let last=performance.now(),fpsAcc=0,fpsN=0;
+function loop(now){
+ if(spin&&!drag){yaw+=0.006;}
+ draw();
+ const dt=now-last;last=now;fpsAcc+=dt;fpsN++;
+ if(fpsN>=20){document.getElementById('fps').textContent=Math.round(1000/(fpsAcc/fpsN))+' fps';fpsAcc=0;fpsN=0;}
+ document.getElementById('ang').textContent='yaw '+Math.round(((yaw*180/Math.PI)%360+360)%360)+'°　pitch '+Math.round(pitch*180/Math.PI)+'°';
+ requestAnimationFrame(loop);
+}
+function pick(i){cur=i;P=prep(i);const o=DATA[i];
+ document.getElementById('meta').innerHTML='<b>'+o.n+'</b><br>高 '+o.H.toFixed(1)+'　腹径 '+o.D.toFixed(1)+' cm<br>口 '+o.rim.toFixed(1)+'　底 '+o.base.toFixed(1)
+  +(o.F?'<br>棱 '+o.F+' 道 × '+o.FA.toFixed(3):'')+(o.SQ?'<br>方器 '+o.SQ[0]+' 边'+(o.SQ[1]<0.9?' · 扁':''):'');
+ document.querySelectorAll('#list button').forEach((b,k)=>b.classList.toggle('on',k===i));}
+const box=document.getElementById('list');
+DATA.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o.n;b.onclick=()=>pick(i);box.appendChild(b);});
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw,pitch};cv.classList.add('drag');cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(!drag)return;
+ yaw=drag.yaw+(e.clientX-drag.x)*0.010;
+ pitch=Math.max(-1.3,Math.min(1.3,drag.pitch+(e.clientY-drag.y)*0.006));});
+addEventListener('pointerup',()=>{drag=null;cv.classList.remove('drag');});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(0.5,Math.min(2.6,zoom*(e.deltaY>0?0.92:1.08)));},{passive:false});
+document.getElementById('spin').onchange=e=>{spin=e.target.checked;};
+document.getElementById('nt').oninput=e=>{NT=+e.target.value;};
+document.getElementById('ny').oninput=e=>{NY=+e.target.value;};
+addEventListener('resize',resize);
+resize();pick(0);requestAnimationFrame(loop);
+const _q=new URLSearchParams(location.search);
+if(_q.has('i'))pick(+_q.get('i'));
+if(_q.has('yaw'))yaw=+_q.get('yaw');
+if(_q.has('pitch'))pitch=+_q.get('pitch');
+if(_q.has('still'))spin=false;
+if(_q.has('nt'))NT=+_q.get('nt');
+if(_q.has('ny'))NY=+_q.get('ny');
+</script></body></html>"""
+
+HTML = HTML.replace('__DATA__', json.dumps(data, ensure_ascii=False, separators=(',', ':')))
+out = D / '拓扑线图_可旋转.html'
+out.write_text(HTML, encoding='utf-8')
+print('out %s  %.2f MB' % (out.name, len(HTML.encode()) / 1e6))

@@ -1,0 +1,219 @@
+# -*- coding: utf-8 -*-
+"""g28 素面形制立体模型总览：按剖面直接渲染回转体（正交投影 + 法线光照），不贴纹饰。
+用途：形制谱系的第一层证据 —— 只剩器形本身。
+"""
+import json, glob, pathlib
+import numpy as np, cv2
+
+D = pathlib.Path('/home/user/Doubao/chats/38459349869194242')
+ORDER = ['天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶',
+         '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶',
+         '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶',
+         '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶',
+         '笔筒', '大缸',
+         '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶']
+SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶', '苹果尊': '苹果尊', '太白尊': '太白尊',
+         '梅瓶': '梅瓶', '橄榄瓶': '橄榄瓶', '观音瓶': '观音瓶', '凤尾尊': '凤尾尊', '弦纹瓶': '弦纹瓶',
+         '纸槌瓶': '纸槌瓶', '棒槌瓶': '棒槌瓶', '油锤瓶': '油锤瓶', '鸡腿瓶': '鸡腿瓶', '胆瓶': '胆瓶',
+         '玉壶春瓶': '玉壶春', '蒜头瓶': '蒜头瓶', '花觚': '花觚', '笔筒': '笔筒', '大缸': '大缸',
+         '菱花盘口瓶': '菱花盘口', '海棠瓶': '海棠瓶', '出戟尊': '出戟尊',
+         '棱纸槌瓶': '棱纸槌', '瓜棱罐': '瓜棱罐', '棱腹瓶': '棱腹瓶',
+         '四方瓶': '四方瓶', '六方瓶': '六方瓶', '八方瓶': '八方瓶',
+         '方尊': '方尊', '方罐': '方罐', '扁方瓶': '扁方瓶'}
+
+
+def load(name):
+    p = D / (name + '_剖面.json')
+    if not p.exists():
+        p = D / (name.replace('瓶', '') + '_剖面.json')
+    d = json.loads(p.read_text(encoding='utf-8'))
+    a = np.array(d['pts'], float)
+    return d, a[:, 0], a[:, 1]
+
+
+# 有棱器：截面 r(θ)=r·(1+a·cos(nθ))。n 瓣数、a 相对瓣深。a<0.03 看不出来。
+SQUARE = {'四方瓶': (4, 1.00), '六方瓶': (6, 1.00), '八方瓶': (8, 1.00),
+          '方尊': (4, 1.00), '方罐': (4, 1.00), '扁方瓶': (4, 0.66)}
+FLUTES = {'瓜棱瓶': (12, 0.055), '菱花盘口瓶': (6, 0.050), '海棠瓶': (4, 0.075),
+          '出戟尊': (4, 0.030), '棱纸槌瓶': (8, 0.050), '瓜棱罐': (14, 0.050),
+          '棱腹瓶': (8, 0.045)}
+
+
+def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2, yaw=0.0):
+    """正交投影渲染一台器，返回 BGR 图。ss=超采样倍数。"""
+    d, ys, rs = load(name)
+    H = float(ys.max()); Rm = float(rs.max())
+    W_, Hh = cw * ss, ch * ss
+    img = np.zeros((Hh, W_, 3), np.uint8); img[:] = bg
+    # 画面缩放：留 12% 边
+    pad = 0.13
+    sc = min((Hh * (1 - 2 * pad)) / H, (W_ * (1 - 2 * pad)) / (2 * Rm))
+    cx = W_ / 2.0
+    y0 = Hh * (1 - pad)
+    rp = np.gradient(rs, ys)                      # dr/dy
+    # 剖面是分段直线，梯度在节点处跳变 → 逐行渲染会出现等距横条纹（伪影）
+    for _ in range(3):
+        rp = np.convolve(rp, np.array([0.25, 0.5, 0.25]), mode='same')
+    L = np.array([-0.42, 0.52, 0.74]); L /= np.linalg.norm(L)
+    V = np.array([0.0, 0.0, 1.0])
+    Hv = L + V; Hv /= np.linalg.norm(Hv)
+
+    X = (np.arange(W_) - cx) / sc                 # 屏幕 x → cm
+    for syi in range(0, Hh):                      # 逐屏幕行反查器高，避免行间台阶
+        y_i = (y0 - syi) / sc
+        if y_i < ys[0] or y_i > ys[-1]:
+            continue
+        r_i = float(np.interp(y_i, ys, rs)); rpi = float(np.interp(y_i, ys, rp))
+        yy0, yy1 = syi, syi + 1
+        if r_i <= 1e-3:
+            continue
+        sq = SQUARE.get(name)
+        if sq:
+            # 方器：截面是正 n 边形（可扁）。θ 采样 → 前向映射 → 列深度缓冲，与有棱器同框架；
+            # 区别只在 r(θ) 用多边形 r=w/cosψ，法线取「面法线」（整面恒定 → 正是方器的平光观感）
+            ns, kk = sq
+            th = np.linspace(-np.pi / 2, np.pi / 2, max(2600, int(W_ * 2.6)))
+            psi = ((th + np.pi / ns) % (2 * np.pi / ns)) - np.pi / ns
+            rr = r_i / np.cos(psi)
+            xc = rr * np.sin(th); zc = kk * rr * np.cos(th)
+            cols = np.round(cx + xc * sc).astype(np.int64)
+            ok = (cols >= 0) & (cols < W_)
+            if not ok.any():
+                continue
+            cols, zc2, th2, rr2 = cols[ok], zc[ok], th[ok], rr[ok]
+            order = np.lexsort((-zc2, cols))
+            cols, zc2, th2, rr2 = cols[order], zc2[order], th2[order], rr2[order]
+            keep = np.ones(len(cols), bool); keep[1:] = cols[1:] != cols[:-1]
+            cols, zc2, th2 = cols[keep], zc2[keep], th2[keep]
+            fang = np.floor((th2 + np.pi / ns) / (2 * np.pi / ns)) * (2 * np.pi / ns)
+            nv = np.stack([r_i * np.sin(fang), np.full_like(fang, -r_i * rpi * 0.42), r_i * np.cos(fang) / kk], 1)   # y 分量必须带 r 量纲，否则每行法线朝天、出横向亮带
+            nv /= np.maximum(np.linalg.norm(nv, axis=1, keepdims=True), 1e-9)
+            lam = np.clip(nv @ L, 0, None) * (0.94 + 0.06 * np.cos(2 * th2))
+            spec = np.clip(nv @ Hv, 0, None) ** 8
+            sh = 0.26 + 0.74 * lam + 0.22 * spec
+            sh = np.clip(sh + 0.10 * np.clip((y_i / H - 0.55) / 0.45, 0, 1), 0, 1.35)
+            cb = np.clip(np.array(body, float)[None, :] * sh[:, None], 0, 255).astype(np.uint8)
+            for cc, cv_ in zip(cols, cb):
+                img[syi, cc] = cv_
+            continue
+        nf, fa = FLUTES.get(name, (0, 0.0))
+        if nf:
+            # 真棱用「前向映射 + 列深度缓冲」：按 θ 采样 → 投到屏幕列 → 每列取最前的点。
+            # 按 X 反解 θ 会在瓣谷处多解、边缘出重影；前向映射没有反解，天然无重影。
+            th = np.linspace(-np.pi / 2, np.pi / 2, 1500)
+            R = r_i * (1 + fa * np.cos(nf * th))
+            Xc = R * np.sin(th); Zc = R * np.cos(th)     # 屏幕 x 用 sin、深度用 cos；反了只会画出右半
+            cols = np.round(cx + Xc * sc).astype(np.int64)
+            ok = (cols >= 0) & (cols < W_)
+            if not ok.any():
+                continue
+            cols, Zc2, th2, R2, Xc2 = cols[ok], Zc[ok], th[ok], R[ok], Xc[ok]
+            order = np.lexsort((-Zc2, cols))          # 同列取 z 最大（最靠前）
+            cols, Zc2, th2, R2, Xc2 = cols[order], Zc2[order], th2[order], R2[order], Xc2[order]
+            keep = np.ones(len(cols), bool); keep[1:] = cols[1:] != cols[:-1]
+            cols, Zc2, th2, R2, Xc2 = cols[keep], Zc2[keep], th2[keep], R2[keep], Xc2[keep]
+            nvec = np.stack([Xc2 / R2, np.full_like(Xc2, -rpi), Zc2 / R2], 1)
+            nvec /= np.maximum(np.linalg.norm(nvec, axis=1, keepdims=True), 1e-9)
+            lam = np.clip(nvec @ L, 0, None) * (0.72 + 0.28 * np.cos(nf * th2))
+            spec = np.clip(nvec @ Hv, 0, None) ** 22 * (0.55 + 0.45 * np.cos(nf * th2))
+            shade = 0.30 + 0.70 * lam + 0.55 * spec
+            shade = np.clip(shade + 0.10 * np.clip((y_i / H - 0.55) / 0.45, 0, 1), 0, 1.35)
+            colb = np.clip(np.array(body, float)[None, :] * shade[:, None], 0, 255).astype(np.uint8)
+            for cc, cv_ in zip(cols, colb):          # 逐列写（列数 ≤ 屏宽，开销可控）
+                img[syi, cc] = cv_
+            continue
+        else:
+            m = np.abs(X) <= r_i
+            if not m.any():
+                continue
+            x = X[m]
+            z = np.sqrt(np.maximum(r_i ** 2 - x ** 2, 0.0))
+            n = np.stack([x, np.full_like(x, -r_i * rpi), z], 1)
+            n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
+            lam = np.clip(n @ L, 0, None)
+            spec = np.clip(n @ Hv, 0, None) ** 22
+            mm = m
+        # 边缘暗（轮廓) + 顶光
+        shade = 0.30 + 0.70 * lam + 0.55 * spec
+        top = 0.10 * np.clip((y_i / H - 0.55) / 0.45, 0, 1)   # 上端提亮
+        shade = np.clip(shade + top, 0, 1.35)
+        col = (np.array(body, float)[None, :] * shade[:, None])
+        col = np.clip(col, 0, 255).astype(np.uint8)
+        img[yy0:yy1, mm] = col
+    # 口沿：椭圆开口（内壁暗）
+    rtop = rs[-1]
+    if rtop > 0:
+        cy = y0 - H * sc
+        aa = rtop * sc; bb = max(rtop * 0.30 * sc, 2)
+        sqh = SQUARE.get(name)
+        if sqh:
+            # 方器口是方口：按 n 边形画口沿，不能用椭圆
+            ns_, kk_ = sqh
+            def _poly(rx, rz, dy=0.0):
+                pts = []
+                for m in range(ns_):
+                    ang = m * 2 * np.pi / ns_ + np.pi / ns_   # 顶点落在对角方向，投影半宽才等于面半宽
+                    pts.append([int(cx + rx * np.sin(ang)), int(round(cy + dy + rz * np.cos(ang)))])
+                return np.array(pts, np.int32)
+            cv2.fillPoly(img, [_poly(aa * 1.414, bb * 1.44)], (176, 168, 152), cv2.LINE_AA)   # 口沿釉面
+            cv2.fillPoly(img, [_poly(aa * 1.414 * 0.80, bb * 1.44 * 0.80)], (112, 106, 96), cv2.LINE_AA)  # 内壁（暗）
+            cv2.polylines(img, [_poly(aa * 1.414, bb * 1.414)], True, (104, 98, 88), max(1, ss), cv2.LINE_AA)
+        else:
+            cv2.ellipse(img, (int(cx), int(round(cy))), (int(aa), int(bb)), 0, 0, 360, (150, 142, 128), -1, cv2.LINE_AA)
+            cv2.ellipse(img, (int(cx), int(round(cy))), (int(aa), int(bb)), 0, 0, 180, (100, 94, 84), max(1, ss), cv2.LINE_AA)
+            cv2.ellipse(img, (int(cx), int(round(cy + bb * 0.75))), (int(aa * 0.93), int(bb * 0.93)), 0, 0, 360, (168, 160, 146), -1, cv2.LINE_AA)
+    # 底部投影
+    rb = rs[np.argmin(np.abs(ys - ys[np.argmax(rs[:max(2, len(rs)//6)] > 0.6 * Rm)]))]
+    sh = np.zeros((Hh, W_, 3), np.uint8)
+    cv2.ellipse(sh, (int(cx), int(y0 + 4 * ss)), (int(Rm * sc * 0.92), int(Rm * sc * 0.12)),
+                0, 0, 360, (255, 255, 255), -1, cv2.LINE_AA)
+    sh = cv2.GaussianBlur(sh, (0, 0), 6 * ss).astype(float) / 255.0
+    img = (img.astype(float) * (1 - 0.30 * sh[..., :1]) + np.array([120, 118, 112]) * (0.30 * sh[..., :1])).astype(np.uint8)
+    img = cv2.resize(img, (cw, ch), interpolation=cv2.INTER_AREA)
+    return img, d
+
+
+def main():
+    cols, rows = 6, 6
+    cw, ch = 360, 440
+    TW, TH = cols * cw, rows * (ch + 54) + 100
+    canvas = np.zeros((TH, TW, 3), np.uint8); canvas[:] = (247, 245, 240)
+    from PIL import Image, ImageDraw, ImageFont
+    FB = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc'
+    FR = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
+    import os
+    FR = FR if os.path.exists(FR) else FB
+    f_t = ImageFont.truetype(FB, 40); f_s = ImageFont.truetype(FR, 19)
+    f_n = ImageFont.truetype(FB, 21); f_m = ImageFont.truetype(FR, 12)
+    LABS = []
+    _head = (f_t, f_s)
+    for k, name in enumerate(ORDER):
+        r, c = divmod(k, cols)
+        img, d = render(name, cw, ch)
+        x0 = c * cw; y0 = 96 + r * (ch + 62)
+        canvas[y0:y0 + ch, x0:x0 + cw] = img
+        LABS.append((x0, y0, SHORT.get(name, name), d, name))
+        # 竖分隔细线
+        if c:
+            cv2.line(canvas, (x0, y0 + 16), (x0, y0 + ch - 6), (232, 228, 218), 1)
+        if r:
+            cv2.line(canvas, (x0 + 20, y0 - 8), (x0 + cw - 20, y0 - 8), (234, 230, 221), 1)
+    pil = Image.fromarray(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB)); dr = ImageDraw.Draw(pil)
+    dr.text((30, 14), '素面形制 · 立体模型', font=f_t, fill=(48, 46, 42))
+    dr.text((412, 34), 'Shape only — 32 forms · 7 fluted · 6 squared', font=f_s, fill=(120, 114, 104))
+    dr.text((30, 64), '32 台器 · 7 台有棱（r(θ)=r·(1+a·cos nθ)）· 6 台方器（正 n 边形截面）· 剖面实测 → 正交渲染', font=f_s, fill=(110, 104, 96))
+    for x0, y0, lab, d, nm in LABS:
+        dr.text((x0 + 26, y0 + ch + 12), lab, font=f_n, fill=(44, 42, 38))
+        fl = FLUTES.get(name)
+        dr.text((x0 + 26, y0 + ch + 38), 'H%.1f  D%.1f  rim%.1f  base%.1f' % (d['H'], d['D'], d['rim'], d['base'])
+                + ('  棱 %d×%.2f' % fl if fl else '')
+                + ('  %d 边%s' % (SQUARE[nm][0], '·扁' if SQUARE[nm][1] < 0.9 else '') if nm in SQUARE else ''),
+                font=f_m, fill=(128, 122, 112))
+    canvas = cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
+    out = D / '素面形制立体_32台.png'
+    cv2.imwrite(str(out), canvas)
+    print('out', out, canvas.shape)
+
+
+if __name__ == '__main__':
+    main()

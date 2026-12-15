@@ -135,6 +135,14 @@ function drawFeet(ctx,o,cx,y0,sc,yaw){
   var g=ctx.createLinearGradient(X-botW,0,X+botW,0);
   g.addColorStop(0,cL);g.addColorStop(.42,cM);g.addColorStop(1,cL);
   ctx.fillStyle=g;ctx.fill();
+  if(F.k==='scol'){
+   /* 方足：底是直线不是椭圆，否则一转起来就是圆脚 */
+   ctx.beginPath();ctx.moveTo(X-botW,y0+hpx);ctx.lineTo(X+botW,y0+hpx);
+   ctx.strokeStyle='rgba(74,70,62,.55)';ctx.lineWidth=1.2;ctx.stroke();
+   ctx.beginPath();ctx.rect(X-botW*1.5,y0+hpx+1,botW*3,Math.max(1.5,botW*0.30));
+   ctx.fillStyle='rgba(150,146,138,.30)';ctx.fill();
+   return;
+  }
   ctx.beginPath();ctx.ellipse(X,y0+hpx,botW,Math.max(1.2,botW*0.30),0,0,7);
   ctx.fillStyle=cL;ctx.fill();
   ctx.strokeStyle='rgba(74,70,62,.42)';ctx.lineWidth=1;ctx.stroke();

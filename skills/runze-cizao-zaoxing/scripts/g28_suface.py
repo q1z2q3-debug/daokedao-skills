@@ -232,8 +232,18 @@ def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2,
     rb = rs[np.argmin(np.abs(ys - ys[np.argmax(rs[:max(2, len(rs)//6)] > 0.6 * Rm)]))]
     sh = np.zeros((Hh, W_, 3), np.uint8)
     kbs = FLAT.get(name, 1.0)
-    cv2.ellipse(sh, (int(cx), int(y0 + 4 * ss)), (int(Rm * sc * 0.92), max(2, int(Rm * sc * 0.12 * kbs))),
-                0, 0, 360, (255, 255, 255), -1, cv2.LINE_AA)
+    sqs = SQUARE.get(name)
+    if sqs:
+        # 方器的影子也是方的：顶点落在对角方向，与口沿同一套角位；
+        # 用椭圆会在方器脚边留下一圈圆弧，读作「器是圆的」
+        ns_, kk_ = sqs
+        rx_ = Rm * sc * 0.92 * 1.02; rz_ = max(2.0, Rm * sc * 0.12 * kk_)
+        pts_ = [[int(round(cx + rx_ * np.sin(t))), int(round(y0 + 4 * ss + rz_ * np.cos(t)))]
+                for t in (np.arange(ns_) * 2 * np.pi / ns_ + np.pi / ns_)]
+        cv2.fillPoly(sh, [np.array(pts_, np.int32)], (255, 255, 255), cv2.LINE_AA)
+    else:
+        cv2.ellipse(sh, (int(cx), int(y0 + 4 * ss)), (int(Rm * sc * 0.92), max(2, int(Rm * sc * 0.12 * kbs))),
+                    0, 0, 360, (255, 255, 255), -1, cv2.LINE_AA)
     sh = cv2.GaussianBlur(sh, (0, 0), 6 * ss).astype(float) / 255.0
     # 阴影只许压暗：原来用 img*(1-a) + 120*a 的混合式，120 比器底暗部（~60）还亮，
     # 叠上去反而把暗部提亮 → 器底出现"浅色椭圆环"。改成纯乘，任何基底都只会更暗。

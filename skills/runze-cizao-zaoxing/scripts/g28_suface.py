@@ -138,6 +138,10 @@ def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2,
             nv = np.stack([r_i * np.sin(fang), np.full_like(fang, -r_i * rpi * 0.42), r_i * np.cos(fang) / kk], 1)   # y 分量必须带 r 量纲，否则每行法线朝天、出横向亮带
             nv /= np.maximum(np.linalg.norm(nv, axis=1, keepdims=True), 1e-9)
             lam = np.clip(nv @ L, 0, None) * (0.94 + 0.06 * np.cos(2 * th2))
+            # 方器的棱：面内是平光，棱处必须有一条暗线，否则整面同色读作圆器
+            psiK = ((th2 + yaw + np.pi / ns) % (2 * np.pi / ns)) - np.pi / ns
+            ridge = np.abs(psiK) > (np.pi / ns) * 0.93
+            lam = np.where(ridge, lam * 0.80, lam)
             spec = np.clip(nv @ Hv, 0, None) ** 8
             sh = 0.26 + 0.74 * lam + 0.22 * spec
             if cn is not None:
@@ -271,7 +275,7 @@ def main():
     _head = (f_t, f_s)
     for k, name in enumerate(ORDER):
         r, c = divmod(k, cols)
-        img, d = render(name, cw, ch)
+        img, d = render(name, cw, ch, yaw=(0.73 if name in SQUARE else 0.0))
         x0 = c * cw; y0 = 96 + r * (ch + 62)
         canvas[y0:y0 + ch, x0:x0 + cw] = img
         LABS.append((x0, y0, SHORT.get(name, name), d, name))

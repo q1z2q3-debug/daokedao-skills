@@ -6,11 +6,13 @@
 """
 import json, pathlib
 import numpy as np, cv2
+import ear_lib as E
 from PIL import Image, ImageDraw, ImageFont
 
 D = pathlib.Path('/home/user/Doubao/chats/38459349869194242')
 ORDER = [
-         '天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶', '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶', '菊瓣瓶', '莲瓣瓶', '葵瓣口瓶', '莲瓣罐', '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶', '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶', '笔筒', '大缸', '将军罐', '壮罐', '灯笼瓶', '盘口瓶', '洗口瓶', '直颈瓶', '长颈瓶', '牛头尊', '鱼篓尊', '石榴尊', '琵琶尊', '双陆尊', '甘露瓶', '藏草瓶', '无挡尊', '莱菔尊', '萝卜瓶', '扁瓶', '抱月瓶', '宝月瓶', '扁壶', '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶']
+         '天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶', '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶', '菊瓣瓶', '莲瓣瓶', '葵瓣口瓶', '莲瓣罐', '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶', '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶', '笔筒', '大缸', '将军罐', '壮罐', '灯笼瓶', '盘口瓶', '洗口瓶', '直颈瓶', '长颈瓶', '牛头尊', '鱼篓尊', '石榴尊', '琵琶尊', '双陆尊', '甘露瓶', '藏草瓶', '无挡尊', '莱菔尊', '萝卜瓶', '扁瓶', '抱月瓶', '宝月瓶', '扁壶', '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶',
+         '贯耳瓶', '双耳瓶', '螭耳瓶', '象耳瓶', '铺首衔环瓶', '抱月瓶·双耳']
 SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶', '苹果尊': '苹果尊', '太白尊': '太白尊',
          '梅瓶': '梅瓶', '橄榄瓶': '橄榄瓶', '观音瓶': '观音瓶', '凤尾尊': '凤尾尊', '弦纹瓶': '弦纹瓶',
          '纸槌瓶': '纸槌瓶', '棒槌瓶': '棒槌瓶', '油锤瓶': '油锤瓶', '鸡腿瓶': '鸡腿瓶', '胆瓶': '胆瓶',
@@ -98,19 +100,27 @@ def wire(name, cw=360, ch=440, yaw=0.30, pitch=-0.16, ntheta=16, ny=22, nseg=64)
         ridge = (nper > 1 and ia % nper == 0)   # 落在棱脊/顶点上的经线 → 结构线
         P = [proj(*pt(th, y)) for y in yv]
         for k in range(len(P) - 1):
-            segs.append(((P[k][2] + P[k + 1][2]) / 2, P[k][0], P[k][1], P[k + 1][0], P[k + 1][1], ridge))
+            segs.append(((P[k][2] + P[k + 1][2]) / 2, P[k][0], P[k][1], P[k + 1][0], P[k + 1][1], ridge, False))
     # 纬线
     thv = np.linspace(0, 2 * np.pi, nseg, endpoint=True)
     for y in np.linspace(0.004 * H, H * 0.996, ny):
         P = [proj(*pt(th, y)) for th in thv]
         for k in range(len(P) - 1):
-            segs.append(((P[k][2] + P[k + 1][2]) / 2, P[k][0], P[k][1], P[k + 1][0], P[k + 1][1], False))
+            segs.append(((P[k][2] + P[k + 1][2]) / 2, P[k][0], P[k][1], P[k + 1][0], P[k + 1][1], False, False))
+    # 耳：附加体，按 3D 折线投影进来（ridge=True 加深，耳是结构线不是装饰线）
+    er = E.EAR.get(name)
+    if er:
+        for poly in E.wire_polys(name, ys, rs, er):
+            P = [proj(*p3) for p3 in poly]
+            for k in range(len(P) - 1):
+                segs.append(((P[k][2] + P[k + 1][2]) / 2, P[k][0], P[k][1], P[k + 1][0], P[k + 1][1], True, True))
     segs.sort(key=lambda s: s[0])
     zmin, zmax = segs[0][0], segs[-1][0]
     zr = max(zmax - zmin, 1e-6)
-    for zc, x1, y1_, x2, y2_, ridge in segs:
+    for zc, x1, y1_, x2, y2_, ridge, is_ear in segs:
         t = (zc - zmin) / zr
-        t = min(1.0, (t ** 2.0) + (0.42 if ridge else 0.0))
+        # 耳是附加体、且贴在 z≈0 的中性深度上，纯按深度着色会淡到看不见 → 给底 0.34
+        t = min(1.0, (t ** 2.0) + (0.42 if ridge else 0.0) + (0.34 if is_ear else 0.0))
         col = tuple(int(PALE[i] + (INK[i] - PALE[i]) * t) for i in range(3))
         cv2.line(img, (int(round(x1)), int(round(y1_))), (int(round(x2)), int(round(y2_))), col,
                  S + 1, cv2.LINE_AA)
@@ -119,7 +129,7 @@ def wire(name, cw=360, ch=440, yaw=0.30, pitch=-0.16, ntheta=16, ny=22, nseg=64)
 
 
 def main():
-    cols, rows = 6, 10
+    cols, rows = 6, 11
     cw, ch = 360, 440
     TW, TH = cols * cw, rows * (ch + 52) + 112
     canvas = np.full((TH, TW, 3), (250, 248, 243), np.uint8)
@@ -138,7 +148,7 @@ def main():
     FR = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
     f_t = ImageFont.truetype(FB, 40); f_s = ImageFont.truetype(FR, 19)
     f_n = ImageFont.truetype(FB, 21); f_m = ImageFont.truetype(FR, 12)
-    dr.text((30, 14), '拓扑线图 · 57 台', font=f_t, fill=(48, 46, 42))
+    dr.text((30, 14), '拓扑线图 · 63 台（含 6 台带耳）', font=f_t, fill=(48, 46, 42))
     dr.text((360, 32), 'Topology wireframe — meridians × parallels, depth-sorted', font=f_s, fill=(120, 114, 104))
     dr.text((30, 64), '24 条经线 × 34 圈纬线 · 按段中心深度排序 → 远淡近深 · 无填充、无贴图', font=f_s, fill=(110, 104, 96))
     for x0, y0, lab, d, nm in labs:
@@ -147,7 +157,7 @@ def main():
               ('  方 %d 边%s' % (SQUARE[nm][0], '·扁' if SQUARE[nm][1] < 0.9 else '') if nm in SQUARE else '')
         dr.text((x0 + 22, y0 + ch + 34), 'H%.1f  D%.1f%s' % (d['H'], d['D'], tag), font=f_m, fill=(128, 122, 112))
     canvas = cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
-    out = D / '拓扑线图_57台.png'
+    out = D / '拓扑线图_63台.png'
     cv2.imwrite(str(out), canvas)
     print('out', out, canvas.shape)
 

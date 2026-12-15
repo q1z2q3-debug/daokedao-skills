@@ -2,12 +2,14 @@
 """g28 素面形制立体模型总览：按剖面直接渲染回转体（正交投影 + 法线光照），不贴纹饰。
 用途：形制谱系的第一层证据 —— 只剩器形本身。
 """
-import json, glob, pathlib
+import json
+import ear_lib as E, glob, pathlib
 import numpy as np, cv2
 
 D = pathlib.Path('/home/user/Doubao/chats/38459349869194242')
 ORDER = [
-         '天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶', '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶', '菊瓣瓶', '莲瓣瓶', '葵瓣口瓶', '莲瓣罐', '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶', '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶', '笔筒', '大缸', '将军罐', '壮罐', '灯笼瓶', '盘口瓶', '洗口瓶', '直颈瓶', '长颈瓶', '牛头尊', '鱼篓尊', '石榴尊', '琵琶尊', '双陆尊', '甘露瓶', '藏草瓶', '无挡尊', '莱菔尊', '萝卜瓶', '扁瓶', '抱月瓶', '宝月瓶', '扁壶', '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶']
+         '天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶', '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶', '菊瓣瓶', '莲瓣瓶', '葵瓣口瓶', '莲瓣罐', '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶', '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶', '笔筒', '大缸', '将军罐', '壮罐', '灯笼瓶', '盘口瓶', '洗口瓶', '直颈瓶', '长颈瓶', '牛头尊', '鱼篓尊', '石榴尊', '琵琶尊', '双陆尊', '甘露瓶', '藏草瓶', '无挡尊', '莱菔尊', '萝卜瓶', '扁瓶', '抱月瓶', '宝月瓶', '扁壶', '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶',
+         '贯耳瓶', '双耳瓶', '螭耳瓶', '象耳瓶', '铺首衔环瓶', '抱月瓶·双耳']
 SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶', '苹果尊': '苹果尊', '太白尊': '太白尊',
          '梅瓶': '梅瓶', '橄榄瓶': '橄榄瓶', '观音瓶': '观音瓶', '凤尾尊': '凤尾尊', '弦纹瓶': '弦纹瓶',
          '纸槌瓶': '纸槌瓶', '棒槌瓶': '棒槌瓶', '油锤瓶': '油锤瓶', '鸡腿瓶': '鸡腿瓶', '胆瓶': '胆瓶',
@@ -177,12 +179,16 @@ def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2,
                 0, 0, 360, (255, 255, 255), -1, cv2.LINE_AA)
     sh = cv2.GaussianBlur(sh, (0, 0), 6 * ss).astype(float) / 255.0
     img = (img.astype(float) * (1 - 0.30 * sh[..., :1]) + np.array([120, 118, 112]) * (0.30 * sh[..., :1])).astype(np.uint8)
+    # 耳：附加体，屏幕空间补画（器身/口沿都已就位）
+    er = E.EAR.get(name)
+    if er:
+        E.draw(img, name, cx, y0, sc, ss, ys, rs, er)
     img = cv2.resize(img, (cw, ch), interpolation=cv2.INTER_AREA)
     return img, d
 
 
 def main():
-    cols, rows = 6, 10
+    cols, rows = 6, 11
     cw, ch = 360, 440
     TW, TH = cols * cw, rows * (ch + 62) + 108
     canvas = np.zeros((TH, TW, 3), np.uint8); canvas[:] = (247, 245, 240)
@@ -208,8 +214,8 @@ def main():
             cv2.line(canvas, (x0 + 20, y0 - 8), (x0 + cw - 20, y0 - 8), (234, 230, 221), 1)
     pil = Image.fromarray(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB)); dr = ImageDraw.Draw(pil)
     dr.text((30, 14), '素面形制 · 立体模型', font=f_t, fill=(48, 46, 42))
-    dr.text((412, 34), 'Shape only — 57 forms · 11 fluted · 6 squared · 4 flat', font=f_s, fill=(120, 114, 104))
-    dr.text((30, 64), '57 台器 · 40 回转 · 11 台有棱（r(θ)=r·(1+a·cos nθ)）· 6 台方器（正 n 边形截面）· 4 台扁器（截面 1:k）', font=f_s, fill=(110, 104, 96))
+    dr.text((412, 34), 'Shape only — 63 forms · 11 fluted · 6 squared · 4 flat · 6 eared', font=f_s, fill=(120, 114, 104))
+    dr.text((30, 64), '63 台器 · 40 回转 · 11 台有棱 · 6 台方器 · 4 台扁器（截面 1:k）· 6 台带耳（耳为附加体，屏幕空间补画）', font=f_s, fill=(110, 104, 96))
     for x0, y0, lab, d, nm in LABS:
         dr.text((x0 + 26, y0 + ch + 12), lab, font=f_n, fill=(44, 42, 38))
         fl = FLUTES.get(nm)
@@ -219,7 +225,7 @@ def main():
                 + ('  %d 边%s' % (SQUARE[nm][0], '·扁' if SQUARE[nm][1] < 0.9 else '') if nm in SQUARE else ''),
                 font=f_m, fill=(128, 122, 112))
     canvas = cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
-    out = D / '素面形制立体_57台.png'
+    out = D / '素面形制立体_63台.png'
     cv2.imwrite(str(out), canvas)
     print('out', out, canvas.shape)
 

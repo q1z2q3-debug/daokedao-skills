@@ -3,14 +3,15 @@
 用途：形制谱系的第一层证据 —— 只剩器形本身。
 """
 import json
-import ear_lib as E, lid_lib as LD, glob, pathlib
+import ear_lib as E, lid_lib as LD, foot_lib as F, glob, pathlib
 import numpy as np, cv2
 
 D = pathlib.Path('/home/user/Doubao/chats/38459349869194242')
 ORDER = [
          '天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶', '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶', '菊瓣瓶', '莲瓣瓶', '葵瓣口瓶', '莲瓣罐', '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶', '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶', '笔筒', '大缸', '将军罐', '壮罐', '灯笼瓶', '盘口瓶', '洗口瓶', '直颈瓶', '长颈瓶', '牛头尊', '鱼篓尊', '石榴尊', '琵琶尊', '双陆尊', '甘露瓶', '藏草瓶', '无挡尊', '莱菔尊', '萝卜瓶', '扁瓶', '抱月瓶', '宝月瓶', '扁壶', '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶',
          '贯耳瓶', '双耳瓶', '螭耳瓶', '象耳瓶', '铺首衔环瓶', '抱月瓶·双耳',
-         '将军罐·带盖', '壮罐·带盖', '甘露瓶·带盖']
+         '将军罐·带盖', '壮罐·带盖', '甘露瓶·带盖',
+         '三足炉', '四足方炉', '三足冲耳炉', '高足杯']
 SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶', '苹果尊': '苹果尊', '太白尊': '太白尊',
          '梅瓶': '梅瓶', '橄榄瓶': '橄榄瓶', '观音瓶': '观音瓶', '凤尾尊': '凤尾尊', '弦纹瓶': '弦纹瓶',
          '纸槌瓶': '纸槌瓶', '棒槌瓶': '棒槌瓶', '油锤瓶': '油锤瓶', '鸡腿瓶': '鸡腿瓶', '胆瓶': '胆瓶',
@@ -57,9 +58,11 @@ def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2,
         _hext = max(_ys)
         if _ld.get('knob'):
             _hext = max(_hext, _ld['knob'][0] + _ld['knob'][1])
+    _hext += F.foot_heights(name)     # 足在器底之下，同样要算进画面高度
     sc = min((Hh * (1 - 2 * pad)) / (H + _hext), (W_ * (1 - 2 * pad)) / (2 * Rm))
     cx = W_ / 2.0
-    y0 = Hh * (1 - pad)
+    # 器底在屏幕上要上移「足高」，否则足会顶到格子底边被切（pad 只保了器底以上的高度）
+    y0 = Hh * (1 - pad) - F.foot_heights(name) * sc
     rp = np.gradient(rs, ys)                      # dr/dy
     # 剖面是分段直线，梯度在节点处跳变 → 逐行渲染会出现等距横条纹（伪影）
     for _ in range(3):
@@ -192,6 +195,10 @@ def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2,
     ld = LD.LID.get(name)
     if ld:
         LD.render_lid(img, cx, y0 - H * sc, sc, ss, ld)
+    # 足：从器底往下走，画在底影之后（足踩在地上，压住影子）
+    ft = F.FOOT.get(name)
+    if ft:
+        F.render_feet(img, cx, y0, sc, ss, ft, body)
     # 耳：附加体，屏幕空间补画（器身/口沿都已就位）
     er = E.EAR.get(name)
     if er:
@@ -201,7 +208,7 @@ def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2,
 
 
 def main():
-    cols, rows = 6, 11
+    cols, rows = 6, 12
     cw, ch = 360, 440
     TW, TH = cols * cw, rows * (ch + 62) + 108
     canvas = np.zeros((TH, TW, 3), np.uint8); canvas[:] = (247, 245, 240)
@@ -227,8 +234,8 @@ def main():
             cv2.line(canvas, (x0 + 20, y0 - 8), (x0 + cw - 20, y0 - 8), (234, 230, 221), 1)
     pil = Image.fromarray(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB)); dr = ImageDraw.Draw(pil)
     dr.text((30, 14), '素面形制 · 立体模型', font=f_t, fill=(48, 46, 42))
-    dr.text((412, 34), 'Shape only — 66 forms · 11 fluted · 6 squared · 4 flat · 6 eared · 3 lidded', font=f_s, fill=(120, 114, 104))
-    dr.text((30, 64), '66 台器 · 40 回转 · 11 有棱 · 6 方 · 4 扁 · 6 带耳 · 3 带盖（耳/盖皆附加体，屏幕空间补画）', font=f_s, fill=(110, 104, 96))
+    dr.text((412, 34), 'Shape only — 70 forms · 11 fluted · 7 squared · 4 flat · 6 eared · 3 lidded · 3 footed', font=f_s, fill=(120, 114, 104))
+    dr.text((30, 64), '70 台器 · 40 回转 · 11 有棱 · 7 方 · 4 扁 · 6 带耳 · 3 带盖 · 3 多足（附加体三类齐）', font=f_s, fill=(110, 104, 96))
     for x0, y0, lab, d, nm in LABS:
         dr.text((x0 + 26, y0 + ch + 12), lab, font=f_n, fill=(44, 42, 38))
         fl = FLUTES.get(nm)
@@ -238,7 +245,7 @@ def main():
                 + ('  %d 边%s' % (SQUARE[nm][0], '·扁' if SQUARE[nm][1] < 0.9 else '') if nm in SQUARE else ''),
                 font=f_m, fill=(128, 122, 112))
     canvas = cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
-    out = D / '素面形制立体_66台.png'
+    out = D / '素面形制立体_70台.png'
     cv2.imwrite(str(out), canvas)
     print('out', out, canvas.shape)
 

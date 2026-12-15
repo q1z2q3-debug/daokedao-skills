@@ -26,6 +26,7 @@ EAR = {
  '象耳瓶':     dict(kind='boss',   y1=18.0, y2=27.0, w=2.4, out=0.30),
  '铺首衔环瓶': dict(kind='boss',   y1=15.5, y2=22.0, w=1.75, out=0.20),
  '抱月瓶·双耳': dict(kind='loop',  y1=20.5, y2=27.5, w=1.45, out=-0.15),
+ '三足冲耳炉': dict(kind='upright', y1=16.9, y2=19.6, w=1.40, out=0.20),
 }
 
 
@@ -44,6 +45,27 @@ def _r_at(ys, rs, y):
 def _bez(p, t):
     p = np.asarray(p, float)
     return ((1 - t) ** 3) * p[0] + 3 * ((1 - t) ** 2) * t * p[1] + 3 * (1 - t) * t * t * p[2] + t ** 3 * p[3]
+
+
+def _upright(img, cx, cy1, cy2, side, w, ss, r_rim, sc):
+    """立耳（冲耳）：口沿上竖起的小板。正视为窄竖条 + 顶部薄椭圆。cy1=下端(口沿)，cy2=上端。"""
+    hw = w / 2.0 * sc                       # w 传的是 cm，必须乘 sc（乘 ss 会变成 1px 细线）
+    xc = cx + side * (r_rim * sc - w * sc * 0.95)
+    x0, x1 = int(round(xc - hw)), int(round(xc + hw))
+    yt, yb = int(round(cy2)), int(round(cy1))
+    for x in range(x0, x1 + 1):
+        u = (x - x0) / max(1, (x1 - x0))
+        k = 1.02 - 0.30 * u ** 1.6
+        cv2.line(img, (x, yt), (x, yb), _shade(BODY, k), 1)
+    # 耳是板，顶面朝上：一条亮线 + 薄椭圆
+    cv2.ellipse(img, (int(round(xc)), yt), (int(hw), max(1, int(hw * 0.34))), 0, 0, 360,
+                _shade(BODY, 1.06), -1, cv2.LINE_AA)
+    cv2.ellipse(img, (int(round(xc)), yt), (int(hw), max(1, int(hw * 0.34))), 0, 0, 360,
+                (150, 143, 130), max(1, ss), cv2.LINE_AA)
+    for xe in (x0, x1):
+        cv2.line(img, (xe, yt), (xe, yb), (132, 125, 113), max(1, ss))
+    # 耳根与口沿的接口：一道暗线，立耳才像"从口沿长出来"
+    cv2.line(img, (x0, yb), (x1, yb), (118, 112, 100), max(1, ss))
 
 
 def _tube(img, cy1, cy2, xc, w, ss):
@@ -158,6 +180,9 @@ def draw(img, name, cx, y0, sc, ss, ys, rs, ear):
             r = _r_at(ys, rs, y2)
             xc = cx + side * r * sc
             _scroll(img, xc, _cy(y2, y0, sc), _cy(y1, y0, sc), side, w * sc, ss, out * sc)
+        elif kind == 'upright':
+            r = _r_at(ys, rs, min(y1, y2))
+            _upright(img, cx, _cy(min(y1, y2), y0, sc), _cy(max(y1, y2), y0, sc), side, w, ss, r, sc)
         elif kind == 'boss':
             r = _r_at(ys, rs, y2)
             xc = cx + side * r * sc
@@ -195,6 +220,10 @@ def wire_polys(name, ys, rs, ear, seg=28):
             P = [(side * (_r_at(ys, rs, y2) + out * 0.55), y2), (xm, y2 + (y1 - y2) * 0.30),
                  (xm, y2 + (y1 - y2) * 0.72), (xr, y1)]
             polys.append([(_bez(P, i / 34.0)[0], _bez(P, i / 34.0)[1], 0.0) for i in range(35)])
+        elif kind == 'upright':
+            r = _r_at(ys, rs, min(y1, y2))
+            xc = side * (r - w * 0.95)
+            polys.append([(xc - w / 2, y1, 0), (xc - w / 2, y2, 0), (xc + w / 2, y2, 0), (xc + w / 2, y1, 0), (xc - w / 2, y1, 0)])
         elif kind == 'boss':
             r = _r_at(ys, rs, y2)
             xc = side * (r + out)

@@ -24,7 +24,7 @@ EAR = {
  '双耳瓶':     dict(kind='scroll', y1=23.0, y2=30.5, w=1.4, out=1.30),
  '螭耳瓶':     dict(kind='scroll', y1=20.5, y2=26.0, w=1.6, out=1.20),
  '象耳瓶':     dict(kind='boss',   y1=18.0, y2=27.0, w=2.4, out=0.30),
- '铺首衔环瓶': dict(kind='boss',   y1=15.5, y2=22.0, w=1.30, out=0.50),
+ '铺首衔环瓶': dict(kind='beast',  y1=15.5, y2=22.0, w=1.30, out=0.50),
  '抱月瓶·双耳': dict(kind='loop',  y1=20.5, y2=27.5, w=1.45, out=-0.15),
  '三足冲耳炉': dict(kind='upright', y1=16.9, y2=19.6, w=1.40, out=0.20),
 }
@@ -211,6 +211,76 @@ def _boss(img, cx, cy1, cy2, side, w, ss):
     cv2.ellipse(img, (cxb, cyt), (rw, rh), 0, 0, 360, (136, 129, 117), max(1, ss), cv2.LINE_AA)
 
 
+# ---------------------------------------------------------------- 深度遮回
+def occlude(img, base, cx, y0, sc, ys, rs, cxb, cyb, R, z_surf, band=0.15):
+    """逐像素比 z：器壁在前的部分从 base 贴回。
+
+    z_surf(px, py) -> 附加体表面在该像素的 z（cm，朝观察者为正）。
+    过渡带 band(cm) 很重要：硬边界读成"被切了一刀"，渐变才像被壁吞进去。
+    """
+    x_lo, x_hi = max(0, cxb - R - 2), min(img.shape[1], cxb + R + 3)
+    y_lo, y_hi = max(0, cyb - R - 2), min(img.shape[0], cyb + R + 3)
+    for py in range(y_lo, y_hi):
+        y_cm = (y0 - py) / sc
+        rw = _r_at(ys, rs, y_cm)
+        for px in range(x_lo, x_hi):
+            x_cm = (px - cx) / sc
+            if abs(x_cm) >= rw:
+                continue                      # 在轮廓外：器壁不挡
+            z_wall = (max(0.0, rw * rw - x_cm * x_cm)) ** 0.5
+            a = min(1.0, max(0.0, (z_wall - z_surf(px, py) + band) / (2 * band)))
+            if a > 0.0:
+                img[py, px] = (img[py, px] * (1 - a) + base[py, px] * a).astype(np.uint8)
+
+
+# ---------------------------------------------------------------- 兽首
+def _beast(img, cx, cy1, cy2, side, w, ss):
+    """兽首衔环：铺首的雕塑形态。
+
+    要点全在比例，不在细节：
+      · 脸是**横宽**的（宽 = 1.3 高），不是圆——圆脸一律读成卡通
+      · 眉骨是**一条横贯的粗骨**，不是两道眉
+      · 眼是**杏核**（横椭圆），不是圆点
+      · 鼻是**宽三角**（下端最宽），不是竖线
+      · 口是**横向大口**，獠牙从口角伸
+    少一条就退化成表情包。
+    """
+    r = max(6, int(w * ss))
+    RW, RH = int(r * 1.32), int(r * 1.00)          # 横宽椭圆的脸
+    cxb = int(round(cx + side * w * 0.30)); cyb = int(round(cy1))
+    # 1) 面部：椭圆分档，外暗内亮
+    for i in range(100, 0, -4):
+        u = i / 100.0
+        k = 0.48 + 0.46 * (1 - u) ** 1.3
+        cv2.ellipse(img, (cxb - int(RW * 0.06 * (1 - u)), cyb - int(RH * 0.06 * (1 - u))),
+                    (max(1, int(RW * u)), max(1, int(RH * u))), 0, 0, 360,
+                    _shade(BODY, k), -1, cv2.LINE_AA)
+    # 2) 眉骨：一条横贯的粗隆起，只给亮面，不勾线
+    cv2.ellipse(img, (cxb, cyb + int(RH * 0.30)), (max(2, int(RW * 0.66)), max(2, int(RH * 0.62))),
+                0, 196, 344, _shade(BODY, 1.10), max(3, int(RH * 0.30)), cv2.LINE_AA)
+    # 3) 眼：不画。用眉骨下的两道**浅暗**暗示凹处
+    for sgn in (-1, 1):
+        cv2.ellipse(img, (cxb + sgn * int(RW * 0.34), cyb + int(RH * 0.02)),
+                    (max(2, int(RW * 0.22)), max(1, int(RH * 0.13))), 0, 0, 360,
+                    _shade(BODY, 0.72), max(1, int(RH * 0.16)), cv2.LINE_AA)
+    # 4) 鼻：一块隆起的蒜头（模糊椭圆），给亮面 + 下沿影，不画轮廓
+    cv2.ellipse(img, (cxb, cyb + int(RH * 0.16)), (max(2, int(RW * 0.24)), max(2, int(RH * 0.26))),
+                0, 0, 360, _shade(BODY, 1.08), -1, cv2.LINE_AA)
+    cv2.ellipse(img, (cxb, cyb + int(RH * 0.34)), (max(2, int(RW * 0.22)), max(1, int(RH * 0.10))),
+                0, 20, 160, _shade(BODY, 0.62), max(1, int(RH * 0.10)), cv2.LINE_AA)
+    # 5) 口：一道暗缝，两端收圆——只给暗，不给唇
+    cv2.ellipse(img, (cxb, cyb + int(RH * 0.58)), (max(2, int(RW * 0.52)), max(1, int(RH * 0.12))),
+                0, 5, 175, (74, 71, 65), max(2, int(RH * 0.14)), cv2.LINE_AA)
+    # 6) 衔口 + 活环（环从口中穿出）
+    cv2.ellipse(img, (cxb, cyb + int(RH * 0.80)), (max(1, int(RW * 0.22)), max(1, int(RH * 0.11))),
+                0, 0, 360, (100, 95, 87), -1, cv2.LINE_AA)
+    rh, rw2 = int(RH * 0.92), int(RW * 0.46)
+    cyt = cyb + int(RH * 0.84) + rh - max(2, int(RH * 0.42))
+    th = max(2, int(round(w * ss * 0.30)))
+    cv2.ellipse(img, (cxb, cyt), (rw2, rh), 0, 0, 360, _shade(BODY, 0.56), th, cv2.LINE_AA)
+    cv2.ellipse(img, (cxb, cyt), (rw2, rh), 0, 0, 360, (132, 125, 113), max(1, ss), cv2.LINE_AA)
+
+
 def draw(img, name, cx, y0, sc, ss, ys, rs, ear):
     """在器身之上补画左右一对耳。cx/y0/sc 与 g28 的 render 同空间（超采样像素）。"""
     kind = ear['kind']
@@ -231,33 +301,20 @@ def draw(img, name, cx, y0, sc, ss, ys, rs, ear):
         elif kind == 'upright':
             r = _r_at(ys, rs, min(y1, y2))
             _upright(img, cx, _cy(min(y1, y2), y0, sc), _cy(max(y1, y2), y0, sc), side, w, ss, r, sc)
-        elif kind == 'boss':
+        elif kind in ('boss', 'beast'):
             r = _r_at(ys, rs, y2)
             xc = cx + side * (r * sc + out * sc)
             cyp = _cy(y2, y0, sc)
-            base = img.copy()                    # 器身备份：被壁吃掉的部分要原样贴回
-            _boss(img, xc, cyp, _cy(y1, y0, sc), side, w * sc, ss)
-            # ---- 深度遮回：铺首是贴在壁上的浮雕，内半边必须被器壁吞掉
+            base = img.copy()                     # 器身备份
+            if kind == 'boss':
+                _boss(img, xc, cyp, _cy(y1, y0, sc), side, w * sc, ss)
+            else:
+                _beast(img, xc, cyp, _cy(y1, y0, sc), side, w * sc, ss)
             R = max(3, int(w * sc * ss))
             cxb = int(round(xc + side * w * sc * 0.30)); cyb = int(round(cyp))
-            for py in range(max(0, cyb - R - 2), min(img.shape[0], cyb + R + 3)):
-                y_cm = (y0 - py) / sc
-                rw = _r_at(ys, rs, y_cm)
-                for px in range(max(0, cxb - R - 2), min(img.shape[1], cxb + R + 3)):
-                    dx = px - cxb; dy = py - cyb
-                    d2 = dx * dx + dy * dy
-                    if d2 > R * R:
-                        continue
-                    x_cm = (px - cx) / sc
-                    if abs(x_cm) >= rw:
-                        continue
-                    z_wall = (max(0.0, rw * rw - x_cm * x_cm)) ** 0.5
-                    z_boss = out + (max(0.0, R * R - d2)) ** 0.5 / sc
-                    # 过渡带 0.3cm：硬边读成"被切了一刀"，渐变才像被壁吞进去
-                    a_ = min(1.0, max(0.0, (z_wall - z_boss + 0.15) / 0.30))
-                    if a_ > 0.0:
-                        img[py, px] = (img[py, px] * (1 - a_) + base[py, px] * a_).astype(np.uint8)
-
+            occlude(img, base, cx, y0, sc, ys, rs, cxb, cyb, R,
+                    lambda px, py, _R=R, _cxb=cxb, _cyb=cyb, _o=out:
+                        _o + (max(0.0, _R * _R - (px - _cxb) ** 2 - (py - _cyb) ** 2)) ** 0.5 / sc)
 
 # ---------------------------------------------------------------- 线框
 def wire_polys(name, ys, rs, ear, seg=28):

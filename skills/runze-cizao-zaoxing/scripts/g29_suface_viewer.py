@@ -12,7 +12,8 @@ ORDER = [
          '贯耳瓶', '双耳瓶', '螭耳瓶', '象耳瓶', '铺首衔环瓶', '抱月瓶·双耳',
          '将军罐·带盖', '壮罐·带盖', '甘露瓶·带盖',
          '三足炉', '四足方炉', '三足冲耳炉', '高足杯',
-         '瓜棱壶', '执壶', '注子', '提梁壶', '军持', '凤首壶', '鸡首壶']
+         '瓜棱壶', '执壶', '注子', '提梁壶', '军持', '凤首壶', '鸡首壶',
+         '委角方瓶', '委角长方炉', '委角方洗', '委角方盒', '委角方笔筒']
 SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶', '苹果尊': '苹果尊', '太白尊': '太白尊',
          '梅瓶': '梅瓶', '橄榄瓶': '橄榄瓶', '观音瓶': '观音瓶', '凤尾尊': '凤尾尊', '弦纹瓶': '弦纹瓶',
          '纸槌瓶': '纸槌瓶', '棒槌瓶': '棒槌瓶', '油锤瓶': '油锤瓶', '鸡腿瓶': '鸡腿瓶', '胆瓶': '胆瓶',
@@ -22,7 +23,11 @@ SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶',
          '四方瓶': '四方瓶', '六方瓶': '六方瓶', '八方瓶': '八方瓶',
          '方尊': '方尊', '方罐': '方罐', '扁方瓶': '扁方瓶'}
 FLAT = {'扁瓶': 0.50, '抱月瓶': 0.40, '宝月瓶': 0.44, '扁壶': 0.44}
-SQUARE = {'四方瓶': (4, 1.00), '六方瓶': (6, 1.00), '八方瓶': (8, 1.00),
+CORNER = {'委角方瓶': (0.155, 0.56), '委角长方炉': (0.135, 0.58), '委角方洗': (0.165, 0.56),
+          '委角方盒': (0.145, 0.56), '委角方笔筒': (0.125, 0.54)}
+SQUARE = {'委角方瓶': (4, 1.00), '委角长方炉': (4, 0.70), '委角方洗': (4, 1.00),
+          '委角方盒': (4, 1.00), '委角方笔筒': (4, 1.00),
+          '四方瓶': (4, 1.00), '六方瓶': (6, 1.00), '八方瓶': (8, 1.00),
           '方尊': (4, 1.00), '方罐': (4, 1.00), '扁方瓶': (4, 0.66)}
 FLUTE = {'瓜棱瓶': (12, 0.055), '瓜棱壶': (12, 0.045), '瓜棱壶': (12, 0.045), '菱花盘口瓶': (6, 0.050), '海棠瓶': (4, 0.075),
          '出戟尊': (4, 0.030), '棱纸槌瓶': (8, 0.050), '瓜棱罐': (14, 0.050), '棱腹瓶': (8, 0.045), '菊瓣瓶': (40, 0.026), '莲瓣瓶': (20, 0.034), '葵瓣口瓶': (8, 0.042), '莲瓣罐': (16, 0.040)}
@@ -48,7 +53,7 @@ for n in ORDER:
                                        y2=float(hd['y2']), out=float(hd['out']), w=float(hd['w']), over=float(hd['over']))
     data.append(dict(n=SHORT.get(n, n), H=d['H'], D=d['D'], rim=d['rim'], base=d['base'],
                      R=ring, F=FLUTE.get(n, (0, 0))[0], FA=FLUTE.get(n, (0, 0))[1],
-                     SQ=SQUARE.get(n, None), K=FLAT.get(n, 1.0), E=E, L=L, FT=Ff, SPO=SP_, HD=HD_))
+                     SQ=SQUARE.get(n, None), CN=CORNER.get(n, None), K=FLAT.get(n, 1.0), E=E, L=L, FT=Ff, SPO=SP_, HD=HD_))
 
 HTML = """<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -287,7 +292,10 @@ function render(){
  let wext=0;
  if(o.SPO) wext=Math.max(wext,o.SPO.out+o.SPO.w2*0.6);
  if(o.HD&&o.HD.kind!=='over') wext=Math.max(wext,o.HD.out+o.HD.w*0.6);
- const sc=Math.min(H*(1-2*pad)/(Hc+hext+fdeep), W*(1-2*pad)/(2*(Rm+wext)));
+ // 方器的投影半宽不是 Rm：转到对角时外接半径是 √2·Rm（扁方再乘 kk 的影响），
+ // 按 Rm 算就会在对角处溢出画幅
+ const RmEff=o.SQ ? Rm*1.45*Math.max(1,o.SQ[1]) : Rm;
+ const sc=Math.min(H*(1-2*pad)/(Hc+hext+fdeep), W*(1-2*pad)/(2*(RmEff+wext)));
  const cx=W/2, y0=H*(1-pad)-fdeep*sc;
  const ta=Math.tan(pitch*0.5);
  const bestc=new Int32Array(W),bestz=new Float32Array(W);
@@ -304,27 +312,34 @@ function render(){
   if(r<=1e-4)continue;
   if(o.SQ){                                  /* 方器：正 n 边形截面，面法线恒定 → 平光 + 棱线转折 */
    const ns=o.SQ[0], kk=o.SQ[1];
-   const N=Math.max(2600,Math.round(W*2.6)), tw=2*Math.PI/ns;
+   const N=Math.max(3200,Math.round(W*3.4)), tw=2*Math.PI/ns;
+   const CN=o.CN;
    for(let col=0;col<W;col++){bestc[col]=-1;bestz[col]=-1e9;}
    for(let k=0;k<N;k++){
-    const th=-Math.PI/2+Math.PI*k/(N-1);
-    const psi=((th+Math.PI/ns)%tw+tw)%tw-Math.PI/ns;   /* JS 的 % 对负数返回负：必须 +tw 归正，否则半宽变负 */
-    const rr=r/Math.cos(psi);
-    const xc=rr*Math.sin(th), zc=kk*rr*Math.cos(th);
+    const th=-Math.PI+2*Math.PI*k/(N-1);
+    const ang=th+yaw;                          /* 方器必须扣 yaw，否则永远一面正对、棱线永不出现 */
+    const psi=((ang+Math.PI/ns)%tw+tw)%tw-Math.PI/ns;
+    let rr=r/Math.cos(psi);
+    if(CN){const p_=Math.abs(psi)/(Math.PI/ns), t_=Math.max(0,Math.min(1,(p_-(1-CN[1]))/CN[1]));
+           rr-=CN[0]*r*(0.5-0.5*Math.cos(Math.PI*t_));}
+    const xc=rr*Math.sin(ang), zc=kk*rr*Math.cos(ang);
     const col=Math.round(cx+xc*sc);
     if(col<0||col>=W)continue;
     if(zc>bestz[col]){bestz[col]=zc;bestc[col]=k;}
    }
    for(let col=0;col<W;col++){
     const k=bestc[col];if(k<0)continue;
-    const th=-Math.PI/2+Math.PI*k/(N-1);
-    const fang=Math.floor((th+Math.PI/ns)/tw)*tw;
+    const th=-Math.PI+2*Math.PI*k/(N-1), ang=th+yaw;
+    const fang=Math.floor((ang+Math.PI/ns)/tw)*tw;
     let nx=r*Math.sin(fang),ny=-r*rpi*0.42,nz=r*Math.cos(fang)/kk;
     const nn=Math.hypot(nx,ny,nz)||1;nx/=nn;ny/=nn;nz/=nn;
     const ny2=ny*Math.cos(ta)-nz*Math.sin(ta), nz2=ny*Math.sin(ta)+nz*Math.cos(ta);
     const lam=Math.max(0,(nx*L[0]+ny2*L[1]+nz2*L[2]))*(0.94+0.06*Math.cos(2*th));
     const sp=Math.pow(Math.max(0,nx*Hv[0]+ny2*Hv[1]+nz2*Hv[2]),8);
     let sh=0.26+0.74*lam+0.22*sp;
+    if(CN){const psi0=((ang+Math.PI/ns)%tw+tw)%tw-Math.PI/ns;
+      const p0=Math.abs(psi0)/(Math.PI/ns), t0=Math.max(0,Math.min(1,(p0-(1-CN[1]))/CN[1]));
+      sh=sh+t0*(0.62-sh)*0.55;}                 /* 凹弧法线退化会死黑，往 0.62 拉 55% */
     sh+=0.10*Math.max(0,Math.min(1,(yv/Hc-0.55)/0.45));
     sh=Math.min(sh,1.35);
     const id=(sy*W+col)*4;
@@ -402,7 +417,8 @@ function render(){
 function loop(){if(spin&&!drag){yaw+=0.006;render();}
  document.getElementById('ang').textContent=Math.round((yaw*180/Math.PI)%360)+'°';
  raf=requestAnimationFrame(loop);}
-function pick(i){cur=i;P=prep(i);const o=DATA[i];
+function pick(i){cur=i;P=prep(i);
+ try{const b=document.querySelectorAll('#list button')[i];if(b)b.scrollIntoView({block:'nearest'});}catch(e){}const o=DATA[i];
  document.getElementById('meta').innerHTML='<b>'+o.n+'</b><br>高 '+o.H.toFixed(1)+' cm　腹径 '+o.D.toFixed(1)+' cm<br>口径 '+o.rim.toFixed(1)+'　底径 '+o.base.toFixed(1)+
  (o.F?'<br>瓜棱 '+o.F+' 道':'')+(o.SQ?('<br>方器 '+o.SQ[0]+' 边'+(o.SQ[1]<0.9?' · 扁':'')):'')
  document.querySelectorAll('#list button').forEach((b,k)=>b.classList.toggle('on',k===i));

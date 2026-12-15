@@ -12,7 +12,8 @@ ORDER = [
          '贯耳瓶', '双耳瓶', '螭耳瓶', '象耳瓶', '铺首衔环瓶', '抱月瓶·双耳',
          '将军罐·带盖', '壮罐·带盖', '甘露瓶·带盖',
          '三足炉', '四足方炉', '三足冲耳炉', '高足杯',
-         '瓜棱壶', '执壶', '注子', '提梁壶', '军持', '凤首壶', '鸡首壶']
+         '瓜棱壶', '执壶', '注子', '提梁壶', '军持', '凤首壶', '鸡首壶',
+         '委角方瓶', '委角长方炉', '委角方洗', '委角方盒', '委角方笔筒']
 SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶', '苹果尊': '苹果尊', '太白尊': '太白尊',
          '梅瓶': '梅瓶', '橄榄瓶': '橄榄瓶', '观音瓶': '观音瓶', '凤尾尊': '凤尾尊', '弦纹瓶': '弦纹瓶',
          '纸槌瓶': '纸槌瓶', '棒槌瓶': '棒槌瓶', '油锤瓶': '油锤瓶', '鸡腿瓶': '鸡腿瓶', '胆瓶': '胆瓶',
@@ -24,7 +25,11 @@ SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶',
 FLAT = {'扁瓶': 0.50, '抱月瓶': 0.40, '宝月瓶': 0.44, '扁壶': 0.44}
 FLUTE = {'瓜棱瓶': (12, 0.055), '瓜棱壶': (12, 0.045), '菱花盘口瓶': (6, 0.050), '海棠瓶': (4, 0.075),
          '出戟尊': (4, 0.030), '棱纸槌瓶': (8, 0.050), '瓜棱罐': (14, 0.050), '棱腹瓶': (8, 0.045), '菊瓣瓶': (40, 0.026), '莲瓣瓶': (20, 0.034), '葵瓣口瓶': (8, 0.042), '莲瓣罐': (16, 0.040)}
-SQUARE = {'四方瓶': (4, 1.00), '六方瓶': (6, 1.00), '八方瓶': (8, 1.00),
+CORNER = {'委角方瓶': (0.155, 0.56), '委角长方炉': (0.135, 0.58), '委角方洗': (0.165, 0.56),
+          '委角方盒': (0.145, 0.56), '委角方笔筒': (0.125, 0.54)}
+SQUARE = {'委角方瓶': (4, 1.00), '委角长方炉': (4, 0.70), '委角方洗': (4, 1.00),
+          '委角方盒': (4, 1.00), '委角方笔筒': (4, 1.00),
+          '四方瓶': (4, 1.00), '六方瓶': (6, 1.00), '八方瓶': (8, 1.00),
           '方尊': (4, 1.00), '方罐': (4, 1.00), '扁方瓶': (4, 0.66)}
 
 data = []
@@ -52,7 +57,7 @@ for n in ORDER:
     HD_ = None if hd is None else dict(kind=hd['kind'], th=float(hd['th']), y1=float(hd['y1']),
                                        y2=float(hd['y2']), out=float(hd['out']), w=float(hd['w']), over=float(hd['over']))
     data.append(dict(n=SHORT.get(n, n), H=d['H'], D=d['D'], rim=d['rim'], base=d['base'], R=ring,
-                     F=FLUTE.get(n, (0, 0))[0], FA=FLUTE.get(n, (0, 0))[1], SQ=SQUARE.get(n),
+                     F=FLUTE.get(n, (0, 0))[0], FA=FLUTE.get(n, (0, 0))[1], SQ=SQUARE.get(n), CN=CORNER.get(n),
                      K=FLAT.get(n, 1.0), E=E, L=L, FT=Ff, SPO=SP_, HD=HD_))
 
 HTML = """<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
@@ -93,7 +98,7 @@ h1 span{font-weight:400;font-size:11.5px;color:#9A9182;margin-left:6px;display:b
    <span id="fps"></span></div>
  </div>
  <aside id="side">
-  <h1>拓扑线图<span>77 forms · 耳 / 盖 / 足 / 流柄</span></h1>
+  <h1>拓扑线图<span>82 forms · 耳 / 盖 / 足 / 流柄 / 委角</span></h1>
   <div id="meta"></div>
   <div class="ctl">
    <label>经线 <input type="range" id="nt" min="8" max="48" value="16" step="4"></label>
@@ -137,7 +142,9 @@ function draw(){
  if(o.SPO)wext=Math.max(wext,o.SPO.out+o.SPO.w2*0.6);
  if(o.HD&&o.HD.kind!=='over')wext=Math.max(wext,o.HD.out+o.HD.w*0.6);
  const HcAll=Hc+YO+lh;
- const pad=0.12,sc=Math.min(H*(1-2*pad)/HcAll,W*(1-2*pad)/(2*Rm*1.5))*zoom;
+ // 方器转到对角时投影半宽是 √2·Rm，按 Rm 定画幅会在对角处顶出边框
+ const RmE=o.SQ?Rm*1.42*Math.max(1,o.SQ[1]):Rm;
+ const pad=0.12,sc=Math.min(H*(1-2*pad)/HcAll,W*(1-2*pad)/(2*RmE*1.35))*zoom;
  const cx=W/2,cy=H/2;
  const ca=Math.cos(yaw),sa=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  function rAt(y){return interp(P.ys,P.rs,y);}
@@ -145,7 +152,9 @@ function draw(){
   const r=rAt(y);
   if(o.SQ){const ns=o.SQ[0],kk=o.SQ[1],tw=2*Math.PI/ns;
    const psi=((th+Math.PI/ns)%tw+tw)%tw-Math.PI/ns;
-   const rr=r/Math.max(Math.cos(psi),1e-6);
+   let rr=r/Math.max(Math.cos(psi),1e-6);
+   if(o.CN){const p_=Math.abs(psi)/(Math.PI/ns), t_=Math.max(0,Math.min(1,(p_-(1-o.CN[1]))/o.CN[1]));
+            rr-=o.CN[0]*r*(0.5-0.5*Math.cos(Math.PI*t_));}   /* 委角：角部往内凹 */
    return[rr*Math.sin(th),y,kk*rr*Math.cos(th)];}
   if(o.F){const R2=r*(1+o.FA*Math.cos(o.F*th));return[R2*Math.sin(th),y,R2*Math.cos(th)];}
   return[r*Math.sin(th),y,r*Math.cos(th)*o.K];}

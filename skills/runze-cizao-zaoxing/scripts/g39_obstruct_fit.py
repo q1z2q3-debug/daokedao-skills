@@ -20,6 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import spout_lib, ear_lib
+import g28_suface as gs        # 只为取 CORNER/SQUARE 的单一来源，不重复抄字典
 
 D = pathlib.Path('/home/user/Doubao/chats/38459349869194242')
 TWO = 2 * math.pi
@@ -27,7 +28,8 @@ FB = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc'
 FR = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
 
 SET = ['瓜棱壶', '执壶', '注子', '提梁壶', '军持', '凤首壶', '鸡首壶',
-       '贯耳瓶', '双耳瓶', '象耳瓶', '铺首衔环瓶', '三足冲耳炉']
+       '贯耳瓶', '双耳瓶', '象耳瓶', '铺首衔环瓶', '三足冲耳炉',
+       '委角方瓶', '委角长方炉', '委角方洗', '委角方盒', '委角方笔筒']
 
 # 耳成对，基角 ±90°（前后）；铺首亦成对
 EAR_PAIR = True
@@ -75,6 +77,16 @@ def obstructions(n):
             yc = 0.5 * (hd['y1'] + hd['y2'])
             half = math.atan((hd['w'] * 0.5) / max(r_at(yc), 0.5)) + math.radians(4)
             out.append(('柄', hd['th'], 2 * half, hd['y1'] - hd['w'] * 0.5, hd['y2'] + hd['w'] * 0.5))
+    cn = gs.CORNER.get(n)
+    if cn:
+        # 委角四角的凹弧也是占位：凹面曲率大，开光跨上去会被拉断。
+        # 角点方位 θ = π/ns + k·2π/ns，窗宽 = 角两侧占比 × 半面角。
+        ns = gs.SQUARE[n][0]
+        cwk = cn[1]
+        half = cwk * (math.pi / ns) * 0.92
+        yb0, yb1 = band_span(d)
+        for k in range(ns):
+            out.append(('委角', math.pi / ns + k * 2 * math.pi / ns, 2 * half, yb0, yb1))
     if ea:
         yc = 0.5 * (ea['y1'] + ea['y2'])
         half = math.atan((ea['w'] * 0.5) / max(r_at(yc), 0.5)) + math.radians(4)
@@ -288,7 +300,7 @@ def main():
     sheet = Image.new('RGB', (W, Hh), (243, 240, 234))
     dr = ImageDraw.Draw(sheet)
     f_t = ImageFont.truetype(FB, 34); f_s = ImageFont.truetype(FR, 17)
-    dr.text((26, 18), '附加体占位 · 开光避让', font=f_t, fill=(44, 40, 34))
+    dr.text((26, 18), '附加体占位 · 开光避让（含委角）', font=f_t, fill=(44, 40, 34))
     dr.text((338, 34), 'Obstruction windows → 开光自己让开：cap 从「整圈均匀」降为「按可用弧分配」',
             font=f_s, fill=(118, 112, 102))
     dr.text((26, 62), '流、柄、耳是器形的物理事实，属天元。占住的那段弧不可布开光——'
@@ -299,7 +311,7 @@ def main():
         im = render(c, cw - 16, ch - 16)
         sheet.paste(im, (q * cw + 8, TOP + r * ch + 4))
 
-    out = D / '附加体避让_十二台.png'
+    out = D / '附加体避让_十七台.png'
     sheet.save(out)
     print('out', out.name, sheet.size)
 

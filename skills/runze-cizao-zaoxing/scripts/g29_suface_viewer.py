@@ -4,14 +4,15 @@ JS 逐屏幕行软件渲染回转体（与 g28 同算法），拖动改光照方
 """
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import ear_lib, lid_lib, foot_lib
+import ear_lib, lid_lib, foot_lib, spout_lib
 
 D = pathlib.Path('/home/user/Doubao/chats/38459349869194242')
 ORDER = [
          '天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶', '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶', '菊瓣瓶', '莲瓣瓶', '葵瓣口瓶', '莲瓣罐', '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶', '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶', '笔筒', '大缸', '将军罐', '壮罐', '灯笼瓶', '盘口瓶', '洗口瓶', '直颈瓶', '长颈瓶', '牛头尊', '鱼篓尊', '石榴尊', '琵琶尊', '双陆尊', '甘露瓶', '藏草瓶', '无挡尊', '莱菔尊', '萝卜瓶', '扁瓶', '抱月瓶', '宝月瓶', '扁壶', '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶',
          '贯耳瓶', '双耳瓶', '螭耳瓶', '象耳瓶', '铺首衔环瓶', '抱月瓶·双耳',
          '将军罐·带盖', '壮罐·带盖', '甘露瓶·带盖',
-         '三足炉', '四足方炉', '三足冲耳炉', '高足杯']
+         '三足炉', '四足方炉', '三足冲耳炉', '高足杯',
+         '瓜棱壶', '执壶', '注子', '提梁壶', '军持', '凤首壶', '鸡首壶']
 SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶', '苹果尊': '苹果尊', '太白尊': '太白尊',
          '梅瓶': '梅瓶', '橄榄瓶': '橄榄瓶', '观音瓶': '观音瓶', '凤尾尊': '凤尾尊', '弦纹瓶': '弦纹瓶',
          '纸槌瓶': '纸槌瓶', '棒槌瓶': '棒槌瓶', '油锤瓶': '油锤瓶', '鸡腿瓶': '鸡腿瓶', '胆瓶': '胆瓶',
@@ -23,7 +24,7 @@ SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶',
 FLAT = {'扁瓶': 0.50, '抱月瓶': 0.40, '宝月瓶': 0.44, '扁壶': 0.44}
 SQUARE = {'四方瓶': (4, 1.00), '六方瓶': (6, 1.00), '八方瓶': (8, 1.00),
           '方尊': (4, 1.00), '方罐': (4, 1.00), '扁方瓶': (4, 0.66)}
-FLUTE = {'瓜棱瓶': (12, 0.055), '菱花盘口瓶': (6, 0.050), '海棠瓶': (4, 0.075),
+FLUTE = {'瓜棱瓶': (12, 0.055), '瓜棱壶': (12, 0.045), '瓜棱壶': (12, 0.045), '菱花盘口瓶': (6, 0.050), '海棠瓶': (4, 0.075),
          '出戟尊': (4, 0.030), '棱纸槌瓶': (8, 0.050), '瓜棱罐': (14, 0.050), '棱腹瓶': (8, 0.045), '菊瓣瓶': (40, 0.026), '莲瓣瓶': (20, 0.034), '葵瓣口瓶': (8, 0.042), '莲瓣罐': (16, 0.040)}
 
 data = []
@@ -40,13 +41,18 @@ for n in ORDER:
                                     kb=[float(l['knob'][0]), float(l['knob'][1])])
     Ff = None if f is None else dict(n=int(f['n']), h=float(f['h']), r=float(f['r']),
                                      ring=float(f['ring']), ph=float(f['phase']), k=f['kind'])
+    sp = spout_lib.SPOUT.get(n); hd = spout_lib.HANDLE.get(n)
+    SP_ = None if sp is None else dict(th=float(sp['th']), y1=float(sp['y1']), y2=float(sp['y2']),
+                                       out=float(sp['out']), w1=float(sp['w1']), w2=float(sp['w2']), tip=sp['tip'])
+    HD_ = None if hd is None else dict(kind=hd['kind'], th=float(hd['th']), y1=float(hd['y1']),
+                                       y2=float(hd['y2']), out=float(hd['out']), w=float(hd['w']), over=float(hd['over']))
     data.append(dict(n=SHORT.get(n, n), H=d['H'], D=d['D'], rim=d['rim'], base=d['base'],
                      R=ring, F=FLUTE.get(n, (0, 0))[0], FA=FLUTE.get(n, (0, 0))[1],
-                     SQ=SQUARE.get(n, None), K=FLAT.get(n, 1.0), E=E, L=L, FT=Ff))
+                     SQ=SQUARE.get(n, None), K=FLAT.get(n, 1.0), E=E, L=L, FT=Ff, SPO=SP_, HD=HD_))
 
 HTML = """<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>素面形制 · 70 台 · 可旋转</title>
+<title>素面形制 · 77 台 · 可旋转</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100vh;overflow:hidden;background:#F4F1E9;color:#221F1A;
@@ -80,10 +86,10 @@ h1 span{font-weight:400;font-size:12px;color:#9A9182;margin-left:6px}
    <span id="ang">0°</span></div>
  </div>
  <aside id="side">
-  <h1>素面形制<span>70 forms · 附耳 7 · 附盖 3 · 附足 3</span></h1>
+  <h1>素面形制<span>77 forms · 耳7 · 盖3 · 足3 · 流柄7</span></h1>
   <div id="meta"></div>
   <div id="list"></div>
-  <div id="hint">拖动左右旋转（光随器转）<br>拖动上下微调俯仰<br>70 台：本体 + 耳/盖/足三类附加体<br>棱器 r(θ)=r·(1+a·cos nθ)　方器 正 n 边形截面<br>无纹饰、无贴图 —— 只看形。</div>
+  <div id="hint">拖动左右旋转（光随器转）<br>拖动上下微调俯仰<br>77 台：本体 + 耳/盖/足/流柄四类附加体<br>棱器 r(θ)=r·(1+a·cos nθ)　方器 正 n 边形截面<br>无纹饰、无贴图 —— 只看形。</div>
  </aside>
 </div>
 <script>
@@ -197,6 +203,77 @@ function drawEars(ctx,o,cx,y0,sc,yaw){
  });
 }
 
+
+/* ===== 流与柄：锥管 + 环带，第四类附加体 ===== */
+function drawSpout(ctx,o,cx,y0,sc,yaw){
+ const S=o.SPO; if(!S)return;
+ const phi=yaw+S.th-Math.PI/2;          /* θ=0 是"正前"，减 π/2 让 yaw=0 时流在右侧 */
+ const sn=Math.sin(phi), cz=Math.cos(phi);
+ if(cz<-0.15)return;                     /* 转到背面：被器身挡住 */
+ const r1=interp(P.ys,P.rs,S.y1);
+ const xR=cx+r1*sn*sc, xT=cx+(r1+S.out)*sn*sc;   /* 别漏 cx：这是屏幕绝对坐标 */
+ const yR=y0-S.y1*sc, yT=y0-S.y2*sc;
+ if(Math.abs(xT-xR)<1)return;            /* 正对观众：长度缩为 0，由梢口圆代表 */
+ /* 中心线：二次贝塞尔，控制点先贴壁后外扬 */
+ const cPx=xR+(xT-xR)*0.34, cPy=y0-(S.y1+(S.y2-S.y1)*0.60)*sc;
+ const N=26, pts=[], hw=[];
+ for(let k=0;k<=N;k++){
+  const t=k/N, u=1-t;
+  pts.push([u*u*xR+2*u*t*cPx+t*t*xT, u*u*yR+2*u*t*cPy+t*t*yT]);
+  hw.push(0.5*(S.w1+(S.w2-S.w1)*Math.pow(t,0.70))*(1+0.30*Math.pow(1-t,2.5))*sc);
+ }
+ /* 上边界 + 梢口 + 下边界，合成一条封闭路径 */
+ const up=[], dn=[];
+ for(let k=0;k<=N;k++){
+  const a=pts[Math.min(k+1,N)], b=pts[Math.max(k-1,0)];
+  let dx=a[0]-b[0], dy=a[1]-b[1]; const L=Math.hypot(dx,dy)||1;
+  const nx=-dy/L, ny=dx/L;
+  up.push([pts[k][0]+nx*hw[k], pts[k][1]+ny*hw[k]]);
+  dn.push([pts[k][0]-nx*hw[k], pts[k][1]-ny*hw[k]]);
+ }
+ ctx.beginPath(); ctx.moveTo(up[0][0],up[0][1]);
+ for(let k=1;k<=N;k++)ctx.lineTo(up[k][0],up[k][1]);
+ for(let k=N;k>=0;k--)ctx.lineTo(dn[k][0],dn[k][1]);
+ ctx.closePath();
+ var g=ctx.createLinearGradient(up[N][0]-hw[N],yT,up[N][0]+hw[N],yT);
+ /* 管面横向受光：亮脊偏上 */
+ g.addColorStop(0,'#b9b2a2'); g.addColorStop(.34,'#efeade'); g.addColorStop(.68,'#d8d1c0'); g.addColorStop(1,'#a9a292');
+ ctx.fillStyle=g; ctx.fill();
+ /* 梢口：斜切椭圆 */
+ const ang=Math.atan2(pts[N][1]-pts[N-2][1], pts[N][0]-pts[N-2][0]);
+ ctx.save(); ctx.translate(pts[N][0],pts[N][1]); ctx.rotate(ang);
+ ctx.beginPath(); ctx.ellipse(0,0,Math.max(1.5,hw[N]*0.55),hw[N]*0.92,0,0,7);
+ ctx.fillStyle='#8e8778'; ctx.fill();
+ ctx.restore();
+}
+function drawHandle(ctx,o,cx,y0,sc,yaw){
+ const H=o.HD; if(!H)return;
+ if(H.kind==='over'){
+  const rim=interp(P.ys,P.rs,P.H), a=rim*sc;
+  const base=y0-P.H*sc, top=y0-(P.H+H.over)*sc;
+  ctx.beginPath(); ctx.ellipse(cx,(base+top)/2,a,Math.max(2,(base-top)/2),0,Math.PI,2*Math.PI);
+  ctx.strokeStyle='#d9d2c1'; ctx.lineWidth=Math.max(2,H.w*sc); ctx.lineCap='round'; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(cx,(base+top)/2,a,Math.max(2,(base-top)/2),0,Math.PI,2*Math.PI);
+  ctx.strokeStyle='rgba(88,82,72,.42)'; ctx.lineWidth=1; ctx.stroke();
+  return;
+ }
+ const phi=yaw+H.th-Math.PI/2;
+ const sn=Math.sin(phi), cz=Math.cos(phi);
+ if(cz<-0.15)return;
+ const r1=interp(P.ys,P.rs,H.y1), r2=interp(P.ys,P.rs,H.y2);
+ const x1=cx+r1*sn*sc, x2=cx+r2*sn*sc;   /* 同样要加 cx */
+ const y1=y0-H.y1*sc, y2=y0-H.y2*sc;
+ if(Math.abs(sn)<0.10)return;            /* 正对观众：环缩成一条竖线，不画 */
+ const out=cx+(Math.max(r1,r2)+H.out)*sn*sc;
+ const mY=(y1+y2)/2;
+ ctx.beginPath(); ctx.moveTo(x1,y1);
+ ctx.quadraticCurveTo(out,mY,x2,y2);
+ ctx.strokeStyle='#ddd6c4'; ctx.lineWidth=Math.max(2,H.w*sc); ctx.lineCap='round'; ctx.stroke();
+ ctx.beginPath(); ctx.moveTo(x1,y1);
+ ctx.quadraticCurveTo(out,mY,x2,y2);
+ ctx.strokeStyle='rgba(88,82,72,.38)'; ctx.lineWidth=1; ctx.stroke();
+}
+
 function render(){
  const W=cv.width,H=cv.height,img=ctx.createImageData(W,H),px=img.data;
  for(let k=0;k<px.length;k+=4){px[k]=BG[2];px[k+1]=BG[1];px[k+2]=BG[0];px[k+3]=255;}
@@ -204,8 +281,13 @@ function render(){
  const pad=0.13;
  let hext=0, fdeep=0;
  if(o.L){const c=o.L.cp, kb=o.L.kb; hext=Math.max(c[c.length-1][0], kb[0]+kb[1]);}
+ if(o.SPO){const hp=o.SPO.y2+o.SPO.w2*0.5; hext=Math.max(hext, Math.max(0,hp-Hc));}
+ if(o.HD){const hp=(o.HD.kind==='over')?o.HD.over:o.HD.y2+o.HD.w*0.5; hext=Math.max(hext, Math.max(0,hp-Hc));}
  if(o.FT) fdeep=o.FT.h;
- const sc=Math.min(H*(1-2*pad)/(Hc+hext+fdeep), W*(1-2*pad)/(2*Rm));
+ let wext=0;
+ if(o.SPO) wext=Math.max(wext,o.SPO.out+o.SPO.w2*0.6);
+ if(o.HD&&o.HD.kind!=='over') wext=Math.max(wext,o.HD.out+o.HD.w*0.6);
+ const sc=Math.min(H*(1-2*pad)/(Hc+hext+fdeep), W*(1-2*pad)/(2*(Rm+wext)));
  const cx=W/2, y0=H*(1-pad)-fdeep*sc;
  const ta=Math.tan(pitch*0.5);
  const bestc=new Int32Array(W),bestz=new Float32Array(W);
@@ -314,6 +396,8 @@ function render(){
  drawFeet(ctx,o,cx,y0,sc,yaw);
  drawEars(ctx,o,cx,y0,sc,yaw);
  drawLid(ctx,o,cx,y0,sc);
+ drawHandle(ctx,o,cx,y0,sc,yaw);
+ drawSpout(ctx,o,cx,y0,sc,yaw);
 }
 function loop(){if(spin&&!drag){yaw+=0.006;render();}
  document.getElementById('ang').textContent=Math.round((yaw*180/Math.PI)%360)+'°';

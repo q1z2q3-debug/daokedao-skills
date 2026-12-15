@@ -4,14 +4,15 @@
 """
 import json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-import ear_lib, lid_lib, foot_lib
+import ear_lib, lid_lib, foot_lib, spout_lib
 
 D = pathlib.Path('/home/user/Doubao/chats/38459349869194242')
 ORDER = [
          '天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶', '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶', '菊瓣瓶', '莲瓣瓶', '葵瓣口瓶', '莲瓣罐', '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶', '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶', '笔筒', '大缸', '将军罐', '壮罐', '灯笼瓶', '盘口瓶', '洗口瓶', '直颈瓶', '长颈瓶', '牛头尊', '鱼篓尊', '石榴尊', '琵琶尊', '双陆尊', '甘露瓶', '藏草瓶', '无挡尊', '莱菔尊', '萝卜瓶', '扁瓶', '抱月瓶', '宝月瓶', '扁壶', '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶',
          '贯耳瓶', '双耳瓶', '螭耳瓶', '象耳瓶', '铺首衔环瓶', '抱月瓶·双耳',
          '将军罐·带盖', '壮罐·带盖', '甘露瓶·带盖',
-         '三足炉', '四足方炉', '三足冲耳炉', '高足杯']
+         '三足炉', '四足方炉', '三足冲耳炉', '高足杯',
+         '瓜棱壶', '执壶', '注子', '提梁壶', '军持', '凤首壶', '鸡首壶']
 SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶', '苹果尊': '苹果尊', '太白尊': '太白尊',
          '梅瓶': '梅瓶', '橄榄瓶': '橄榄瓶', '观音瓶': '观音瓶', '凤尾尊': '凤尾尊', '弦纹瓶': '弦纹瓶',
          '纸槌瓶': '纸槌瓶', '棒槌瓶': '棒槌瓶', '油锤瓶': '油锤瓶', '鸡腿瓶': '鸡腿瓶', '胆瓶': '胆瓶',
@@ -21,7 +22,7 @@ SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶',
          '四方瓶': '四方瓶', '六方瓶': '六方瓶', '八方瓶': '八方瓶',
          '方尊': '方尊', '方罐': '方罐', '扁方瓶': '扁方瓶'}
 FLAT = {'扁瓶': 0.50, '抱月瓶': 0.40, '宝月瓶': 0.44, '扁壶': 0.44}
-FLUTE = {'瓜棱瓶': (12, 0.055), '菱花盘口瓶': (6, 0.050), '海棠瓶': (4, 0.075),
+FLUTE = {'瓜棱瓶': (12, 0.055), '瓜棱壶': (12, 0.045), '菱花盘口瓶': (6, 0.050), '海棠瓶': (4, 0.075),
          '出戟尊': (4, 0.030), '棱纸槌瓶': (8, 0.050), '瓜棱罐': (14, 0.050), '棱腹瓶': (8, 0.045), '菊瓣瓶': (40, 0.026), '莲瓣瓶': (20, 0.034), '葵瓣口瓶': (8, 0.042), '莲瓣罐': (16, 0.040)}
 SQUARE = {'四方瓶': (4, 1.00), '六方瓶': (6, 1.00), '八方瓶': (8, 1.00),
           '方尊': (4, 1.00), '方罐': (4, 1.00), '扁方瓶': (4, 0.66)}
@@ -40,13 +41,23 @@ for n in ORDER:
                                     kb=[float(l['knob'][0]), float(l['knob'][1])])
     Ff = None if f is None else dict(n=int(f['n']), h=float(f['h']), r=float(f['r']),
                                      ring=float(f['ring']), ph=float(f['phase']), k=f['kind'])
+    sp = spout_lib.SPOUT.get(n); hd = spout_lib.HANDLE.get(n)
+    SP_ = None if sp is None else dict(th=float(sp['th']), y1=float(sp['y1']), y2=float(sp['y2']),
+                                       out=float(sp['out']), w1=float(sp['w1']), w2=float(sp['w2']), tip=sp['tip'])
+    HD_ = None if hd is None else dict(kind=hd['kind'], th=float(hd['th']), y1=float(hd['y1']),
+                                       y2=float(hd['y2']), out=float(hd['out']), w=float(hd['w']), over=float(hd['over']))
+    sp = spout_lib.SPOUT.get(n); hd = spout_lib.HANDLE.get(n)
+    SP_ = None if sp is None else dict(th=float(sp['th']), y1=float(sp['y1']), y2=float(sp['y2']),
+                                       out=float(sp['out']), w1=float(sp['w1']), w2=float(sp['w2']), tip=sp['tip'])
+    HD_ = None if hd is None else dict(kind=hd['kind'], th=float(hd['th']), y1=float(hd['y1']),
+                                       y2=float(hd['y2']), out=float(hd['out']), w=float(hd['w']), over=float(hd['over']))
     data.append(dict(n=SHORT.get(n, n), H=d['H'], D=d['D'], rim=d['rim'], base=d['base'], R=ring,
                      F=FLUTE.get(n, (0, 0))[0], FA=FLUTE.get(n, (0, 0))[1], SQ=SQUARE.get(n),
-                     K=FLAT.get(n, 1.0), E=E, L=L, FT=Ff))
+                     K=FLAT.get(n, 1.0), E=E, L=L, FT=Ff, SPO=SP_, HD=HD_))
 
 HTML = """<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>拓扑线图 · 70 台 · 可旋转</title>
+<title>拓扑线图 · 77 台 · 可旋转</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100vh;overflow:hidden;background:#F7F5F0;color:#221F1A;
@@ -82,7 +93,7 @@ h1 span{font-weight:400;font-size:11.5px;color:#9A9182;margin-left:6px;display:b
    <span id="fps"></span></div>
  </div>
  <aside id="side">
-  <h1>拓扑线图<span>70 forms · 附耳 / 附盖 / 附足</span></h1>
+  <h1>拓扑线图<span>77 forms · 耳 / 盖 / 足 / 流柄</span></h1>
   <div id="meta"></div>
   <div class="ctl">
    <label>经线 <input type="range" id="nt" min="8" max="48" value="16" step="4"></label>
@@ -121,6 +132,10 @@ function draw(){
  const Hc=P.H,Rm=P.maxR;
  const YO=o.FT?o.FT.h:0;
  let lh=0;if(o.L){const c=o.L.cp;lh=Math.max(c[c.length-1][0],o.L.kb[0]+o.L.kb[1]);}
+ if(o.SPO)lh=Math.max(lh,Math.max(0,o.SPO.y2+o.SPO.w2*0.5-Hc));
+ let wext=0;
+ if(o.SPO)wext=Math.max(wext,o.SPO.out+o.SPO.w2*0.6);
+ if(o.HD&&o.HD.kind!=='over')wext=Math.max(wext,o.HD.out+o.HD.w*0.6);
  const HcAll=Hc+YO+lh;
  const pad=0.12,sc=Math.min(H*(1-2*pad)/HcAll,W*(1-2*pad)/(2*Rm*1.5))*zoom;
  const cx=W/2,cy=H/2;
@@ -208,6 +223,50 @@ function draw(){
    for(let k=0;k<=12;k++){const a=k*Math.PI/12;
     const q=P3(kr*Math.sin(a)*Math.cos(an), ky+kr*Math.cos(a), kr*Math.sin(a)*Math.sin(an));
     if(prev)seg(prev,q,1);prev=q;}});
+ }
+
+ // 流与柄：3D 折线（锥管 4 母线 + 两圈；环带 2 条 + 法向 2 条 + 两端）
+ if(o.SPO){
+  const S=o.SPO, th=Math.PI/2-S.th;      /* g31 约定：θ=0 正前，流的 th=0 转成"右侧" */
+  const sn=Math.sin(th), cn=Math.cos(th);
+  const r1=interp(P.ys,P.rs,S.y1), r2=r1+S.out;
+  const rix=function(t){return r1+(r2-r1)*Math.pow(t,1.25);};
+  const wy=function(t){return 0.5*(S.w1+(S.w2-S.w1)*Math.pow(t,0.70))*(1+0.30*Math.pow(1-t,2.5));};
+  const yy=function(t){return S.y1+(S.y2-S.y1)*t;};
+  // 母线与截面基向量：e1 水平切向、e2 竖直（正右时 e1 与视线重合，故必须靠 e2 给出管径）
+  for(let a=0;a<4;a++){
+   const ca=Math.cos(a*Math.PI/2), sa=Math.sin(a*Math.PI/2);
+   let prev=null;
+   for(let k=0;k<=16;k++){const t=k/16, rr=rix(t), ww=wy(t);
+    const q=P3(rr*sn+ww*ca*cn, yy(t)+YO+ww*sa, rr*cn-ww*ca*sn);
+    if(prev)seg(prev,q,1); prev=q;}}
+  [1.0,0.03].forEach(function(tt){
+   let prev=null;
+   for(let k=0;k<=20;k++){const a=k*2*Math.PI/20;
+    const rr=rix(tt)+wy(tt)*Math.cos(a);
+    const q=P3(rr*sn+wy(tt)*Math.sin(a)*cn, yy(tt)+YO, rr*cn-wy(tt)*Math.sin(a)*sn);
+    if(prev)seg(prev,q,1);prev=q;}});
+ }
+ if(o.HD){
+  const H=o.HD;
+  if(H.kind==='over'){
+   const rim=interp(P.ys,P.rs,P.H);
+   for(let sg=-1;sg<=1;sg+=2){
+    let prev=null;
+    for(let k=0;k<=24;k++){const a=Math.PI*k/24;
+     const q=P3(-rim*Math.cos(a), P.H+YO+H.over*Math.sin(a), sg*H.w*0.5);
+     if(prev)seg(prev,q,1);prev=q;}}
+  }else{
+   const th2=Math.PI/2+H.th;
+   const sn2=Math.sin(th2), cn2=Math.cos(th2);
+   const ra=interp(P.ys,P.rs,H.y1), rb=interp(P.ys,P.rs,H.y2);
+   for(let sg=-1;sg<=1;sg+=2){
+    let prev=null;
+    for(let k=0;k<=20;k++){const t=k/20;
+     const rr=ra+(Math.max(ra,rb)+H.out-ra)*Math.pow(Math.sin(Math.PI*t),0.85);
+     const q=P3(rr*sn2+sg*H.w*0.5*cn2, H.y1+(H.y2-H.y1)*t+YO, rr*cn2-sg*H.w*0.5*sn2);
+     if(prev)seg(prev,q,1);prev=q;}}
+  }
  }
  if(o.E){
   const E=o.E;

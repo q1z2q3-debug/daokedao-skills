@@ -60,7 +60,9 @@ def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2,
         if _ld.get('knob'):
             _hext = max(_hext, _ld['knob'][0] + _ld['knob'][1])
     _hext += F.foot_heights(name)     # 足在器底之下，同样要算进画面高度
-    _hext = max(_hext, SP.heights(name))   # 流/柄要高出或低于本体，也要算进去
+        # SP.heights 给的是附加体顶点的**绝对高度**；要减掉器高，才是"额外占用"。
+    # 直接 max 会让 19.2cm 的流把 26cm 的壶塞进 46cm 画幅 → 壶整体缩掉一半
+    _hext = max(_hext, max(0.0, SP.heights(name) - H))   # 流/柄要高出或低于本体，也要算进去
     # 横向：流的 out 会伸到 maxR 之外，画幅宽度必须按「腹半径 + 外伸」算，否则流被右边切掉
     _wsp = SP.SPOUT.get(name); _whd = SP.HANDLE.get(name)
     _wext = 0.0
@@ -199,7 +201,9 @@ def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2,
     cv2.ellipse(sh, (int(cx), int(y0 + 4 * ss)), (int(Rm * sc * 0.92), max(2, int(Rm * sc * 0.12 * kbs))),
                 0, 0, 360, (255, 255, 255), -1, cv2.LINE_AA)
     sh = cv2.GaussianBlur(sh, (0, 0), 6 * ss).astype(float) / 255.0
-    img = (img.astype(float) * (1 - 0.30 * sh[..., :1]) + np.array([120, 118, 112]) * (0.30 * sh[..., :1])).astype(np.uint8)
+    # 阴影只许压暗：原来用 img*(1-a) + 120*a 的混合式，120 比器底暗部（~60）还亮，
+    # 叠上去反而把暗部提亮 → 器底出现"浅色椭圆环"。改成纯乘，任何基底都只会更暗。
+    img = np.clip(img.astype(float) * (1 - 0.30 * sh[..., :1]), 0, 255).astype(np.uint8)
     # 盖：坐在口上，压在口沿之上（顺序：器身 → 口沿 → 盖 → 耳）
     ld = LD.LID.get(name)
     if ld:

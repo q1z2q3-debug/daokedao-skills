@@ -86,7 +86,9 @@ def wire(name, cw=360, ch=440, yaw=0.30, pitch=-0.16, ntheta=16, ny=22, nseg=64)
         if _ld.get('knob'):
             _hext = max(_hext, _ld['knob'][0] + _ld['knob'][1])
     _hext += F.foot_heights(name)
-    _hext = max(_hext, SP.heights(name))
+        # SP.heights 给的是附加体顶点的**绝对高度**；要减掉器高，才是"额外占用"。
+    # 直接 max 会让 19.2cm 的流把 26cm 的壶塞进 46cm 画幅 → 壶整体缩掉一半
+    _hext = max(_hext, max(0.0, SP.heights(name) - H))
     _wsp = SP.SPOUT.get(name); _whd = SP.HANDLE.get(name)
     _wext = 0.0
     if _wsp:

@@ -9,12 +9,8 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 
 D = pathlib.Path('/home/user/Doubao/chats/38459349869194242')
-ORDER = ['天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶',
-         '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶',
-         '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶',
-         '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶',
-         '笔筒', '大缸',
-         '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶']
+ORDER = [
+         '天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶', '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶', '菊瓣瓶', '莲瓣瓶', '葵瓣口瓶', '莲瓣罐', '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶', '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶', '笔筒', '大缸', '将军罐', '壮罐', '灯笼瓶', '盘口瓶', '洗口瓶', '直颈瓶', '长颈瓶', '牛头尊', '鱼篓尊', '石榴尊', '琵琶尊', '双陆尊', '甘露瓶', '藏草瓶', '无挡尊', '莱菔尊', '萝卜瓶', '扁瓶', '抱月瓶', '宝月瓶', '扁壶', '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶']
 SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶', '苹果尊': '苹果尊', '太白尊': '太白尊',
          '梅瓶': '梅瓶', '橄榄瓶': '橄榄瓶', '观音瓶': '观音瓶', '凤尾尊': '凤尾尊', '弦纹瓶': '弦纹瓶',
          '纸槌瓶': '纸槌瓶', '棒槌瓶': '棒槌瓶', '油锤瓶': '油锤瓶', '鸡腿瓶': '鸡腿瓶', '胆瓶': '胆瓶',
@@ -23,8 +19,9 @@ SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶',
          '棱纸槌瓶': '棱纸槌', '瓜棱罐': '瓜棱罐', '棱腹瓶': '棱腹瓶',
          '四方瓶': '四方瓶', '六方瓶': '六方瓶', '八方瓶': '八方瓶',
          '方尊': '方尊', '方罐': '方罐', '扁方瓶': '扁方瓶'}
+FLAT = {'扁瓶': 0.50, '抱月瓶': 0.40, '宝月瓶': 0.44, '扁壶': 0.44}
 FLUTE = {'瓜棱瓶': (12, 0.055), '菱花盘口瓶': (6, 0.050), '海棠瓶': (4, 0.075),
-         '出戟尊': (4, 0.030), '棱纸槌瓶': (8, 0.050), '瓜棱罐': (14, 0.050), '棱腹瓶': (8, 0.045)}
+         '出戟尊': (4, 0.030), '棱纸槌瓶': (8, 0.050), '瓜棱罐': (14, 0.050), '棱腹瓶': (8, 0.045), '菊瓣瓶': (40, 0.026), '莲瓣瓶': (20, 0.034), '葵瓣口瓶': (8, 0.042), '莲瓣罐': (16, 0.040)}
 SQUARE = {'四方瓶': (4, 1.00), '六方瓶': (6, 1.00), '八方瓶': (8, 1.00),
           '方尊': (4, 1.00), '方罐': (4, 1.00), '扁方瓶': (4, 0.66)}
 
@@ -44,14 +41,17 @@ def load(name):
 def wire(name, cw=360, ch=440, yaw=0.30, pitch=-0.16, ntheta=16, ny=22, nseg=64):
     d, ys, rs = load(name)
     H = float(ys.max()); Rm = float(rs.max())
+    if FLAT.get(name, 1.0) < 0.9:      # 扁器：正视看不出进深，必须斜到 55° 才见厚薄
+        yaw = 0.96
     sq = SQUARE.get(name); fl = FLUTE.get(name)
     # 经线必须落在棱脊/顶点上，否则棱被平均掉看不出
     if sq:
-        ntheta = max(12, sq[0] * 4)
+        ntheta = min(32, max(12, sq[0] * 4))
     elif fl:
-        ntheta = fl[0] * 2 if fl[0] >= 8 else fl[0] * 4
-    # 纬线 θ 采样必须够密，否则棱脊被采成锯齿毛刺（不是瓣）
-    nseg = max(nseg, fl[0] * 10) if fl else (max(nseg, sq[0] * 12) if sq else nseg)
+        nf = fl[0]
+        ntheta = min(48, nf if nf > 24 else (nf * 2 if nf >= 8 else nf * 4))
+    # 纬线 θ 采样必须够密，否则棱脊被采成锯齿毛刺；但要有上限，40 瓣×10 会把器画成全黑
+    nseg = max(nseg, min(300, fl[0] * 8)) if fl else (max(nseg, min(300, sq[0] * 12)) if sq else nseg)
 
     def r_at(y):
         return float(np.interp(y, ys, rs))
@@ -68,7 +68,7 @@ def wire(name, cw=360, ch=440, yaw=0.30, pitch=-0.16, ntheta=16, ny=22, nseg=64)
             nf, fa = fl
             R = r * (1 + fa * np.cos(nf * th))
             return R * np.sin(th), y, R * np.cos(th)
-        return r * np.sin(th), y, r * np.cos(th)
+        return r * np.sin(th), y, r * np.cos(th) * FLAT.get(name, 1.0)
 
     S = 2  # 超采样
     W_, Hh = cw * S, ch * S
@@ -119,9 +119,9 @@ def wire(name, cw=360, ch=440, yaw=0.30, pitch=-0.16, ntheta=16, ny=22, nseg=64)
 
 
 def main():
-    cols, rows = 6, 6
+    cols, rows = 6, 10
     cw, ch = 360, 440
-    TW, TH = cols * cw, rows * (ch + 52) + 104
+    TW, TH = cols * cw, rows * (ch + 52) + 112
     canvas = np.full((TH, TW, 3), (250, 248, 243), np.uint8)
     labs = []
     for k, name in enumerate(ORDER):
@@ -138,7 +138,7 @@ def main():
     FR = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
     f_t = ImageFont.truetype(FB, 40); f_s = ImageFont.truetype(FR, 19)
     f_n = ImageFont.truetype(FB, 21); f_m = ImageFont.truetype(FR, 12)
-    dr.text((30, 14), '拓扑线图 · 32 台', font=f_t, fill=(48, 46, 42))
+    dr.text((30, 14), '拓扑线图 · 57 台', font=f_t, fill=(48, 46, 42))
     dr.text((360, 32), 'Topology wireframe — meridians × parallels, depth-sorted', font=f_s, fill=(120, 114, 104))
     dr.text((30, 64), '24 条经线 × 34 圈纬线 · 按段中心深度排序 → 远淡近深 · 无填充、无贴图', font=f_s, fill=(110, 104, 96))
     for x0, y0, lab, d, nm in labs:
@@ -147,7 +147,7 @@ def main():
               ('  方 %d 边%s' % (SQUARE[nm][0], '·扁' if SQUARE[nm][1] < 0.9 else '') if nm in SQUARE else '')
         dr.text((x0 + 22, y0 + ch + 34), 'H%.1f  D%.1f%s' % (d['H'], d['D'], tag), font=f_m, fill=(128, 122, 112))
     canvas = cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
-    out = D / '拓扑线图_32台.png'
+    out = D / '拓扑线图_57台.png'
     cv2.imwrite(str(out), canvas)
     print('out', out, canvas.shape)
 

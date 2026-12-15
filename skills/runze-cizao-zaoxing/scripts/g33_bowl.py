@@ -56,8 +56,9 @@ def profile(name):
     return d, ys, rs
 
 
-def render(name, W=520, H=420, ss=2, yaw=0.22, pitch=0.34, light=(0.42, 0.80, 0.42)):
-    d, ys, rs = profile(name)
+def render(name, W=520, H=420, ss=2, yaw=0.22, pitch=0.34, light=(0.42, 0.80, 0.42),
+           kk=1.0, src=None):
+    d, ys, rs = src if src is not None else profile(name)
     Ht = d['H']; Rm = float(rs.max())
     fl = FLUTE.get(name)
 
@@ -75,6 +76,7 @@ def render(name, W=520, H=420, ss=2, yaw=0.22, pitch=0.34, light=(0.42, 0.80, 0.
     cx = W2 / 2.0; cy = H2 / 2.0 + (hproj * sc) * 0.04
 
     def proj(x, y, z):
+        z = z * kk                       # 扁器：进深压 k（=椭圆截面）
         x1 = x * ca + z * sa
         z1 = -x * sa + z * ca
         Y = y * cp - z1 * sp
@@ -121,7 +123,7 @@ def render(name, W=520, H=420, ss=2, yaw=0.22, pitch=0.34, light=(0.42, 0.80, 0.
                 if (pts[:, 0].max() - pts[:, 0].min() < 0.4 and
                         pts[:, 1].max() - pts[:, 1].min() < 0.4):
                     continue
-                n = np.array([np.sin(tm), -dr, np.cos(tm)])
+                n = np.array([np.sin(tm), -dr, np.cos(tm) / max(kk, 1e-6)])
                 if flip:
                     n = -n
                 col = shade(n, amb)

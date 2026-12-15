@@ -5,12 +5,8 @@ JS 逐屏幕行软件渲染回转体（与 g28 同算法），拖动改光照方
 import json, pathlib
 
 D = pathlib.Path('/home/user/Doubao/chats/38459349869194242')
-ORDER = ['天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶',
-         '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶',
-         '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶',
-         '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶',
-         '笔筒', '大缸',
-         '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶']
+ORDER = [
+         '天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶', '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶', '菊瓣瓶', '莲瓣瓶', '葵瓣口瓶', '莲瓣罐', '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶', '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶', '笔筒', '大缸', '将军罐', '壮罐', '灯笼瓶', '盘口瓶', '洗口瓶', '直颈瓶', '长颈瓶', '牛头尊', '鱼篓尊', '石榴尊', '琵琶尊', '双陆尊', '甘露瓶', '藏草瓶', '无挡尊', '莱菔尊', '萝卜瓶', '扁瓶', '抱月瓶', '宝月瓶', '扁壶', '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶']
 SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶', '苹果尊': '苹果尊', '太白尊': '太白尊',
          '梅瓶': '梅瓶', '橄榄瓶': '橄榄瓶', '观音瓶': '观音瓶', '凤尾尊': '凤尾尊', '弦纹瓶': '弦纹瓶',
          '纸槌瓶': '纸槌瓶', '棒槌瓶': '棒槌瓶', '油锤瓶': '油锤瓶', '鸡腿瓶': '鸡腿瓶', '胆瓶': '胆瓶',
@@ -19,10 +15,11 @@ SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶',
          '棱纸槌瓶': '棱纸槌', '瓜棱罐': '瓜棱罐', '棱腹瓶': '棱腹瓶',
          '四方瓶': '四方瓶', '六方瓶': '六方瓶', '八方瓶': '八方瓶',
          '方尊': '方尊', '方罐': '方罐', '扁方瓶': '扁方瓶'}
+FLAT = {'扁瓶': 0.50, '抱月瓶': 0.40, '宝月瓶': 0.44, '扁壶': 0.44}
 SQUARE = {'四方瓶': (4, 1.00), '六方瓶': (6, 1.00), '八方瓶': (8, 1.00),
           '方尊': (4, 1.00), '方罐': (4, 1.00), '扁方瓶': (4, 0.66)}
 FLUTE = {'瓜棱瓶': (12, 0.055), '菱花盘口瓶': (6, 0.050), '海棠瓶': (4, 0.075),
-         '出戟尊': (4, 0.030), '棱纸槌瓶': (8, 0.050), '瓜棱罐': (14, 0.050), '棱腹瓶': (8, 0.045)}
+         '出戟尊': (4, 0.030), '棱纸槌瓶': (8, 0.050), '瓜棱罐': (14, 0.050), '棱腹瓶': (8, 0.045), '菊瓣瓶': (40, 0.026), '莲瓣瓶': (20, 0.034), '葵瓣口瓶': (8, 0.042), '莲瓣罐': (16, 0.040)}
 
 data = []
 for n in ORDER:
@@ -33,11 +30,11 @@ for n in ORDER:
     ring = [[round(float(a), 3), round(float(b), 3)] for a, b in d['pts']][::2]   # 隔点取，JS 里足够
     data.append(dict(n=SHORT.get(n, n), H=d['H'], D=d['D'], rim=d['rim'], base=d['base'],
                      R=ring, F=FLUTE.get(n, (0, 0))[0], FA=FLUTE.get(n, (0, 0))[1],
-                     SQ=SQUARE.get(n, None)))
+                     SQ=SQUARE.get(n, None), K=FLAT.get(n, 1.0)))
 
 HTML = """<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>素面形制 · 32 台 · 可旋转</title>
+<title>素面形制 · 57 台 · 可旋转</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100vh;overflow:hidden;background:#F4F1E9;color:#221F1A;
@@ -71,7 +68,7 @@ h1 span{font-weight:400;font-size:12px;color:#9A9182;margin-left:6px}
    <span id="ang">0°</span></div>
  </div>
  <aside id="side">
-  <h1>素面形制<span>32 forms · 7 fluted · 6 squared</span></h1>
+  <h1>素面形制<span>57 forms · 11 fluted · 6 squared · 4 flat</span></h1>
   <div id="meta"></div>
   <div id="list"></div>
   <div id="hint">拖动左右旋转（光随器转）<br>拖动上下微调俯仰<br>32 台器 · 7 台有棱 · 6 台方器<br>棱器 r(θ)=r·(1+a·cos nθ)　方器 正 n 边形截面<br>无纹饰、无贴图 —— 只看形。</div>
@@ -111,6 +108,7 @@ function render(){
  for(let sy=0;sy<H;sy++){
   const yv=(y0-sy)/sc;
   if(yv<P.ys[0]||yv>P.ys[P.ys.length-1])continue;
+  const K=o.K||1;
   const r=interp(P.ys,P.rs,yv),rpi=interp(P.ys,P.rp,yv);
   if(r<=1e-4)continue;
   if(o.SQ){                                  /* 方器：正 n 边形截面，面法线恒定 → 平光 + 棱线转折 */
@@ -179,8 +177,8 @@ function render(){
   for(let x=x0;x<=x1;x++){
    const xc=(x-cx)/sc;
    if(Math.abs(xc)>r)continue;
-   const z=Math.sqrt(Math.max(r*r-xc*xc,0));
-   let nx=xc,ny=-r*rpi,nz=z;
+   const z=Math.sqrt(Math.max(r*r-xc*xc,0))*K;
+   let nx=xc,ny=-r*rpi,nz=z/(K*K);     // 椭圆截面法线：z 分量除 K²，否则扁器被照成圆的
    const nn=Math.hypot(nx,ny,nz)||1;nx/=nn;ny/=nn;nz/=nn;
    // 俯仰：绕 x 轴微转
    const ny2=ny*Math.cos(ta)-nz*Math.sin(ta), nz2=ny*Math.sin(ta)+nz*Math.cos(ta);

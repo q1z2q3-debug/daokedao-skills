@@ -6,12 +6,8 @@ import json, glob, pathlib
 import numpy as np, cv2
 
 D = pathlib.Path('/home/user/Doubao/chats/38459349869194242')
-ORDER = ['天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶',
-         '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶',
-         '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶',
-         '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶',
-         '笔筒', '大缸',
-         '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶']
+ORDER = [
+         '天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶', '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶', '菊瓣瓶', '莲瓣瓶', '葵瓣口瓶', '莲瓣罐', '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶', '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶', '笔筒', '大缸', '将军罐', '壮罐', '灯笼瓶', '盘口瓶', '洗口瓶', '直颈瓶', '长颈瓶', '牛头尊', '鱼篓尊', '石榴尊', '琵琶尊', '双陆尊', '甘露瓶', '藏草瓶', '无挡尊', '莱菔尊', '萝卜瓶', '扁瓶', '抱月瓶', '宝月瓶', '扁壶', '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶']
 SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶', '苹果尊': '苹果尊', '太白尊': '太白尊',
          '梅瓶': '梅瓶', '橄榄瓶': '橄榄瓶', '观音瓶': '观音瓶', '凤尾尊': '凤尾尊', '弦纹瓶': '弦纹瓶',
          '纸槌瓶': '纸槌瓶', '棒槌瓶': '棒槌瓶', '油锤瓶': '油锤瓶', '鸡腿瓶': '鸡腿瓶', '胆瓶': '胆瓶',
@@ -34,14 +30,17 @@ def load(name):
 # 有棱器：截面 r(θ)=r·(1+a·cos(nθ))。n 瓣数、a 相对瓣深。a<0.03 看不出来。
 SQUARE = {'四方瓶': (4, 1.00), '六方瓶': (6, 1.00), '八方瓶': (8, 1.00),
           '方尊': (4, 1.00), '方罐': (4, 1.00), '扁方瓶': (4, 0.66)}
+FLAT = {'扁瓶': 0.50, '抱月瓶': 0.40, '宝月瓶': 0.44, '扁壶': 0.44}
 FLUTES = {'瓜棱瓶': (12, 0.055), '菱花盘口瓶': (6, 0.050), '海棠瓶': (4, 0.075),
           '出戟尊': (4, 0.030), '棱纸槌瓶': (8, 0.050), '瓜棱罐': (14, 0.050),
-          '棱腹瓶': (8, 0.045)}
+          '棱腹瓶': (8, 0.045), '菊瓣瓶': (40, 0.026), '莲瓣瓶': (20, 0.034), '葵瓣口瓶': (8, 0.042), '莲瓣罐': (16, 0.040)}
 
 
-def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2, yaw=0.0):
+def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2, yaw=0.0, kz=1.0):
     """正交投影渲染一台器，返回 BGR 图。ss=超采样倍数。"""
     d, ys, rs = load(name)
+    if kz != 1.0:
+        rs = rs * kz          # 侧视：厚度方向的轮廓就是 r*k
     H = float(ys.max()); Rm = float(rs.max())
     W_, Hh = cw * ss, ch * ss
     img = np.zeros((Hh, W_, 3), np.uint8); img[:] = bg
@@ -123,12 +122,14 @@ def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2,
                 img[syi, cc] = cv_
             continue
         else:
+            kb = FLAT.get(name, 1.0)
             m = np.abs(X) <= r_i
             if not m.any():
                 continue
             x = X[m]
-            z = np.sqrt(np.maximum(r_i ** 2 - x ** 2, 0.0))
-            n = np.stack([x, np.full_like(x, -r_i * rpi), z], 1)
+            z = np.sqrt(np.maximum(r_i ** 2 - x ** 2, 0.0)) * kb
+            # 椭圆截面法线：z 分量要除 k²，否则扁器会被照成圆的
+            n = np.stack([x, np.full_like(x, -r_i * rpi), z / (kb * kb)], 1)
             n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
             lam = np.clip(n @ L, 0, None)
             spec = np.clip(n @ Hv, 0, None) ** 22
@@ -144,7 +145,8 @@ def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2,
     rtop = rs[-1]
     if rtop > 0:
         cy = y0 - H * sc
-        aa = rtop * sc; bb = max(rtop * 0.30 * sc, 2)
+        kb = FLAT.get(name, 1.0)
+        aa = rtop * sc; bb = max(rtop * 0.30 * sc * kb, 2)
         sqh = SQUARE.get(name)
         if sqh:
             # 方器口是方口：按 n 边形画口沿，不能用椭圆
@@ -155,9 +157,14 @@ def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2,
                     ang = m * 2 * np.pi / ns_ + np.pi / ns_   # 顶点落在对角方向，投影半宽才等于面半宽
                     pts.append([int(cx + rx * np.sin(ang)), int(round(cy + dy + rz * np.cos(ang)))])
                 return np.array(pts, np.int32)
-            cv2.fillPoly(img, [_poly(aa * 1.414, bb * 1.44)], (176, 168, 152), cv2.LINE_AA)   # 口沿釉面
-            cv2.fillPoly(img, [_poly(aa * 1.414 * 0.80, bb * 1.44 * 0.80)], (112, 106, 96), cv2.LINE_AA)  # 内壁（暗）
-            cv2.polylines(img, [_poly(aa * 1.414, bb * 1.414)], True, (104, 98, 88), max(1, ss), cv2.LINE_AA)
+            # 方口沿：正视投影就是一条水平薄条，画多边形会往外撇成"帽檐"，直接矩形
+            bbs = max(aa * 0.055, 1.6 * ss)
+            x_l, x_r = int(round(cx - aa * 0.96)), int(round(cx + aa * 0.96))
+            y_t, y_b = int(round(cy - bbs)), int(round(cy + bbs))
+            cv2.rectangle(img, (x_l, y_t), (x_r, y_b), (200, 192, 174), -1)
+            cv2.line(img, (x_l, y_t), (x_r, y_t), (240, 234, 218), max(1, ss))      # 上沿受光
+            cv2.line(img, (x_l, y_b), (x_r, y_b), (128, 121, 108), max(1, ss))      # 下沿背光
+            cv2.line(img, (x_l, y_t + max(1, ss)), (x_r, y_t + max(1, ss)), (150, 143, 129), max(1, ss))  # 内壁一道暗
         else:
             cv2.ellipse(img, (int(cx), int(round(cy))), (int(aa), int(bb)), 0, 0, 360, (150, 142, 128), -1, cv2.LINE_AA)
             cv2.ellipse(img, (int(cx), int(round(cy))), (int(aa), int(bb)), 0, 0, 180, (100, 94, 84), max(1, ss), cv2.LINE_AA)
@@ -165,7 +172,8 @@ def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2,
     # 底部投影
     rb = rs[np.argmin(np.abs(ys - ys[np.argmax(rs[:max(2, len(rs)//6)] > 0.6 * Rm)]))]
     sh = np.zeros((Hh, W_, 3), np.uint8)
-    cv2.ellipse(sh, (int(cx), int(y0 + 4 * ss)), (int(Rm * sc * 0.92), int(Rm * sc * 0.12)),
+    kbs = FLAT.get(name, 1.0)
+    cv2.ellipse(sh, (int(cx), int(y0 + 4 * ss)), (int(Rm * sc * 0.92), max(2, int(Rm * sc * 0.12 * kbs))),
                 0, 0, 360, (255, 255, 255), -1, cv2.LINE_AA)
     sh = cv2.GaussianBlur(sh, (0, 0), 6 * ss).astype(float) / 255.0
     img = (img.astype(float) * (1 - 0.30 * sh[..., :1]) + np.array([120, 118, 112]) * (0.30 * sh[..., :1])).astype(np.uint8)
@@ -174,9 +182,9 @@ def render(name, cw=430, ch=520, bg=(238, 234, 226), body=(226, 218, 200), ss=2,
 
 
 def main():
-    cols, rows = 6, 6
+    cols, rows = 6, 10
     cw, ch = 360, 440
-    TW, TH = cols * cw, rows * (ch + 54) + 100
+    TW, TH = cols * cw, rows * (ch + 62) + 108
     canvas = np.zeros((TH, TW, 3), np.uint8); canvas[:] = (247, 245, 240)
     from PIL import Image, ImageDraw, ImageFont
     FB = '/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc'
@@ -200,17 +208,18 @@ def main():
             cv2.line(canvas, (x0 + 20, y0 - 8), (x0 + cw - 20, y0 - 8), (234, 230, 221), 1)
     pil = Image.fromarray(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB)); dr = ImageDraw.Draw(pil)
     dr.text((30, 14), '素面形制 · 立体模型', font=f_t, fill=(48, 46, 42))
-    dr.text((412, 34), 'Shape only — 32 forms · 7 fluted · 6 squared', font=f_s, fill=(120, 114, 104))
-    dr.text((30, 64), '32 台器 · 7 台有棱（r(θ)=r·(1+a·cos nθ)）· 6 台方器（正 n 边形截面）· 剖面实测 → 正交渲染', font=f_s, fill=(110, 104, 96))
+    dr.text((412, 34), 'Shape only — 57 forms · 11 fluted · 6 squared · 4 flat', font=f_s, fill=(120, 114, 104))
+    dr.text((30, 64), '57 台器 · 40 回转 · 11 台有棱（r(θ)=r·(1+a·cos nθ)）· 6 台方器（正 n 边形截面）· 4 台扁器（截面 1:k）', font=f_s, fill=(110, 104, 96))
     for x0, y0, lab, d, nm in LABS:
         dr.text((x0 + 26, y0 + ch + 12), lab, font=f_n, fill=(44, 42, 38))
-        fl = FLUTES.get(name)
+        fl = FLUTES.get(nm)
         dr.text((x0 + 26, y0 + ch + 38), 'H%.1f  D%.1f  rim%.1f  base%.1f' % (d['H'], d['D'], d['rim'], d['base'])
                 + ('  棱 %d×%.2f' % fl if fl else '')
+                + ('  扁 k%.2f' % FLAT[nm] if nm in FLAT else '')
                 + ('  %d 边%s' % (SQUARE[nm][0], '·扁' if SQUARE[nm][1] < 0.9 else '') if nm in SQUARE else ''),
                 font=f_m, fill=(128, 122, 112))
     canvas = cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
-    out = D / '素面形制立体_32台.png'
+    out = D / '素面形制立体_57台.png'
     cv2.imwrite(str(out), canvas)
     print('out', out, canvas.shape)
 

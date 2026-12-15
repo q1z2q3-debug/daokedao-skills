@@ -2,15 +2,16 @@
 """g31 拓扑线图 · 可旋转查看器（单文件零外链）
 真三维旋转：每帧把经纬线投影、按深度分 7 档、分档批量 stroke（不是逐段 stroke，否则掉帧）。
 """
-import json, pathlib
+import json, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import ear_lib, lid_lib, foot_lib
 
 D = pathlib.Path('/home/user/Doubao/chats/38459349869194242')
-ORDER = ['天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶',
-         '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶',
-         '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶',
-         '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶',
-         '笔筒', '大缸',
-         '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶']
+ORDER = [
+         '天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶', '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶', '菊瓣瓶', '莲瓣瓶', '葵瓣口瓶', '莲瓣罐', '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶', '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶', '笔筒', '大缸', '将军罐', '壮罐', '灯笼瓶', '盘口瓶', '洗口瓶', '直颈瓶', '长颈瓶', '牛头尊', '鱼篓尊', '石榴尊', '琵琶尊', '双陆尊', '甘露瓶', '藏草瓶', '无挡尊', '莱菔尊', '萝卜瓶', '扁瓶', '抱月瓶', '宝月瓶', '扁壶', '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶',
+         '贯耳瓶', '双耳瓶', '螭耳瓶', '象耳瓶', '铺首衔环瓶', '抱月瓶·双耳',
+         '将军罐·带盖', '壮罐·带盖', '甘露瓶·带盖',
+         '三足炉', '四足方炉', '三足冲耳炉', '高足杯']
 SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶', '苹果尊': '苹果尊', '太白尊': '太白尊',
          '梅瓶': '梅瓶', '橄榄瓶': '橄榄瓶', '观音瓶': '观音瓶', '凤尾尊': '凤尾尊', '弦纹瓶': '弦纹瓶',
          '纸槌瓶': '纸槌瓶', '棒槌瓶': '棒槌瓶', '油锤瓶': '油锤瓶', '鸡腿瓶': '鸡腿瓶', '胆瓶': '胆瓶',
@@ -19,8 +20,9 @@ SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶',
          '棱纸槌瓶': '棱纸槌', '瓜棱罐': '瓜棱罐', '棱腹瓶': '棱腹瓶',
          '四方瓶': '四方瓶', '六方瓶': '六方瓶', '八方瓶': '八方瓶',
          '方尊': '方尊', '方罐': '方罐', '扁方瓶': '扁方瓶'}
+FLAT = {'扁瓶': 0.50, '抱月瓶': 0.40, '宝月瓶': 0.44, '扁壶': 0.44}
 FLUTE = {'瓜棱瓶': (12, 0.055), '菱花盘口瓶': (6, 0.050), '海棠瓶': (4, 0.075),
-         '出戟尊': (4, 0.030), '棱纸槌瓶': (8, 0.050), '瓜棱罐': (14, 0.050), '棱腹瓶': (8, 0.045)}
+         '出戟尊': (4, 0.030), '棱纸槌瓶': (8, 0.050), '瓜棱罐': (14, 0.050), '棱腹瓶': (8, 0.045), '菊瓣瓶': (40, 0.026), '莲瓣瓶': (20, 0.034), '葵瓣口瓶': (8, 0.042), '莲瓣罐': (16, 0.040)}
 SQUARE = {'四方瓶': (4, 1.00), '六方瓶': (6, 1.00), '八方瓶': (8, 1.00),
           '方尊': (4, 1.00), '方罐': (4, 1.00), '扁方瓶': (4, 0.66)}
 
@@ -31,12 +33,20 @@ for n in ORDER:
         p = D / (n.replace('瓶', '') + '_剖面.json')
     d = json.loads(p.read_text(encoding='utf-8'))
     ring = [[round(float(a), 3), round(float(b), 3)] for a, b in d['pts']][::2]
+    e = ear_lib.EAR.get(n); l = lid_lib.LID.get(n); f = foot_lib.FOOT.get(n)
+    E = None if e is None else dict(k=e['kind'], y1=float(e['y1']), y2=float(e['y2']),
+                                    w=float(e['w']), out=float(e['out']))
+    L = None if l is None else dict(cp=[[float(a), float(b)] for a, b in l['cp']],
+                                    kb=[float(l['knob'][0]), float(l['knob'][1])])
+    Ff = None if f is None else dict(n=int(f['n']), h=float(f['h']), r=float(f['r']),
+                                     ring=float(f['ring']), ph=float(f['phase']), k=f['kind'])
     data.append(dict(n=SHORT.get(n, n), H=d['H'], D=d['D'], rim=d['rim'], base=d['base'], R=ring,
-                     F=FLUTE.get(n, (0, 0))[0], FA=FLUTE.get(n, (0, 0))[1], SQ=SQUARE.get(n)))
+                     F=FLUTE.get(n, (0, 0))[0], FA=FLUTE.get(n, (0, 0))[1], SQ=SQUARE.get(n),
+                     K=FLAT.get(n, 1.0), E=E, L=L, FT=Ff))
 
 HTML = """<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>拓扑线图 · 32 台 · 可旋转</title>
+<title>拓扑线图 · 70 台 · 可旋转</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100vh;overflow:hidden;background:#F7F5F0;color:#221F1A;
@@ -72,14 +82,14 @@ h1 span{font-weight:400;font-size:11.5px;color:#9A9182;margin-left:6px;display:b
    <span id="fps"></span></div>
  </div>
  <aside id="side">
-  <h1>拓扑线图<span>32 forms · meridians × parallels</span></h1>
+  <h1>拓扑线图<span>70 forms · 附耳 / 附盖 / 附足</span></h1>
   <div id="meta"></div>
   <div class="ctl">
    <label>经线 <input type="range" id="nt" min="8" max="48" value="16" step="4"></label>
    <label>纬线 <input type="range" id="ny" min="10" max="60" value="22" step="2"></label>
   </div>
   <div id="list"></div>
-  <div id="hint">拖动 = 真三维旋转（近深远淡）<br>滚轮 = 缩放<br>线是经纬网格：经线沿母线、纬线沿水平截面<br>不填色、不贴图 —— 只有拓扑。</div>
+  <div id="hint">拖动 = 真三维旋转（近深远淡）<br>滚轮 = 缩放<br>线是经纬网格：经线沿母线、纬线沿水平截面<br>不填色、不贴图 —— 只有拓扑。附加体（耳/盖/足）走同一投影。</div>
  </aside>
 </div>
 <script>
@@ -92,14 +102,14 @@ function resize(){const d=Math.min(devicePixelRatio||1,2);
  ctx.setTransform(1,0,0,1,0,0);}
 function prep(i){const o=DATA[i],R=o.R,ys=R.map(p=>p[0]),rs=R.map(p=>p[1]);
  let nt=NT;
- if(o.SQ)nt=Math.max(12,o.SQ[0]*4);
- else if(o.F)nt=o.F>=8?o.F*2:o.F*4;
+ if(o.SQ)nt=Math.min(32,Math.max(12,o.SQ[0]*4));
+ else if(o.F)nt=Math.min(48,o.F>24?o.F:(o.F>=8?o.F*2:o.F*4));
  let nper=1;
  if(o.SQ)nper=Math.max(1,nt/o.SQ[0]);
  else if(o.F)nper=Math.max(1,nt/o.F[0]);
  let nth=72;
- if(o.SQ)nth=Math.max(72,o.SQ[0]*12);
- else if(o.F)nth=Math.max(72,o.F*10);
+ if(o.SQ)nth=Math.min(300,Math.max(72,o.SQ[0]*12));
+ else if(o.F)nth=Math.min(300,Math.max(72,o.F*8));
  return{o,ys,rs,H:ys[ys.length-1],maxR:Math.max.apply(null,rs),nt,nth,nper};}
 let P=null;
 function interp(ys,arr,y){if(y<=ys[0])return arr[0];if(y>=ys[ys.length-1])return arr[arr.length-1];
@@ -109,7 +119,10 @@ function draw(){
  const W=cv.width,H=cv.height,o=P.o;
  ctx.fillStyle=BG;ctx.fillRect(0,0,W,H);
  const Hc=P.H,Rm=P.maxR;
- const pad=0.12,sc=Math.min(H*(1-2*pad)/Hc,W*(1-2*pad)/(2*Rm*1.5))*zoom;
+ const YO=o.FT?o.FT.h:0;
+ let lh=0;if(o.L){const c=o.L.cp;lh=Math.max(c[c.length-1][0],o.L.kb[0]+o.L.kb[1]);}
+ const HcAll=Hc+YO+lh;
+ const pad=0.12,sc=Math.min(H*(1-2*pad)/HcAll,W*(1-2*pad)/(2*Rm*1.5))*zoom;
  const cx=W/2,cy=H/2;
  const ca=Math.cos(yaw),sa=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
  function rAt(y){return interp(P.ys,P.rs,y);}
@@ -120,8 +133,9 @@ function draw(){
    const rr=r/Math.max(Math.cos(psi),1e-6);
    return[rr*Math.sin(th),y,kk*rr*Math.cos(th)];}
   if(o.F){const R2=r*(1+o.FA*Math.cos(o.F*th));return[R2*Math.sin(th),y,R2*Math.cos(th)];}
-  return[r*Math.sin(th),y,r*Math.cos(th)];}
+  return[r*Math.sin(th),y,r*Math.cos(th)*o.K];}
  const K=7,paths=[];for(let k=0;k<K;k++)paths.push(new Path2D());
+ const xbuf=[];   // 附加体单独一层：贴壁小件会被密集经纬网格淹没，必须另起一道重线
  let zlo=1e9,zhi=-1e9;
  const buf=[];  // [z, x1,y1,x2,y2]
  // 经线
@@ -132,9 +146,9 @@ function draw(){
   for(let j=0;j<=40;j++){
    const y=Hc*j/40,p3=pt(th,y);
    const x1=p3[0]*ca+p3[2]*sa, z1=-p3[0]*sa+p3[2]*ca;
-   const y2=(p3[1]-Hc/2)*cp-z1*sp, z2=(p3[1]-Hc/2)*sp+z1*cp;
+   const y2=(p3[1]+YO-HcAll/2)*cp-z1*sp, z2=(p3[1]+YO-HcAll/2)*sp+z1*cp;
    const sx=cx+x1*sc, sy=cy-y2*sc;
-   if(prev)buf.push([(z2+prev[2])/2,prev[0],prev[1],sx,sy,ridge]);
+   if(prev)buf.push([(z2+prev[2])/2,prev[0],prev[1],sx,sy,ridge,0]);
    prev=[sx,sy,z2];
   }
  }
@@ -145,11 +159,78 @@ function draw(){
   for(let k=0;k<=NS;k++){
    const th=k*2*Math.PI/NS,p3=pt(th,y);
    const x1=p3[0]*ca+p3[2]*sa, z1=-p3[0]*sa+p3[2]*ca;
-   const y2=(p3[1]-Hc/2)*cp-z1*sp, z2=(p3[1]-Hc/2)*sp+z1*cp;
+   const y2=(p3[1]+YO-HcAll/2)*cp-z1*sp, z2=(p3[1]+YO-HcAll/2)*sp+z1*cp;
    const sx=cx+x1*sc, sy=cy-y2*sc;
-   if(prev)buf.push([(z2+prev[2])/2,prev[0],prev[1],sx,sy,false]);
+   if(prev)buf.push([(z2+prev[2])/2,prev[0],prev[1],sx,sy,false,0]);
    prev=[sx,sy,z2];
   }
+ }
+
+ // ===== 附加体：耳 / 盖 / 足 的 3D 折线，与器身同一条投影 =====
+ function P3(x,y,z){
+  const x1=x*ca+z*sa, z1=-x*sa+z*ca;
+  const y2=(y+YO-HcAll/2)*cp-z1*sp, z2=(y+YO-HcAll/2)*sp+z1*cp;
+  return [cx+x1*sc, cy-y2*sc, z2];
+ }
+ function seg(p,q,ex){const s=[(p[2]+q[2])/2,p[0],p[1],q[0],q[1],false,ex?1:0];buf.push(s);if(ex)xbuf.push(s);}
+ function ring(y,rc,X0,Z0,ns,ex){
+  let prev=null;
+  for(let k=0;k<=ns;k++){const a=k*2*Math.PI/ns;
+   const q=P3(X0+rc*Math.sin(a),y,Z0+rc*Math.cos(a));
+   if(prev)seg(prev,q,ex);prev=q;}
+ }
+ if(o.FT){
+  const F=o.FT, ph=F.ph*Math.PI/180;
+  for(let i=0;i<F.n;i++){
+   const th=ph+2*Math.PI*i/F.n, X0=F.ring*Math.sin(th), Z0=F.ring*Math.cos(th);
+   ring(YO-F.h,F.r,X0,Z0,20,1); ring(YO-0.02,F.r,X0,Z0,20,1);
+   for(let a=0;a<4;a++){const an=a*Math.PI/2;
+    seg(P3(X0+F.r*Math.cos(an),YO-0.02,Z0+F.r*Math.sin(an)),
+        P3(X0+F.r*Math.cos(an),YO-F.h ,Z0+F.r*Math.sin(an)),1);}
+  }
+ }
+ if(o.L){
+  const cp2=o.L.cp, yb=Hc+YO;
+  [0.012,0.42,0.78,1.0].forEach(function(f,idx){
+   const k=Math.min(cp2.length-1,Math.round(f*(cp2.length-1)));
+   ring(yb+cp2[k][0],cp2[k][1],0,0,26,1);
+  });
+  for(let a=0;a<4;a++){const an=a*Math.PI/2;
+   let prev=null;
+   for(let k=0;k<cp2.length;k++){
+    const q=P3(cp2[k][1]*Math.cos(an),yb+cp2[k][0],cp2[k][1]*Math.sin(an));
+    if(prev)seg(prev,q,1);prev=q;}}
+  /* 钮：一个球，两圈纬 + 两条经就够 */
+  const ky=yb+o.L.kb[0], kr=o.L.kb[1];
+  [-0.55,0.55].forEach(function(f){ring(ky+kr*f, kr*Math.sqrt(1-f*f),0,0,16,1);});
+  [0,Math.PI/2].forEach(function(an){
+   let prev=null;
+   for(let k=0;k<=12;k++){const a=k*Math.PI/12;
+    const q=P3(kr*Math.sin(a)*Math.cos(an), ky+kr*Math.cos(a), kr*Math.sin(a)*Math.sin(an));
+    if(prev)seg(prev,q,1);prev=q;}});
+ }
+ if(o.E){
+  const E=o.E;
+  /* 耳在侧壁左右两侧（θ=±90°），不是前后 —— 用 0/π 会落到器中轴上，被经线淹没 */
+  [Math.PI/2,-Math.PI/2].forEach(function(th){
+   const sn=Math.sin(th),cn=Math.cos(th);
+   const r1=interp(P.ys,P.rs,E.y1), r2=interp(P.ys,P.rs,E.y2);
+   const b1=r1+E.out, b2=r2+E.out, hw=E.w/2;
+   // 四条竖线 = 耳的侧面轮廓：贴着 θ 方向向外偏 ±hw
+   [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(sg){
+    let prev=null;
+    for(let k=0;k<=6;k++){
+     const yy=E.y1+(E.y2-E.y1)*k/6;
+     const rr=interp(P.ys,P.rs,yy)+E.out;
+     const px=(rr)*sn + sg[0]*hw*cn, pz=(rr)*cn - sg[0]*hw*sn;
+     const q=P3(px,yy+YO,pz);
+     if(prev)seg(prev,q,1);prev=q;}});
+   // 上下两端各一圈（缩略尺度下就是两条短横）
+   [E.y1,E.y2].forEach(function(yy){
+    const rr=interp(P.ys,P.rs,yy)+E.out;
+    const p1=P3(rr*sn+hw*cn,yy+YO,rr*cn-hw*sn), p2=P3(rr*sn-hw*cn,yy+YO,rr*cn+hw*sn);
+    seg(p1,p2,1);});
+  });
  }
  for(const s of buf){if(s[0]<zlo)zlo=s[0];if(s[0]>zhi)zhi=s[0];}
  const zr=Math.max(zhi-zlo,1e-6);
@@ -167,6 +248,13 @@ function draw(){
   ctx.lineWidth=(1.15+1.5*t)*(cv.width/1400);
   ctx.stroke(paths[k]);
  }
+ if(xbuf.length){
+  const xp=new Path2D();
+  for(const s of xbuf){xp.moveTo(s[1],s[2]);xp.lineTo(s[3],s[4]);}
+  ctx.strokeStyle='rgba(46,40,33,.95)';
+  ctx.lineWidth=1.85*(cv.width/1400);
+  ctx.stroke(xp);
+ }
 }
 let last=performance.now(),fpsAcc=0,fpsN=0;
 function loop(now){
@@ -178,7 +266,8 @@ function loop(now){
  requestAnimationFrame(loop);
 }
 function pick(i){cur=i;P=prep(i);const o=DATA[i];
- document.getElementById('meta').innerHTML='<b>'+o.n+'</b><br>高 '+o.H.toFixed(1)+'　腹径 '+o.D.toFixed(1)+' cm<br>口 '+o.rim.toFixed(1)+'　底 '+o.base.toFixed(1)
+ if(o.K<0.9){yaw=0.96;pitch=-0.14;}   // 扁器斜到 55°，否则看不出厚薄
+ document.getElementById('meta').innerHTML='<b>'+o.n+'</b><br>高 '+o.H.toFixed(1)+'　'+(o.K<0.9?'宽 '+o.D.toFixed(1)+'　厚 '+(o.D*o.K).toFixed(1):'腹径 '+o.D.toFixed(1))+' cm<br>口 '+o.rim.toFixed(1)+'　底 '+o.base.toFixed(1)
   +(o.F?'<br>棱 '+o.F+' 道 × '+o.FA.toFixed(3):'')+(o.SQ?'<br>方器 '+o.SQ[0]+' 边'+(o.SQ[1]<0.9?' · 扁':''):'');
  document.querySelectorAll('#list button').forEach((b,k)=>b.classList.toggle('on',k===i));}
 const box=document.getElementById('list');

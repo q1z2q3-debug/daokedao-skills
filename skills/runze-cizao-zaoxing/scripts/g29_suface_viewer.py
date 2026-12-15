@@ -2,11 +2,16 @@
 """g29 素面形制 · 可旋转查看器：单文件零外链 HTML。
 JS 逐屏幕行软件渲染回转体（与 g28 同算法），拖动改光照方位 → 器随光转。
 """
-import json, pathlib
+import json, pathlib, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import ear_lib, lid_lib, foot_lib
 
 D = pathlib.Path('/home/user/Doubao/chats/38459349869194242')
 ORDER = [
-         '天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶', '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶', '菊瓣瓶', '莲瓣瓶', '葵瓣口瓶', '莲瓣罐', '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶', '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶', '笔筒', '大缸', '将军罐', '壮罐', '灯笼瓶', '盘口瓶', '洗口瓶', '直颈瓶', '长颈瓶', '牛头尊', '鱼篓尊', '石榴尊', '琵琶尊', '双陆尊', '甘露瓶', '藏草瓶', '无挡尊', '莱菔尊', '萝卜瓶', '扁瓶', '抱月瓶', '宝月瓶', '扁壶', '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶']
+         '天球', '葫芦', '梅瓶', '玉壶春瓶', '花觚', '蒜头瓶', '瓜棱瓶', '菱花盘口瓶', '海棠瓶', '出戟尊', '棱纸槌瓶', '瓜棱罐', '棱腹瓶', '菊瓣瓶', '莲瓣瓶', '葵瓣口瓶', '莲瓣罐', '苹果尊', '太白尊', '橄榄瓶', '观音瓶', '凤尾尊', '弦纹瓶', '纸槌瓶', '棒槌瓶', '油锤瓶', '鸡腿瓶', '胆瓶', '笔筒', '大缸', '将军罐', '壮罐', '灯笼瓶', '盘口瓶', '洗口瓶', '直颈瓶', '长颈瓶', '牛头尊', '鱼篓尊', '石榴尊', '琵琶尊', '双陆尊', '甘露瓶', '藏草瓶', '无挡尊', '莱菔尊', '萝卜瓶', '扁瓶', '抱月瓶', '宝月瓶', '扁壶', '四方瓶', '六方瓶', '八方瓶', '方尊', '方罐', '扁方瓶',
+         '贯耳瓶', '双耳瓶', '螭耳瓶', '象耳瓶', '铺首衔环瓶', '抱月瓶·双耳',
+         '将军罐·带盖', '壮罐·带盖', '甘露瓶·带盖',
+         '三足炉', '四足方炉', '三足冲耳炉', '高足杯']
 SHORT = {'天球': '天球瓶', '瓜棱瓶': '瓜棱瓶', '葫芦': '葫芦瓶', '苹果尊': '苹果尊', '太白尊': '太白尊',
          '梅瓶': '梅瓶', '橄榄瓶': '橄榄瓶', '观音瓶': '观音瓶', '凤尾尊': '凤尾尊', '弦纹瓶': '弦纹瓶',
          '纸槌瓶': '纸槌瓶', '棒槌瓶': '棒槌瓶', '油锤瓶': '油锤瓶', '鸡腿瓶': '鸡腿瓶', '胆瓶': '胆瓶',
@@ -28,13 +33,20 @@ for n in ORDER:
         p = D / (n.replace('瓶', '') + '_剖面.json')
     d = json.loads(p.read_text(encoding='utf-8'))
     ring = [[round(float(a), 3), round(float(b), 3)] for a, b in d['pts']][::2]   # 隔点取，JS 里足够
+    e = ear_lib.EAR.get(n); l = lid_lib.LID.get(n); f = foot_lib.FOOT.get(n)
+    E = None if e is None else dict(k=e['kind'], y1=float(e['y1']), y2=float(e['y2']),
+                                    w=float(e['w']), out=float(e['out']))
+    L = None if l is None else dict(cp=[[float(a), float(b)] for a, b in l['cp']],
+                                    kb=[float(l['knob'][0]), float(l['knob'][1])])
+    Ff = None if f is None else dict(n=int(f['n']), h=float(f['h']), r=float(f['r']),
+                                     ring=float(f['ring']), ph=float(f['phase']), k=f['kind'])
     data.append(dict(n=SHORT.get(n, n), H=d['H'], D=d['D'], rim=d['rim'], base=d['base'],
                      R=ring, F=FLUTE.get(n, (0, 0))[0], FA=FLUTE.get(n, (0, 0))[1],
-                     SQ=SQUARE.get(n, None), K=FLAT.get(n, 1.0)))
+                     SQ=SQUARE.get(n, None), K=FLAT.get(n, 1.0), E=E, L=L, FT=Ff))
 
 HTML = """<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>素面形制 · 57 台 · 可旋转</title>
+<title>素面形制 · 70 台 · 可旋转</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100vh;overflow:hidden;background:#F4F1E9;color:#221F1A;
@@ -68,10 +80,10 @@ h1 span{font-weight:400;font-size:12px;color:#9A9182;margin-left:6px}
    <span id="ang">0°</span></div>
  </div>
  <aside id="side">
-  <h1>素面形制<span>57 forms · 11 fluted · 6 squared · 4 flat</span></h1>
+  <h1>素面形制<span>70 forms · 附耳 7 · 附盖 3 · 附足 3</span></h1>
   <div id="meta"></div>
   <div id="list"></div>
-  <div id="hint">拖动左右旋转（光随器转）<br>拖动上下微调俯仰<br>32 台器 · 7 台有棱 · 6 台方器<br>棱器 r(θ)=r·(1+a·cos nθ)　方器 正 n 边形截面<br>无纹饰、无贴图 —— 只看形。</div>
+  <div id="hint">拖动左右旋转（光随器转）<br>拖动上下微调俯仰<br>70 台：本体 + 耳/盖/足三类附加体<br>棱器 r(θ)=r·(1+a·cos nθ)　方器 正 n 边形截面<br>无纹饰、无贴图 —— 只看形。</div>
  </aside>
 </div>
 <script>
@@ -92,12 +104,109 @@ function interp(ys,arr,y){let lo=0,hi=ys.length-1;
  if(y<=ys[0])return arr[0];if(y>=ys[hi])return arr[hi];
  while(hi-lo>1){const m=(lo+hi)>>1;if(ys[m]<=y)lo=m;else hi=m;}
  const t=(y-ys[lo])/Math.max(ys[hi]-ys[lo],1e-9);return arr[lo]+(arr[hi]-arr[lo])*t;}
+
+/* ===== 附加体：耳 / 盖 / 足 —— 与器身同一 yaw，随转 ===== */
+function _cc(k){return 'rgb('+Math.round(226*k)+','+Math.round(218*k)+','+Math.round(200*k)+')';}
+function drawFeet(ctx,o,cx,y0,sc,yaw){
+ const F=o.FT; if(!F)return;
+ const list=[];
+ for(let i=0;i<F.n;i++){const th=yaw+F.ph*Math.PI/180+2*Math.PI*i/F.n;list.push({x:Math.sin(th),z:Math.cos(th)});}
+ list.sort(function(a,b){return a.z-b.z;});
+ const hpx=F.h*sc, rpx=F.r*sc, ringpx=F.ring*sc;  /* F.r 是半径(cm)，不要再除2 */
+ list.forEach(function(it){
+  const X=cx+it.x*ringpx, k=0.58+0.42*(0.5+0.5*it.z);
+  const cL=_cc(k*0.80), cM=_cc(k*1.02);
+  const topW=(F.k==='ruyi')?rpx*0.96:rpx;   /* 乳足：顶接器底最宽，向下收 */
+  const botW=(F.k==='hoof')?rpx*1.06:(F.k==='ruyi'?rpx*0.66:rpx*0.84);
+  ctx.beginPath();
+  ctx.moveTo(X-topW,y0-2);ctx.lineTo(X+topW,y0-2);
+  ctx.lineTo(X+botW,y0+hpx);ctx.lineTo(X-botW,y0+hpx);ctx.closePath();
+  var g=ctx.createLinearGradient(X-botW,0,X+botW,0);
+  g.addColorStop(0,cL);g.addColorStop(.42,cM);g.addColorStop(1,cL);
+  ctx.fillStyle=g;ctx.fill();
+  ctx.beginPath();ctx.ellipse(X,y0+hpx,botW,Math.max(1.2,botW*0.30),0,0,7);
+  ctx.fillStyle=cL;ctx.fill();
+  ctx.strokeStyle='rgba(74,70,62,.42)';ctx.lineWidth=1;ctx.stroke();
+ });
+}
+function drawLid(ctx,o,cx,y0,sc){
+ const L=o.L; if(!L)return;
+ const ytop=y0-P.H*sc, cp=L.cp, rr=cp[0][1]*sc;
+ ctx.beginPath();ctx.moveTo(cx-rr,ytop+1);
+ for(var k=0;k<cp.length;k++)ctx.lineTo(cx+cp[k][1]*sc, ytop-cp[k][0]*sc);
+ for(var k=cp.length-2;k>=0;k--)ctx.lineTo(cx-cp[k][1]*sc, ytop-cp[k][0]*sc);
+ ctx.closePath();
+ var g=ctx.createLinearGradient(cx-rr,0,cx+rr,0);
+ g.addColorStop(0,'#c9c2b2');g.addColorStop(.36,'#f0ebdc');g.addColorStop(.64,'#ded7c6');g.addColorStop(1,'#b8b09e');
+ ctx.fillStyle=g;ctx.fill();
+ var kb=L.kb, kr=kb[1]*sc, kcy=ytop-(kb[0]-kb[1])*sc;
+ var kg=ctx.createRadialGradient(cx-kr*.35,kcy-kr*.4,kr*.1,cx,kcy,kr);
+ kg.addColorStop(0,'#fbf8ef');kg.addColorStop(.6,'#e6dfcd');kg.addColorStop(1,'#b3ab99');
+ ctx.beginPath();ctx.arc(cx,kcy,kr,0,7);ctx.fillStyle=kg;ctx.fill();
+ /* 檐下压影：一条就够，第二条只做过渡 */
+ ctx.beginPath();ctx.ellipse(cx,ytop+2,rr*1.004,Math.max(2,rr*0.15),0,0,Math.PI);
+ ctx.strokeStyle='rgba(78,72,62,.46)';ctx.lineWidth=2;ctx.stroke();
+ ctx.beginPath();ctx.ellipse(cx,ytop-1.5,rr*0.94,Math.max(1.5,rr*0.13),0,0,Math.PI);
+ ctx.strokeStyle='rgba(120,112,100,.20)';ctx.lineWidth=1.5;ctx.stroke();
+}
+function drawEars(ctx,o,cx,y0,sc,yaw){
+ const E=o.E; if(!E)return;
+ [1,-1].forEach(function(sgn){
+  const th=(sgn>0?0:Math.PI), tt=yaw+th, zz=Math.cos(tt);
+  if(zz<-0.10)return;                       // 背侧：被器身挡住
+  const r1=interp(P.ys,P.rs,E.y1), base=r1+E.out;
+  const X=cx+Math.sin(tt)*base*sc;
+  const yB=y0-E.y1*sc, yT=y0-E.y2*sc;
+  const w=E.w*sc, al=0.55+0.45*(0.5+0.5*zz), cx0=(X+ (sgn>0? w*0.30 : -w*0.30));
+  const k=0.62+0.38*(0.5+0.5*zz);
+  ctx.globalAlpha=al;
+  if(E.k==='tube'){
+   var g=ctx.createLinearGradient(cx0-w*0.7,0,cx0+w*0.7,0);
+   g.addColorStop(0,_cc(k*0.78));g.addColorStop(.4,_cc(k*1.02));g.addColorStop(1,_cc(k*0.80));
+   ctx.beginPath();ctx.moveTo(cx0-w*0.62,yB);ctx.lineTo(cx0-w*0.62,yT);
+   ctx.lineTo(cx0+w*0.62,yT);ctx.lineTo(cx0+w*0.62,yB);ctx.closePath();
+   ctx.fillStyle=g;ctx.fill();
+   ctx.beginPath();ctx.ellipse(cx0,yT,w*0.62,w*0.22,0,0,7);ctx.fillStyle=_cc(k*1.08);ctx.fill();
+   ctx.beginPath();ctx.ellipse(cx0,yB,w*0.62,w*0.22,0,0,Math.PI);ctx.fillStyle=_cc(k*0.86);ctx.fill();
+   ctx.strokeStyle='rgba(96,90,80,.45)';ctx.lineWidth=1;ctx.stroke();
+  }else if(E.k==='loop'){
+   const a=w*0.62, b=(yB-yT)/2, myc=(yT+yB)/2;
+   ctx.beginPath();ctx.ellipse(X+a*0.75,myc,a,b,0,0,7);
+   ctx.strokeStyle=_cc(k*0.92);ctx.lineWidth=w*0.46;ctx.stroke();
+   ctx.beginPath();ctx.ellipse(X+a*0.75,myc,a,b,0,0,7);
+   ctx.strokeStyle='rgba(96,90,80,.42)';ctx.lineWidth=1;ctx.stroke();
+  }else if(E.k==='scroll'){
+   const a=w*0.9;const xo=X+(sgn>0?a*0.6:-a*0.6);
+   ctx.beginPath();ctx.moveTo(xo,yB);
+   ctx.bezierCurveTo(xo+a*1.5,yB-(yB-yT)*0.28, xo-a*1.4,yT+(yB-yT)*0.30, xo,yT);
+   ctx.strokeStyle=_cc(k*0.94);ctx.lineWidth=w*0.72;ctx.lineCap='round';ctx.stroke();
+   ctx.beginPath();ctx.moveTo(xo,yB);
+   ctx.bezierCurveTo(xo+a*1.5,yB-(yB-yT)*0.28, xo-a*1.4,yT+(yB-yT)*0.30, xo,yT);
+   ctx.strokeStyle='rgba(96,90,80,.34)';ctx.lineWidth=1;ctx.stroke();
+  }else{  /* boss：圆凸骨朵 + 中线竖脊 + 云头卷，不画眼鼻 */
+   const myc=(yT+yB)/2, rr=w*0.52;
+   var bg=ctx.createRadialGradient(X-rr*.3,myc-rr*.35,rr*.15,X,myc,rr);
+   bg.addColorStop(0,_cc(k*1.10));bg.addColorStop(.65,_cc(k*0.92));bg.addColorStop(1,_cc(k*0.68));
+   ctx.beginPath();ctx.arc(X,myc,rr,0,7);ctx.fillStyle=bg;ctx.fill();
+   ctx.beginPath();ctx.moveTo(X,myc-rr*.8);ctx.lineTo(X,myc+rr*.8);
+   ctx.strokeStyle='rgba(92,86,76,.40)';ctx.lineWidth=1.2;ctx.stroke();
+   ctx.beginPath();ctx.arc(X,myc+rr*0.95,rr*0.34,Math.PI*0.15,Math.PI*0.85);
+   ctx.strokeStyle=_cc(k*0.80);ctx.lineWidth=w*0.22;ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+ });
+}
+
 function render(){
  const W=cv.width,H=cv.height,img=ctx.createImageData(W,H),px=img.data;
  for(let k=0;k<px.length;k+=4){px[k]=BG[2];px[k+1]=BG[1];px[k+2]=BG[0];px[k+3]=255;}
  const o=P.o,Hc=P.H,Rm=P.maxR;
- const pad=0.13,sc=Math.min(H*(1-2*pad)/Hc, W*(1-2*pad)/(2*Rm));
- const cx=W/2, y0=H*(1-pad);
+ const pad=0.13;
+ let hext=0, fdeep=0;
+ if(o.L){const c=o.L.cp, kb=o.L.kb; hext=Math.max(c[c.length-1][0], kb[0]+kb[1]);}
+ if(o.FT) fdeep=o.FT.h;
+ const sc=Math.min(H*(1-2*pad)/(Hc+hext+fdeep), W*(1-2*pad)/(2*Rm));
+ const cx=W/2, y0=H*(1-pad)-fdeep*sc;
  const ta=Math.tan(pitch*0.5);
  const bestc=new Int32Array(W),bestz=new Float32Array(W);
  // 光位
@@ -202,6 +311,9 @@ function render(){
  g.addColorStop(0,'rgba(90,86,78,.22)');g.addColorStop(1,'rgba(90,86,78,0)');
  ctx.save();ctx.translate(cx,y0);ctx.scale(1,0.12);ctx.translate(-cx,-y0);
  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,y0,Rm*sc*0.95,0,7);ctx.fill();ctx.restore();
+ drawFeet(ctx,o,cx,y0,sc,yaw);
+ drawEars(ctx,o,cx,y0,sc,yaw);
+ drawLid(ctx,o,cx,y0,sc);
 }
 function loop(){if(spin&&!drag){yaw+=0.006;render();}
  document.getElementById('ang').textContent=Math.round((yaw*180/Math.PI)%360)+'°';
@@ -223,7 +335,7 @@ addEventListener('pointerup',()=>{drag=null;cv.classList.remove('drag');});
 document.getElementById('spin').onchange=e=>{spin=e.target.checked;};
 document.getElementById('lt').oninput=e=>{lt=+e.target.value;render();};
 addEventListener('resize',()=>{resize();render();});
-pick(0);loop();
+pick(0);if(new URLSearchParams(location.search).has('still')){spin=false;yaw=0.62;pitch=0.04;}loop();
 const _q=new URLSearchParams(location.search);if(_q.has('i'))pick(+_q.get('i'));
 </script></body></html>"""
 

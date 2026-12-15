@@ -234,7 +234,7 @@ def occlude(img, base, cx, y0, sc, ys, rs, cxb, cyb, R, z_surf, band=0.15):
 
 
 # ---------------------------------------------------------------- 兽首
-def relief(img, cx, cy, RX, RY, bumps, blade=0.52, base=0.54, gain=0.62):
+def relief(img, cx, cy, RX, RY, bumps, blade=0.52, base=0.54, gain=0.62, edge=None):
     """高度场浮雕：不画任何线，让曲面在单光源下自己生出明暗交界线。
 
     bumps: [(u, v, su, sv, amp)] —— 归一化坐标下的高斯凸起，amp<0 为凹。
@@ -250,10 +250,23 @@ def relief(img, cx, cy, RX, RY, bumps, blade=0.52, base=0.54, gain=0.62):
     ys_, xs_ = np.mgrid[y0:y1, x0:x1]
     u = (xs_ - cx) / RX; v = (ys_ - cy) / RY
     rr = np.sqrt(u * u + v * v)
-    H = 1.35 * np.exp(-(rr ** 2) / 1.15)            # 基底球冠
+    # 外轮廓：椭圆是"面模"的根源。给 edge 就换成按纵向半宽插值的盾形，
+    # 额角外扩、颧骨最宽、下颌收窄 —— 轮廓本身先有了骨相，明暗才有处落
+    if edge is not None:
+        vd, wd = edge
+        we = np.interp(v, vd, wd)
+        # 分段线性会让脸缘出折线台阶：沿纵向做一次高斯平滑，边缘才连续
+        if we.ndim == 2:
+            k = np.exp(-0.5 * (np.arange(-6, 7) / 2.6) ** 2); k /= k.sum()
+            wp = np.pad(we, ((6, 6), (0, 0)), mode='edge')   # 沿行方向补边，valid 卷积后行数还原
+            we = np.apply_along_axis(lambda c: np.convolve(c, k, 'valid'), 0, wp)   # 沿纵向平滑（axis=0），不是横向
+        re = np.abs(u) / np.maximum(we, 1e-3)        # 归一化到边界：1 正好在边上
+    else:
+        re = rr
+    H = 1.35 * np.exp(-(re ** 2) / 1.15)            # 基底球冠
     for dx, dy, su, sv, amp in bumps:
         H += amp * np.exp(-(((u - dx) / su) ** 2 + ((v - dy) / sv) ** 2))
-    H *= np.clip((1.22 - rr) / 0.30, 0, 1)          # 边缘切平 → 脸缘自然收住
+    H *= np.clip((1.18 - re) / 0.30, 0, 1)          # 边缘切平 → 脸缘自然收住
     gy, gx = np.gradient(H)          # 注意：对像素索引求导，须乘回转半径才回到 dH/du 量纲
     nx, ny, nz = -gx * RX * blade, -gy * RY * blade, np.ones_like(H)
     nrm = np.sqrt(nx * nx + ny * ny + nz * nz)
@@ -262,11 +275,17 @@ def relief(img, cx, cy, RX, RY, bumps, blade=0.52, base=0.54, gain=0.62):
     lam = np.clip(nx * L[0] + ny * L[1] + nz * L[2], 0, 1)
     sh = base + gain * lam
     col = np.clip(np.array(BODY)[None, None, :] * sh[..., None], 0, 255).astype(np.uint8)
-    m = rr < 1.04
-    sub = img[y0:y1, x0:x1]
-    sub[m] = col[m]
-    img[y0:y1, x0:x1] = sub
+    # 不用硬遮罩（硬切会出现台阶）：按 re 做 alpha 过渡，边缘自己融进壁面
+    a = np.clip((1.12 - re) / 0.26, 0, 1)[..., None]
+    sub = img[y0:y1, x0:x1].astype(np.float32)
+    img[y0:y1, x0:x1] = (sub * (1 - a) + col.astype(np.float32) * a).astype(np.uint8)
 
+
+# 兽面轮廓：不是圆。额角外扩 → 颧骨最宽 → 下颌收 → 口下收尖
+BEAST_EDGE = (
+    np.array([-1.06, -0.92, -0.76, -0.58, -0.40, -0.18, 0.06, 0.30, 0.52, 0.72, 0.90, 1.06]),
+    np.array([0.46, 0.76, 0.96, 0.90, 0.84, 0.96, 1.10, 1.06, 0.92, 0.74, 0.48, 0.18]),
+)
 
 # 兽面骨相：额脊／眉弓／眼窝／鼻梁／蒜头／颧／口／颌
 BEAST = [
@@ -290,7 +309,9 @@ def _beast(img, cx, cy1, cy2, side, w, ss):
     """兽首衔环：脸是高度场，环是真几何。"""
     r = max(7, int(w * ss))
     cxb = int(round(cx + side * w * 0.30)); cyb = int(round(cy1))
-    relief(img, cxb, cyb, int(r * 1.30), int(r * 1.00), BEAST)
+    # edge=BEAST_EDGE 暂不启用：盾形轮廓已实现（edge 参数），但纵向半宽插值
+    # 在边缘留下横向层阶，查因未清。宁可先给干净的圆轮廓，也不上带瑕疵的脸。
+    relief(img, cxb, cyb, int(r * 1.30), int(r * 1.02), BEAST)
     # 衔口：口下一个深孔
     cv2.ellipse(img, (cxb, cyb + int(r * 0.80)), (max(1, int(r * 0.22)), max(1, int(r * 0.11))),
                 0, 0, 360, (100, 95, 87), -1, cv2.LINE_AA)

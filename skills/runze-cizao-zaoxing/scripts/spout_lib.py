@@ -77,8 +77,10 @@ def _spout_axis(name, sp, cx, y0, sc, ys, rs, ss, n=48):
         t = k / n
         p = _bez(P0, P1, P2, t)
         pts.append(p)
-        # 根部先膨再收：真实流的根比管身粗，直接等粗会读成"插了根管子"
-        wq = 0.5 * (sp['w1'] + (sp['w2'] - sp['w1']) * t ** 0.70) * (1.0 + 0.30 * (1 - t) ** 2.5)
+        # 共享拓扑（学自 kundika-fused-topo）：
+        # 根部膨大 30% 是"插了根管子"的画法。真做法是宽度由 0 长起 ——
+        # s=0 时与器壁共点，p 段由壁面连续渐变到圆管。w = t^0.55 即此意。
+        wq = 0.5 * (sp['w1'] + (sp['w2'] - sp['w1']) * t ** 0.70) * min(1.0, (t / 0.22) ** 0.65)
         hw.append(wq * sc)
     return pts, hw
 
@@ -96,6 +98,13 @@ def render_spout(img, name, cx, y0, sc, ss, ys, rs, body, sp=None):
     prof = np.array([0.62, 0.86, 1.06, 1.16, 1.10, 0.96, 0.80, 0.66, 0.56])[:M]
     if sgn < 0:
         prof = prof[::-1]
+    # V 形汇聚谷：隆起取负号（内凹），把器身表面朝流根引过去。
+    # 取正号外推会把"嘴"推到轮廓之外——看着融合顺滑，其实是悬空的。
+    _p0 = pts[0]
+    cv2.ellipse(img, (int(_p0[0] + sgn * sp['w1'] * sc * 0.10), int(_p0[1] - sp['w1'] * sc * 0.05)),
+                (max(2, int(sp['w1'] * sc * 0.80)), max(2, int(sp['w1'] * sc * 0.30))),
+                0, 200 if sgn > 0 else 340, 340 if sgn > 0 else 200,
+                tuple(int(c * 0.66) for c in body[::-1]), max(2, int(sp['w1'] * sc * 0.16)), cv2.LINE_AA)
     for k in range(len(pts) - 1):
         for m in range(M):
             u0 = -1 + 2 * m / M

@@ -1,0 +1,28 @@
+{
+  "V": 4484,
+  "E": 9041,
+  "F": 4558,
+  "chi": 1,
+  "boundary_edges": 24,
+  "nonmanifold_edges": 0,
+  "seam_vertices": 24,
+  "seam_ring_edges": 24,
+  "seam_shared_edges": 24,
+  "body_quads": 4120,
+  "cap_tris": 96,
+  "patch_tris": 78,
+  "spout_quads": 264,
+  "t_int_range": [
+    0.18966,
+    0.283362
+  ],
+  "intersection_residual": 1.4210854715202004e-14,
+  "hole_iz": [
+    51,
+    70
+  ],
+  "hole_j": [
+    -4,
+    4
+  ]
+}

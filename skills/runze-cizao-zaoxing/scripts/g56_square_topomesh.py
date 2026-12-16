@@ -58,9 +58,13 @@ ZC = H * 0.62
 EL = math.radians(38)
 dv = np.array([math.cos(EL), 0.0, math.sin(EL)])
 SP0 = surf_pt(ZC, 0.0)
-w1 = R(ZC) * 0.42; w2 = w1 * 0.62
-P0 = SP0 - dv * (w1 * 0.85)
-LEN = (max(ax(ZC), by(ZC)) * 0.95 + w1*0.85) / math.cos(EL)
+# 矮器身（方尊）上，管径必须同时受 H 约束，否则起点直接落在体外
+w1 = min(R(ZC) * 0.42, H * 0.20); w2 = w1 * 0.62
+P0 = SP0 - dv * (w1 * 1.05)
+_k = 0
+while surf(P0) > 0 and _k < 60:          # 起点必须在体内，否则二分找不到交点
+    P0 = P0 - dv * (w1 * 0.12); _k += 1
+LEN = (max(ax(ZC), by(ZC)) * 0.95 + w1*1.05 + _k*w1*0.12) / math.cos(EL)
 uu = np.cross(dv, np.array([0., 0., 1.])); uu /= np.linalg.norm(uu)
 vv = np.cross(dv, uu)
 def trad(t): return w1*0.5 + (w2*0.5 - w1*0.5)*t
@@ -133,11 +137,17 @@ seg=[[k,(k+1)%n] for k in range(n)]+[[n+k,n+(k+1)%sn] for k in range(sn)]
 cen=np.array([[p*RREF,z] for p,z in SPTS]).mean(axis=0)
 t=tr.triangulate(dict(vertices=loc,segments=np.array(seg),
                       holes=np.array([[float(cen[0]),float(cen[1])]])),'p')
+# triangle 可能插 Steiner 点（len(vertices)>len(loc)），必须按 2D 坐标反算回曲面
+TV=np.asarray(t['vertices'],float)
+_ext={}
+for i in range(len(loc),len(TV)):
+    u,v=TV[i]; _ext[i]=addv(surf_pt(v,u/RREF))
+def vid(i): return lid[i] if i<len(loc) else _ext[i]
 patch=0
 for tri in t['triangles']:
     a_,b_,c_=[int(x) for x in tri]
-    cr=(loc[b_,0]-loc[a_,0])*(loc[c_,1]-loc[a_,1])-(loc[b_,1]-loc[a_,1])*(loc[c_,0]-loc[a_,0])
-    ids=[lid[a_],lid[b_],lid[c_]] if cr>0 else [lid[a_],lid[c_],lid[b_]]
+    cr=(TV[b_,0]-TV[a_,0])*(TV[c_,1]-TV[a_,1])-(TV[b_,1]-TV[a_,1])*(TV[c_,0]-TV[a_,0])
+    ids=[vid(a_),vid(b_),vid(c_)] if cr>0 else [vid(a_),vid(c_),vid(b_)]
     addf(ids,"patch"); patch+=1
 
 NR=11; rings=[SEAM]

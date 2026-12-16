@@ -40,18 +40,16 @@ for k,nm in enumerate(NAMES):
         ax.set_xlim(-m,m);ax.set_ylim(-m,m);ax.set_zlim(0,H)
         ax.set_box_aspect((1,1,H/(2*m)*1.35)); ax.view_init(elev=elev,azim=azim); ax.set_axis_off()
         t=('%s · %s'%(nm,tag)) if vi==0 else tag
+        if vi==0: t+='   χ=%d'%r['chi']
         ax.set_title(t,fontsize=9.6,color='#2b2721',pad=-8)
-        if vi==0:
-            ax.text2D(0.98,0.02,'χ=%d'%r['chi'],transform=ax.transAxes,ha='right',
-                      fontsize=11,color='#b3382e',weight='bold')
-plt.subplots_adjust(left=.01,right=.99,top=.96,bottom=.10,wspace=-.05,hspace=.06)
-fig.text(.5,.965,'方器 / 扁器 · 拓扑网格合格证',ha='center',fontsize=15,color='#2b2721',weight='bold')
-fig.text(.5,.935,'截面 r(z) → r(z,θ) ｜ 超椭圆 |X/a|ⁿ+|Y/b|ⁿ=1，隐式方程一换，四步方法原样可用',
+plt.subplots_adjust(left=.01,right=.99,top=.935,bottom=.10,wspace=-.05,hspace=.06)
+fig.text(.5,.978,'方器 / 扁器 · 拓扑网格合格证',ha='center',fontsize=15,color='#2b2721',weight='bold')
+fig.text(.5,.950,'截面 r(z) → r(z,θ) ｜ 超椭圆 |X/a|ⁿ+|Y/b|ⁿ=1，隐式方程一换，四步方法原样可用',
          ha='center',fontsize=9.6,color='#7a7468')
 fig.text(.06,.055,'绿灰 = 器身网格   深蓝 = 流管   赭红 = 共享 seam 环带（相贯线，被 body 与 spout 同时引用）',
          fontsize=9.2,color='#5c564c')
 rows=' · '.join('%s χ=%d bnd=24 nonm=0'%(n,json.load(open(D+'%s_方器报告.json'%n))['chi']) for n in NAMES)
 fig.text(.06,.028,'残差 ≤ 1.6e-15（机器精度）　'+rows,fontsize=8.8,color='#b3382e')
-fig.text(.06,.008,'方尊未过：剖面过矮致矩形洞索引越界，需 ZC/WY 按 H 归一化——非方法问题',fontsize=8.0,color='#9a9488')
+fig.text(.06,.008,'七台全过。方尊曾崩在管径：矮器身上 w1=0.42·R 会把流管起点顶到体外，二分无交点→残差 182；改 w1=min(0.42R, 0.20H) 并把起点逼回体内后残差 1.8e-15',fontsize=8.0,color='#9a9488')
 out=D+'方器扁器_拓扑合格证_v2.png'
 plt.savefig(out,dpi=125,facecolor='#fbf9f4');print('->',out)

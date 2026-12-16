@@ -5,30 +5,35 @@ import json, os
 NAMES = ['军持', '执壶', '注子', '提梁壶', '瓜棱壶', '凤首壶', '鸡首壶']
 DATA = []
 for nm in NAMES:
-    p = '/home/user/Doubao/chats/38459349869194242/%s_拓扑网格.obj' % nm
+    p = '/home/user/Doubao/chats/38459349869194242/%s_三件拓扑.obj' % nm
     if not os.path.exists(p): continue
     V = []; F = []; L = []; cur = 'body'
     for ln in open(p):
         if ln.startswith('v '): V.append([round(float(x), 2) for x in ln.split()[1:4]])
         elif ln.startswith('g '): cur = ln.split()[1]
         elif ln.startswith('f '): F.append([int(x.split('/')[0])-1 for x in ln.split()[1:]]); L.append(cur)
-    keep_v = set(); E = []; SE = []
+    keep_v = set(); E = []; SE = []; H = []
     for f, l in zip(F, L):
         n = len(f)
         for i in range(n):
             a, b = f[i], f[(i+1) % n]
             if l == 'patch': SE.append([a, b]); keep_v |= {a, b}
             elif l == 'spout':
-                if (a+b) % 1 == 0: E.append([a, b]); keep_v |= {a, b}
+                E.append([a, b]); keep_v |= {a, b}
+            elif l == 'handle':
+                H.append([a, b]); keep_v |= {a, b}
             else:
                 if (a*31+b*17) % 3 == 0: E.append([a, b]); keep_v |= {a, b}
     ids = sorted(keep_v); mp = {o: k for k, o in enumerate(ids)}
     V2 = [[V[i][0], V[i][2], -V[i][1]] for i in ids]   # 转成 y 向上、z 朝前
     E2 = [[mp[a], mp[b]] for a, b in E if a in mp and b in mp]
     SE2 = [[mp[a], mp[b]] for a, b in SE if a in mp and b in mp]
-    rep = json.load(open('/home/user/Doubao/chats/38459349869194242/%s_拓扑报告.json' % nm))
-    DATA.append(dict(n=nm, v=V2, e=E2, s=SE2, r=[rep['V'], rep['E'], rep['F'], rep['chi'],
-                rep['boundary_edges'], rep['nonmanifold_edges'], rep['intersection_residual']]))
+    H2 = [[mp[a], mp[b]] for a, b in H if a in mp and b in mp]
+    rep = json.load(open('/home/user/Doubao/chats/38459349869194242/%s_三件报告.json' % nm))
+    DATA.append(dict(n=nm, v=V2, e=E2, s=SE2, h=H2,
+                r=[rep['V'], rep['E'], rep['F'], rep['chi'],
+                   rep['boundary_edges'], rep['nonmanifold_edges'],
+                   rep.get('intersection_residual', rep.get('residual', 0.0))]))
     print(nm, 'verts', len(V2), 'edges', len(E2), 'seam', len(SE2))
 
 payload = json.dumps(DATA, separators=(',', ':'), ensure_ascii=False)
@@ -48,9 +53,9 @@ font-size:12px;cursor:pointer}
 </style></head><body><canvas id="c"></canvas>
 <div id="hud"><b id="nm"></b><div id="sub" style="color:#8b857a"></div></div>
 <div id="rep"></div><div id="tab"></div>
-<div id="tip">拖拽旋转 · 滚轮缩放 · 红色 = 共享 seam 环带</div>
+<div id="tip">拖拽旋转 · 滚轮缩放 · 红色 = 共享 seam 环带 · 绿色 = 柄</div>
 <script>
-const D=__DATA__;let ci=0,yaw=-0.9,pitch=0.22,zoom=1,auto=true;
+const D=__DATA__;let ci=Math.max(0,parseInt(new URLSearchParams(location.search).get('i')||'0')||0),yaw=-0.9,pitch=0.22,zoom=1,auto=true;
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 function rs(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;
 cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';}
@@ -62,7 +67,7 @@ function sync(){[...tab.children].forEach((b,i)=>b.classList.toggle('on',i===ci)
 const d=D[ci];document.getElementById('nm').textContent=d.n+' · 拓扑网格';
 document.getElementById('sub').textContent=d.r[0]+' verts · '+d.r[1]+' edges · '+d.r[2]+' faces';
 document.getElementById('rep').innerHTML='<b>χ = '+d.r[3]+'</b><br>边界边 '+d.r[4]+' (口沿一环)<br>非流形边 '+d.r[5]+
-'<br>相贯残差 '+d.r[6].toExponential(1)+'<br><span style="color:#b3382e">genus-0 单连通</span>';}
+'<br>相贯残差 '+d.r[6].toExponential(1)+'<br><span style="color:#b3382e">'+((d.r[3]===1)?'genus-0 · 无柄':'genus-1 · 有柄（亏格+1）')+'</span>';}
 let drag=false,lx=0,ly=0;
 cv.onmousedown=e=>{drag=true;auto=false;lx=e.clientX;ly=e.clientY;cv.classList.add('drag');};
 addEventListener('mouseup',()=>{drag=false;cv.classList.remove('drag');});
@@ -92,12 +97,14 @@ function draw(){
   const segs=[];
   for(const e of d.e)segs.push([e,P[e[0]],P[e[1]],0]);
   for(const e of d.s)segs.push([e,P[e[0]],P[e[1]],1]);
+  for(const e of (d.h||[]))segs.push([e,P[e[0]],P[e[1]],2]);
   segs.sort((a,b)=>((a[1][2]+a[2][2])-(b[1][2]+b[2][2])));
   const zr=mxz-mnz+1e-6;
-  for(const [e,A,B,isSeam] of segs){
+  for(const [e,A,B,kind] of segs){
     const p=pr(A),q=pr(B);
     const dep=((A[2]+B[2])/2-mnz)/zr;
-    if(isSeam){ctx.strokeStyle='rgba(179,56,46,'+(0.45+0.55*dep)+')';ctx.lineWidth=1.5*devicePixelRatio;}
+    if(kind===1){ctx.strokeStyle='rgba(179,56,46,'+(0.45+0.55*dep)+')';ctx.lineWidth=1.5*devicePixelRatio;}
+    else if(kind===2){ctx.strokeStyle='rgba(38,102,64,'+(0.40+0.60*dep)+')';ctx.lineWidth=1.15*devicePixelRatio;}
     else{const a=0.10+0.62*dep;ctx.strokeStyle='rgba(58,52,42,'+a+')';ctx.lineWidth=0.55*devicePixelRatio;}
     ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();
   }

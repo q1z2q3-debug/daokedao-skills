@@ -84,7 +84,7 @@ HOLES.append(dict(name='flow', pts=np.array([w2p(tube(a,b)) for a,b in zip(TI,PH
 HRING=[]
 if HD:
     hA,hB,HO=HD
-    for (yy,th0,rr) in ((hA,2.55,1.15),(hB,2.55,1.15)):   # 避开 +-pi 接缝
+    for (yy,th0,rr) in ((hA,1.35,1.15),(hB,1.35,1.15)):   # 避开 +-pi 接缝
         r0=radius(yy); Cn=16
         pts=[]
         for k in range(Cn):
@@ -105,7 +105,9 @@ for hl in HOLES:
     DIG.append((jlo,jhi,izlo,izhi))
 def inhole(iz,j):
     for (jlo,jhi,izlo,izhi) in DIG:
-        if izlo<=iz<izhi and jlo<=j<jhi: return True
+        if not (izlo<=iz<izhi): continue
+        if jlo<=j<jhi: return True
+        if jlo<=j-NTH<jhi: return True      # 负 j 环绕：j=46,47 对应 -2,-1，必须一并挖掉
     return False
 for iz in range(NZ-1):
     for j in range(NTH):
@@ -139,38 +141,28 @@ for f,l in zip(F,L):
     if l in ('body','cap'):
         for i in range(len(f)): _BC[tuple(sorted((f[i],f[(i+1)%len(f)])))]+=1
 BODY_E={k for k,c in _BC.items() if c>=2}   # 只排除已被两面占满的边；矩形边界边只被 1 面占用，patch 必须用它
-import triangle as tr
-_pts=list(allp); _seg=[]
-for (st,n) in BSEG:
-    for k in range(n): _seg.append([st+k, st+(k+1)%n])
-_so=len(bpts)
+# ---- patch：逐洞独立 Delaunay（单洞流程已验证，勿让三洞约束点混杂）----
+so_base=len(bpts)
+soff=[]
+acc=so_base
 for hl in HOLES:
-    n=hl['n']
-    for k in range(n): _seg.append([_so+k, _so+(k+1)%n])
-    _so += n
-_holes=[]
-_so=len(bpts)
-for hl in HOLES:
-    c=np.array([p*RREF for p in hl['pts']]).mean(axis=0)
-    _holes.append([float(c[0]),float(c[1])])
-    _so += hl['n']
-_rp=[]; _sp=[]
-for (jlo,jhi,izlo,izhi) in DIG:
-    _rp.append(Path([[jlo*step*RREF,ZL[izlo]],[jhi*step*RREF,ZL[izlo]],[jhi*step*RREF,ZL[izhi]],
-                     [jlo*step*RREF,ZL[izhi]],[jlo*step*RREF,ZL[izlo]]]))
-for hl in HOLES:
-    q=[[p*RREF,z] for p,z in hl['pts']]; _sp.append(Path(q+[q[0]]))
-_t=tr.triangulate(dict(vertices=np.array(_pts),segments=np.array(_seg),holes=np.array(_holes)), 'p')
+    soff.append(acc); acc+=hl['n']
 patch=0
-for t3 in _t['triangles']:
-    a,b,cc=[int(x) for x in t3]
-    _c=np.array([_pts[a],_pts[b],_pts[cc]]).mean(axis=0)
-    pass  # CDT 的 segments 已约束外边界，无需再判矩形
-    if any(Pp.contains_point(_c) for Pp in _sp): continue
-    cr=(_pts[b][0]-_pts[a][0])*(_pts[cc][1]-_pts[a][1])-(_pts[b][1]-_pts[a][1])*(_pts[cc][0]-_pts[a][0])
-    ids=[allvid[a],allvid[b],allvid[cc]] if cr>0 else [allvid[a],allvid[cc],allvid[b]]
-    if any(tuple(sorted((ids[i],ids[(i+1)%3]))) in BODY_E for i in range(3)): continue
-    addf(ids,"patch"); patch+=1
+import triangle as tr
+for hi,(jlo,jhi,izlo,izhi) in enumerate(DIG):
+    st,n=BSEG[hi]; sn=HOLES[hi]['n']
+    loc=np.array([[p*RREF,z] for p,z in bpts[st:st+n]]+[[p*RREF,z] for p,z in HOLES[hi]['pts']])
+    lid=list(bvid[st:st+n])+list(HOLES[hi]['ring'])
+    seg=[[k,(k+1)%n] for k in range(n)]+[[n+k,n+(k+1)%sn] for k in range(sn)]
+    cen=np.array([[p*RREF,z] for p,z in HOLES[hi]['pts']]).mean(axis=0)
+    t=tr.triangulate(dict(vertices=loc,segments=np.array(seg),
+                          holes=np.array([[float(cen[0]),float(cen[1])]])),'p')
+    for tri in t['triangles']:
+        a_,b_,c_=[int(x) for x in tri]
+        cr=(loc[b_,0]-loc[a_,0])*(loc[c_,1]-loc[a_,1])-(loc[b_,1]-loc[a_,1])*(loc[c_,0]-loc[a_,0])
+        ids=[lid[a_],lid[b_],lid[c_]] if cr>0 else [lid[a_],lid[c_],lid[b_]]
+        addf(ids,"patch"); patch+=1
+    print("  hole%d: border=%d seam=%d -> cdt_tris=%d" % (hi,n,sn,len(t['triangles'])))
 
 # ---- 流管 ----
 NR=11; rings=[SEAM]
@@ -185,7 +177,7 @@ for r in range(NR):
 if HD:
     A=HRING[0]; B=HRING[1]; nA=len(A); nB=len(B)
     PAc=np.mean([V[i] for i in A],axis=0); PBc=np.mean([V[i] for i in B],axis=0)
-    nOut=wall_n(hA,2.55)
+    nOut=wall_n(hA,1.35)
     Cmid=0.5*(PAc+PBc)+nOut*HO
     def bez(t): return (1-t)**2*PAc+2*t*(1-t)*Cmid+t*t*PBc
     e1A=np.array(V[A[0]])-PAc; e1A/=np.linalg.norm(e1A)

@@ -16,7 +16,7 @@ for k, nm in enumerate(NAMES):
         if ln.startswith('v '): V.append([float(x) for x in ln.split()[1:4]])
         elif ln.startswith('g '): cur=ln.split()[1]
         elif ln.startswith('f '): F.append([int(x.split('/')[0])-1 for x in ln.split()[1:]]);L.append(cur)
-    V=np.array(V); rep=json.load(open('/home/user/Doubao/chats/38459349869194242/%s_拓扑报告.json'%nm))
+    V=np.array(V); rep=json.load(open('/home/user/Doubao/chats/38459349869194242/%s_三件报告.json'%nm))
     zb=np.percentile(V[:,2],86)
     sb,ss,se=[],[],[]
     for f,l in zip(F,L):
@@ -37,20 +37,20 @@ for k, nm in enumerate(NAMES):
     rows.append((nm,rep))
 
 ax=fig.add_subplot(2,4,8); ax.axis('off'); ax.set_xlim(0,1); ax.set_ylim(0,1)
-ax.text(0,.94,'七台壶 · 拓扑验收',fontsize=13,color='#2b2721',weight='bold')
+ax.text(0,.94,'七台壶 · 流+足+柄 拓扑验收',fontsize=13,color='#2b2721',weight='bold')
 ax.plot([0,.98],[.895,.895],color='#c9c2b4',lw=1)
 hd=['器物','V','F','χ','边界','非流形','残差']
 xs=[0,.30,.45,.58,.68,.80,.90]
 for i,h in enumerate(hd): ax.text(xs[i],.855,h,fontsize=8.2,color='#8b857a')
 y=.80
 for nm,r in rows:
-    vals=[nm,str(r['V']),str(r['F']),str(r['chi']),str(r['boundary_edges']),str(r['nonmanifold_edges']),'%.0e'%r['intersection_residual']]
+    vals=[nm,str(r['V']),str(r['F']),str(r['chi']),str(r['boundary_edges']),str(r['nonmanifold_edges']),'%.0e'%r.get('intersection_residual', r.get('residual',0.0))]
     for i,v in enumerate(vals):
         ax.text(xs[i],y,v,fontsize=8.2,color='#b3382e' if i==3 else '#2b2721',
                 weight='bold' if i==3 else 'normal')
     y-=.062
-ax.text(0,.22,'χ = 1 + 边界边 24（口沿一环）+ 非流形边 0',fontsize=8.6,color='#b3382e')
-ax.text(0,.175,'=> genus-0 圆盘拓扑：一个器、一个口',fontsize=8.6,color='#b3382e')
+ax.text(0,.22,'无柄 χ=1 · 有柄 χ=−1（亏格+1）· 边界边一律 24 · 非流形 0',fontsize=8.6,color='#b3382e')
+ax.text(0,.175,'=> 无柄为 genus-0，有柄为 genus-1，都是「一个器」',fontsize=8.6,color='#b3382e')
 ax.text(0,.11,'χ 是拓扑不变量，改采样/密度/参数化都不变；',fontsize=7.6,color='#7a7468')
 ax.text(0,.072,'曲率、母线转角、法线夹角都是几何量，故此前三次判据全部摇摆。',fontsize=7.6,color='#7a7468')
 ax.text(0,.01,'构建：解析相贯线(二分) → 参数域挖规则矩形洞 → Delaunay 缝环带 → 自 seam 环长流管',fontsize=6.6,color='#a09a8e')
